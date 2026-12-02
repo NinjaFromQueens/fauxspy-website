@@ -318,26 +318,44 @@ module.exports = async (req, res) => {
       return score;
     }
 
+    async function sightengineUpload(buffer, contentType, filename) {
+      const form = new FormData();
+      form.append('media', new Blob([buffer], { type: contentType }), filename);
+      form.append('models', sightengineModels);
+      form.append('api_user', apiUser);
+      form.append('api_secret', apiSecret);
+      const r = await fetch('https://api.sightengine.com/1.0/check.json', { method: 'POST', body: form });
+      return r.json();
+    }
+
     async function callTrace() {
       if (!apiUser || !apiSecret) throw new Error('Sightengine credentials not configured');
       let traceData;
       if (imageData) {
         const base64 = imageData.replace(/^data:image\/\w+;base64,/, '');
         const buffer = Buffer.from(base64, 'base64');
-        const blob = new Blob([buffer], { type: 'image/jpeg' });
-        const form = new FormData();
-        form.append('media', blob, 'frame.jpg');
-        form.append('models', sightengineModels);
-        form.append('api_user', apiUser);
-        form.append('api_secret', apiSecret);
         console.log(`🎬 [TRACE ${isPro ? 'PRO' : 'FREE'}] ${buffer.length} bytes`);
-        const r = await fetch('https://api.sightengine.com/1.0/check.json', { method: 'POST', body: form });
-        traceData = await r.json();
+        traceData = await sightengineUpload(buffer, 'image/jpeg', 'frame.jpg');
       } else {
         const params = new URLSearchParams({ url: imageUrl, models: sightengineModels, api_user: apiUser, api_secret: apiSecret });
         console.log(`🔍 [TRACE ${isPro ? 'PRO' : 'FREE'}]`, imageUrl.substring(0, 80));
         const r = await fetch(`https://api.sightengine.com/1.0/check.json?${params.toString()}`, { headers: { 'Accept': 'application/json' } });
         traceData = await r.json();
+        // Sightengine downloads the image from its own servers, and some hosts
+        // turn those away (rate limits, hotlink protection). Fetch it from here
+        // instead, with the page as referer, and upload the bytes.
+        if (traceData.status === 'failure' && isDownloadFailure(traceData.error)) {
+          let img;
+          try {
+            img = await downloadImage(imageUrl, pageHost);
+          } catch (e) {
+            const err = new Error(`Image host refused Sightengine and us: ${e.message}`);
+            err.code = 'IMAGE_UNREACHABLE';
+            throw err;
+          }
+          console.log(`📥 [TRACE ${isPro ? 'PRO' : 'FREE'}] Sightengine couldn't download it; uploading ${img.buffer.length} bytes`);
+          traceData = await sightengineUpload(img.buffer, img.contentType, img.filename);
+        }
       }
       if (traceData.status === 'failure') {
         if (traceData.error?.type?.includes('quota') || traceData.error?.type?.includes('limit')) {
@@ -381,6 +399,18 @@ module.exports = async (req, res) => {
         // has to reach Sentry or it goes unnoticed for days.
         Sentry.captureMessage('SIGNAL (Hive) failed, using fallback', {
           level: 'warning', fingerprint: ['hive-failed'], extra: { reason: scrub(signalResult.reason) }
+        });
+      } else if (traceResult.reason?.code === 'IMAGE_UNREACHABLE') {
+        // Not an outage: this one image's host won't hand it over.
+        console.warn('⚠️ [IMAGE_UNREACHABLE]', traceResult.reason.message);
+        Sentry.captureMessage('Image host refused the download', {
+          level: 'warning', fingerprint: ['image-unreachable'],
+          extra: { imageHost: new URL(imageUrl).hostname, reason: scrub(traceResult.reason) }
+        });
+        await Sentry.flush(2000);
+        return res.status(422).json({
+          error: 'IMAGE_UNREACHABLE',
+          message: "This website wouldn't let us load the image. Save it and upload it at fauxspy.com/check."
         });
       } else {
         console.error('❌ [TRACE/Sightengine failed]', traceResult.reason?.message);
@@ -958,6 +988,53 @@ const C2PA_UUID = Buffer.from([
 ]);
 const C2PA_APP11_MARKER = 0xFFEB;
 const C2PA_MAX_READ_BYTES = 65536; // 64KB — enough to capture any JPEG APP segments
+
+// A server-side fetch must never reach these (SSRF).
+function isPrivateHost(hostname) {
+  const h = hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  return h === 'localhost' || h.endsWith('.localhost') || h === '::1' ||
+    /^(0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) ||
+    (h.includes(':') && /^(fc|fd|fe80)/.test(h));
+}
+
+function isDownloadFailure(seError) {
+  return seError?.code === 18 || /download/i.test(seError?.message || '');
+}
+
+const DOWNLOAD_MAX_BYTES = 10 * 1024 * 1024;
+
+// Redirects are followed by hand so every hop gets the private-address check.
+async function downloadImage(url, pageHost) {
+  const referer = /^[a-z0-9.-]+$/i.test(pageHost || '') ? `https://${pageHost}/` : null;
+  let current = url;
+  for (let hop = 0; hop < 4; hop++) {
+    const u = new URL(current);
+    if (!['http:', 'https:'].includes(u.protocol) || isPrivateHost(u.hostname)) throw new Error('blocked image address');
+    const res = await fetch(current, {
+      redirect: 'manual',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; FauxSpy/1.0; +https://www.fauxspy.com)',
+        'Accept': 'image/jpeg,image/png,image/webp;q=0.9,image/*;q=0.5',
+        ...(referer ? { 'Referer': referer } : {})
+      },
+      signal: AbortSignal.timeout(8000)
+    });
+    const location = res.headers.get('location');
+    if (res.status >= 300 && res.status < 400 && location) {
+      current = new URL(location, current).href;
+      continue;
+    }
+    if (!res.ok) throw new Error(`image host answered HTTP ${res.status}`);
+    const contentType = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!contentType.startsWith('image/')) throw new Error(`not an image (${contentType || 'no content type'})`);
+    if (Number(res.headers.get('content-length')) > DOWNLOAD_MAX_BYTES) throw new Error('image too large');
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (!buffer.length || buffer.length > DOWNLOAD_MAX_BYTES) throw new Error(`bad image size (${buffer.length} bytes)`);
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[contentType] || 'jpg';
+    return { buffer, contentType, filename: `image.${ext}` };
+  }
+  throw new Error('too many redirects');
+}
 
 async function analyzeImageHeader(imageUrl) {
   let buf;

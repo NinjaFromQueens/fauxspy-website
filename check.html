@@ -783,6 +783,7 @@
             'Invalid imageUrl': 'That URL couldn\'t be loaded. Try a direct image link (ending in .jpg, .png, .webp) or upload the file instead.',
             'imageUrl or imageData required': 'Please provide an image URL or upload a file.',
             'Cannot analyze data: or blob: URLs': 'That looks like a local blob URL. Save the image and upload it using the Upload tab.',
+            'IMAGE_UNREACHABLE': 'That website wouldn\'t let us load the image. Save it and upload it using the Upload tab.',
           };
           showError(errMap[data.error] || (r.status === 503
             ? 'Detection service is temporarily unavailable. Please try again in a moment.'
