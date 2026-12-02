@@ -2,6 +2,11 @@
 
 Automatic record of what was built and changed. Updated on every push to main.
 
+## 2026-12-02
+- Added ability to scan images that Sightengine's service can't download directly
+- Extension now fetches images itself when needed for content analysis
+- Improved image scanning coverage for previously failed detections
+
 ## 2026-11-16
 - Added Meta Pixel tracking to public pages for analytics
 - Implemented user consent requirement before tracking activation
