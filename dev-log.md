@@ -4,6 +4,8 @@ Automatic record of what was built and changed. Updated on every push to main.
 
 ## 2026-12-05
 - Added six new educational guides focused on AI-generated photo scams and AI labeling practices
+- Added an AI detector tool positioned at the top of the how-to guide
+- Created six new research-based guides covering AI photo scams and AI labeling
 
 ## 2026-12-02
 - Added ability to scan images that Sightengine's service can't download directly
