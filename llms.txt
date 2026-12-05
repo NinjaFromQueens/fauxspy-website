@@ -37,6 +37,14 @@ Key facts:
 - [What is C2PA (Content Credentials)](https://www.fauxspy.com/what-is-c2pa-content-credentials)
 - [SynthID checker](https://www.fauxspy.com/synthid-checker): how to check an image for Google's SynthID AI watermark, and what the result means
 
+## AI photo scams and AI content
+- [Fake travel photos and rental listings](https://www.fauxspy.com/ai-generated-travel-photos): how to spot AI-generated hotel, rental and attraction photos before you book
+- [AI fake damage photos and refund fraud](https://www.fauxspy.com/ai-refund-fraud-photos): how online sellers can spot AI-altered damage photos in refund claims
+- [Lost pet and puppy scams](https://www.fauxspy.com/pet-scam-ai-photos): AI-made photos of missing pets used to demand money, and holiday puppy scams
+- [Virtual kidnapping scams](https://www.fauxspy.com/virtual-kidnapping-scam): fake proof-of-life photos, FBI red flags, and what to do
+- [AI image labels](https://www.fauxspy.com/ai-image-labels): what the EU AI Act and California AI Transparency Act labeling rules mean
+- [What is AI slop](https://www.fauxspy.com/ai-slop): how to recognize it and the app settings that reduce it
+
 ## Statistics
 - [Romance scam statistics (FBI IC3)](https://www.fauxspy.com/romance-scam-statistics)
 - [Fake dating profile statistics](https://www.fauxspy.com/fake-dating-profile-statistics)
