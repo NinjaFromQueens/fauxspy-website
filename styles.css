@@ -726,6 +726,10 @@ kbd {
   font-size: 15px;
 }
 .landing-section p strong { color: var(--text-primary); }
+.faq-item a { color: var(--gold); }
+.faq-item a:hover { color: #fde68a; }
+.landing-note a { color: var(--gold); }
+.landing-note a:hover { color: #fde68a; }
 .landing-section a { color: var(--gold); text-decoration: none; }
 .landing-section a:hover { color: #fde68a; text-decoration: underline; }
 .landing-steps {
