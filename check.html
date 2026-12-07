@@ -45,7 +45,7 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is this really free?",
+        "name": "Is this AI detector really free?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes. The free tier gives you 3 image scans per day — no account, no email, no signup. Pro ($9.99/month) unlocks 200 scans a month, AI Photo vs. AI Art distinction, and deepfake detection."
@@ -72,7 +72,7 @@
         "name": "Is my image stored or shared?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. For URL scans, only the URL is passed to the detection API — we never download or store the image. For file uploads, the image is held in memory during the scan and discarded immediately. Results may be cached for up to 30 days against the same URL for performance."
+          "text": "No. For URL scans, the link is passed to our detection providers, which load the image themselves. If a site won't let them, our server downloads the image once, in memory, to pass it along. For file uploads, the image is sent to the detection providers and held in memory only for the scan. We don't store your images. Results may be cached for up to 30 days against the same URL for performance."
         }
       },
       {
@@ -338,7 +338,7 @@
           🕵️ Free &middot; No Account &middot; No Extension Needed
         </div>
         <h1>Free AI Image Detector: Is This Photo AI?</h1>
-        <p class="landing-subtitle">An AI detector for photos. Upload a picture or paste an image link and get a verdict with a confidence score in about 2 seconds — free, no signup required.</p>
+        <p class="landing-subtitle">A free AI picture detector: upload a photo or paste an image link and get a verdict with a confidence score in seconds. No signup required.</p>
       </div>
 
       <!-- ── Scanner widget ── -->
@@ -515,7 +515,7 @@
         <div style="display:flex;flex-direction:column;gap:1rem;max-width:640px;margin:0 auto;">
 
           <details style="background:var(--noir-card,#1e2536);border:1px solid var(--border-subtle,rgba(251,191,36,0.08));border-radius:10px;padding:1rem 1.25rem;">
-            <summary style="font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is this really free?<span>+</span></summary>
+            <summary style="font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is this AI detector really free?<span>+</span></summary>
             <p style="margin:0.75rem 0 0;color:var(--text-secondary,#cbd5e1);font-size:0.875rem;">Yes. The free tier gives you 3 image scans per day — no account, no email, no signup. Pro ($9.99/month) unlocks 200 scans a month, AI Photo vs. AI Art distinction, and deepfake detection.</p>
           </details>
 
@@ -531,7 +531,7 @@
 
           <details style="background:var(--noir-card,#1e2536);border:1px solid var(--border-subtle,rgba(251,191,36,0.08));border-radius:10px;padding:1rem 1.25rem;">
             <summary style="font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is my image stored or shared?<span>+</span></summary>
-            <p style="margin:0.75rem 0 0;color:var(--text-secondary,#cbd5e1);font-size:0.875rem;">No. For URL scans, only the URL is passed to the detection API — we never download or store the image. For file uploads, the image is held in memory during the scan and discarded immediately. Results may be cached for up to 30 days against the same URL for performance.</p>
+            <p style="margin:0.75rem 0 0;color:var(--text-secondary,#cbd5e1);font-size:0.875rem;">No. For URL scans, the link is passed to our detection providers, which load the image themselves. If a site won't let them, our server downloads the image once, in memory, to pass it along. For file uploads, the image is sent to the detection providers and held in memory only for the scan. We don't store your images. Results may be cached for up to 30 days against the same URL for performance.</p>
           </details>
 
           <details style="background:var(--noir-card,#1e2536);border:1px solid var(--border-subtle,rgba(251,191,36,0.08));border-radius:10px;padding:1rem 1.25rem;">
