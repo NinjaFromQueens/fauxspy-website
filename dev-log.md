@@ -2,6 +2,11 @@
 
 Automatic record of what was built and changed. Updated on every push to main.
 
+## 2026-12-07
+- Clarified that more than just the image URL is sent when scanning content
+- Added rankings for Hinge, Tinder, and Marketplace to page two
+- Published an AI guide alongside the dating app rankings
+
 ## 2026-12-05
 - Added six new educational guides focused on AI-generated photo scams and AI labeling practices
 - Added an AI detector tool positioned at the top of the how-to guide
