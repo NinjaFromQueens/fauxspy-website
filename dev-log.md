@@ -2,6 +2,10 @@
 
 Automatic record of what was built and changed. Updated on every push to main.
 
+## 2026-12-14
+- Added a guide about deepfake doctors and fake medical videos
+- Included information about deceptive GLP-1 (weight loss drug) advertisements
+
 ## 2026-12-07
 - Clarified that more than just the image URL is sent when scanning content
 - Added rankings for Hinge, Tinder, and Marketplace to page two
