@@ -135,6 +135,7 @@
     { "source": "/ai-image-labels", "destination": "/pages/ai-image-labels" },
     { "source": "/ai-slop", "destination": "/pages/ai-slop" },
     { "source": "/virtual-kidnapping-scam", "destination": "/pages/virtual-kidnapping-scam" },
+    { "source": "/deepfake-doctors", "destination": "/pages/deepfake-doctors" },
     { "source": "/facebook-marketplace-fake-photos", "destination": "/pages/facebook-marketplace-fake-photos" },
     { "source": "/fake-ai-job-applicants", "destination": "/pages/fake-ai-job-applicants" },
     { "source": "/faux-spy-vs-hive-moderation-sightengine", "destination": "/pages/faux-spy-vs-hive-moderation-sightengine" },

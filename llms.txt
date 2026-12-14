@@ -44,6 +44,7 @@ Key facts:
 - [Virtual kidnapping scams](https://www.fauxspy.com/virtual-kidnapping-scam): fake proof-of-life photos, FBI red flags, and what to do
 - [AI image labels](https://www.fauxspy.com/ai-image-labels): what the EU AI Act and California AI Transparency Act labeling rules mean
 - [What is AI slop](https://www.fauxspy.com/ai-slop): how to recognize it and the app settings that reduce it
+- [Deepfake doctors](https://www.fauxspy.com/deepfake-doctors): AI videos of real and invented doctors selling supplements and fake weight-loss drugs, and how to check a doctor is real
 
 ## Statistics
 - [Romance scam statistics (FBI IC3)](https://www.fauxspy.com/romance-scam-statistics)

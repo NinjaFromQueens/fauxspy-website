@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://www.fauxspy.com/protect-your-parents</loc>
-    <lastmod>2026-05-30</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://www.fauxspy.com/deepfake-statistics</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1112,7 +1112,7 @@
   </url>
   <url>
     <loc>https://www.fauxspy.com/what-is-a-deepfake</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1233,6 +1233,12 @@
   <url>
     <loc>https://www.fauxspy.com/virtual-kidnapping-scam</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.fauxspy.com/deepfake-doctors</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
