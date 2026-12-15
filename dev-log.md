@@ -2,6 +2,11 @@
 
 Automatic record of what was built and changed. Updated on every push to main.
 
+## 2026-12-15
+- Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
+- Added a comprehensive guide about deepfake doctors, including fake medical videos and deceptive GLP-1 drug advertisements
+- Implemented a safer inbox feature for the admin panel
+
 ## 2026-12-14
 - Added a guide about deepfake doctors and fake medical videos
 - Included information about deceptive GLP-1 (weight loss drug) advertisements
