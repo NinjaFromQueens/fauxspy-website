@@ -7,7 +7,7 @@ const { Resend } = require('resend');
 
 const crypto = require('crypto');
 
-const LISTS = { waitlist: 'waitlist', newsletter: 'newsletter', 'app-waitlist': 'app-waitlist' };
+const LISTS = { waitlist: 'waitlist', newsletter: 'newsletter', 'app-waitlist': 'app-waitlist', 'video-waitlist': 'video-waitlist' };
 const PLANS = ['monthly', 'yearly', 'video-monthly', 'video-yearly'];
 // Same default as webhook.js: what a trial starts with, before the plan's allowance.
 const TRIAL_TOKENS = parseInt(process.env.TRIAL_TOKENS) || 50;
@@ -225,7 +225,7 @@ ${escapeHtml(body).replace(/\n/g, '<br>')}
     }
   }
 
-  // ── GET waitlist / newsletter / app-waitlist ─────────────────────────────────
+  // ── GET waitlist / newsletter / app-waitlist / video-waitlist ─────────────────────────────────
   if (resource === 'waitlist') {
     const prefix = LISTS[req.query.list || 'waitlist'];
     if (!prefix) return res.status(400).json({ error: 'Unknown list' });

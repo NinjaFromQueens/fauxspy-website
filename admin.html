@@ -324,6 +324,7 @@
             <button type="button" data-list="waitlist" aria-pressed="true">Waitlist <span class="dim" data-count="waitlist"></span></button>
             <button type="button" data-list="newsletter" aria-pressed="false">Newsletter <span class="dim" data-count="newsletter"></span></button>
             <button type="button" data-list="app-waitlist" aria-pressed="false">App waitlist <span class="dim" data-count="app-waitlist"></span></button>
+            <button type="button" data-list="video-waitlist" aria-pressed="false">Video <span class="dim" data-count="video-waitlist"></span></button>
           </div>
           <input class="input" type="search" id="listsQuery" placeholder="Search email or source" aria-label="Search list" data-search>
           <span class="spacer"></span>
@@ -651,6 +652,7 @@
         tile({ label: 'Waitlist', value: lc ? fmtInt(lc.waitlist) : pending, tab: 'lists' }),
         tile({ label: 'Newsletter', value: lc ? fmtInt(lc.newsletter) : pending, tab: 'lists' }),
         tile({ label: 'App waitlist', value: lc ? fmtInt(lc['app-waitlist']) : pending, tab: 'lists' }),
+        tile({ label: 'Want video checking', value: lc ? fmtInt(lc['video-waitlist']) : pending, sub: 'Asked for an email when it launches', tab: 'lists' }),
         tile({ label: 'Phone checks a day', value: fn ? funnelPerDay(fn) : pending, sub: '30-day average', tab: 'funnel' }),
         tile({ label: 'Uninstall surveys', value: fb ? fmtInt(fb30) : pending, sub: fb ? 'Last 30 days · ' + fmtInt(fb.total) + ' all-time' : '', tab: 'feedback' }),
         tile({ label: 'Want a phone app', value: poll ? (pollTotal ? Math.round(pollYes / pollTotal * 100) + '%' : '—') : pending, sub: poll ? fmtInt(pollYes) + ' of ' + fmtInt(pollTotal) + ' answers' : '', tab: 'feedback' }),

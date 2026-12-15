@@ -58,6 +58,13 @@ async function main() {
 
   console.log('Result:', JSON.stringify(health, null, 2));
 
+  // A 401 body ({error:'Unauthorized'}) used to fall through as "healthy" and try to close
+  // open alerts. A wrong token means the monitor is broken, not that the API is fine.
+  if (health.overall !== 'ok' && health.overall !== 'fail') {
+    console.error('❌ /api/health did not return a health report. If it says Unauthorized, the ADMIN_TOKEN secret in GitHub does not match the one in Vercel.');
+    process.exit(1);
+  }
+
   // Find any open alert issues
   const openIssuesRaw = gh(`issue list --state open --search "${ALERT_TITLE} in:title" --json number,title`);
   const openIssues = JSON.parse(openIssuesRaw || '[]');
@@ -91,7 +98,8 @@ ${failedChecks}
   } else {
     // Healthy — close any open alerts
     for (const issue of openIssues) {
-      ghWithFile(`issue close ${issue.number} --comment`, `✅ API recovered at ${health.checkedAt}. All checks passing.`);
+      ghWithFile(`issue comment ${issue.number}`, `✅ API recovered at ${health.checkedAt}. All checks passing.`);
+      gh(`issue close ${issue.number}`);
       console.log(`✅ Closed alert issue #${issue.number}.`);
     }
     if (openIssues.length === 0) {

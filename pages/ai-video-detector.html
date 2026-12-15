@@ -154,7 +154,7 @@
           <p style="margin:0.75rem 0 0;font-size:0.75rem;color:var(--text-muted,#94a3b8);">Last updated <time datetime="2026-10-03">October 2026</time></p>
         </div>
         <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large" target="_blank" rel="noopener">🕵️ Add to Chrome — Free</a>
-        <p class="landing-note">Video detection is coming soon. Image checks work today: 3 free a day, no account.</p>
+        <p class="landing-note">Video detection is coming soon. Image checks work today: 3 free a day, no account. <a href="#notify">Get notified when video is ready →</a></p>
       </div>
 
       <div class="landing-section">
@@ -232,11 +232,18 @@
         <p>The check runs entirely through the extension — no need to download the video, copy a URL into a separate tool, or open another tab. You're already on the page. Click, wait, done.</p>
       </div>
 
-      <div class="landing-cta">
+      <div class="landing-cta" id="notify" style="scroll-margin-top:96px;">
         <h2>Video detection is coming soon</h2>
-        <p>Pro + Video will be the only tier with AI video analysis. Until it launches, Faux Spy checks images: 3 free a day, or 200 a month with Pro.</p>
-        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large" target="_blank" rel="noopener">🕵️ Add to Chrome — Free</a>
-        <p class="landing-note" style="margin-top:0.75rem;">Already a Pro subscriber? <a href="/pro" style="color:#3b82f6;">Compare plans →</a></p>
+        <p>Leave your email and we'll send you one message when Faux Spy can check videos. Until then, Faux Spy checks images: 3 free a day, or 200 a month with Pro.</p>
+        <form id="videoNotifyForm" style="max-width:460px;margin:0 auto;" novalidate>
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="newsletter-input-row">
+            <input type="email" id="videoNotifyEmail" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
+            <button type="submit" class="btn btn-primary">Notify me</button>
+          </div>
+          <p id="videoNotifyMsg" role="status" style="display:none;margin:0.75rem 0 0;font-size:0.875rem;"></p>
+        </form>
+        <p class="landing-note" style="margin-top:1.25rem;">One email when it launches. No newsletter. <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" target="_blank" rel="noopener">Add Faux Spy to Chrome, free →</a></p>
       </div>
 
     </div>
@@ -285,5 +292,44 @@
       </div>
     </div>
   </footer>
+  <script>
+    document.getElementById('videoNotifyForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const form = this;
+      const btn = form.querySelector('button[type="submit"]');
+      const msg = document.getElementById('videoNotifyMsg');
+      const email = document.getElementById('videoNotifyEmail').value.trim();
+      const show = (text, ok) => {
+        msg.style.display = 'block';
+        msg.style.color = ok ? 'var(--gold)' : '#f87171';
+        msg.textContent = text;
+      };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show('Enter a valid email address.', false);
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const ref = new URLSearchParams(location.search).get('ref');
+        const r = await fetch('/api/waitlist?list=video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, website: form.website.value, source: ref === 'extension' ? 'extension' : 'video-page' }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) {
+          show(d.alreadySubscribed ? "You're already on the list. We'll email you when video is ready." : "You're on the list. Check your inbox for a confirmation.", true);
+          form.reset();
+          btn.textContent = 'Saved ✓';
+        } else {
+          show(d.error || 'Something went wrong. Try again.', false);
+          btn.disabled = false;
+          btn.textContent = 'Notify me';
+        }
+      } catch {
+        show('Could not connect. Try again.', false);
+        btn.disabled = false;
+        btn.textContent = 'Notify me';
+      }
+    });
+  </script>
 </body>
 </html>

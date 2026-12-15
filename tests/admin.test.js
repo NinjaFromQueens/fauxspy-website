@@ -145,7 +145,7 @@ test('each signup list loads on its own, without IPs', async () => {
   assert.equal(res.body.signups[1].email, 'orphan@example.com');
   assert.equal((await call({ query: { resource: 'waitlist', list: 'license' } })).statusCode, 400);
   const counts = await call({ query: { resource: 'list-counts' } });
-  assert.deepEqual(counts.body.counts, { waitlist: 1, newsletter: 2, 'app-waitlist': 0 });
+  assert.deepEqual(counts.body.counts, { waitlist: 1, newsletter: 2, 'app-waitlist': 0, 'video-waitlist': 0 });
 });
 
 test('licenses list every plan once, newest first, and search by email or key', async () => {

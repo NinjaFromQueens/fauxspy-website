@@ -2,6 +2,7 @@
 // Handles both Pro waitlist signups and newsletter subscriptions.
 // Newsletter mode: POST /api/waitlist?list=newsletter (also reachable via /api/newsletter rewrite)
 // Waitlist mode:   POST /api/waitlist (default, unchanged behavior)
+// Video mode:      POST /api/waitlist?list=video (people who want video checking when it's back)
 
 const { Redis } = require('@upstash/redis');
 const kv = new Redis({
@@ -26,6 +27,7 @@ module.exports = async (req, res) => {
   try {
     const isNewsletter = req.query.list === 'newsletter';
     const isApp = req.query.list === 'app';
+    const isVideo = req.query.list === 'video';
     const { email, source, website } = req.body || {};
 
     // Honeypot — bots fill this field, humans don't see it
@@ -42,10 +44,11 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Invalid email format' });
     }
 
-    const prefix = isNewsletter ? 'newsletter' : isApp ? 'app-waitlist' : 'waitlist';
+    const prefix = isNewsletter ? 'newsletter' : isApp ? 'app-waitlist' : isVideo ? 'video-waitlist' : 'waitlist';
+    // Video signups asked for one launch email, so they stay out of the broadcast audiences.
     const audienceId = isNewsletter
       ? process.env.NEWSLETTER_AUDIENCE_ID
-      : process.env.RESEND_AUDIENCE_ID;
+      : isVideo ? null : process.env.RESEND_AUDIENCE_ID;
 
     // ========================================================================
     // STEP 1: Check for duplicate
@@ -71,7 +74,7 @@ module.exports = async (req, res) => {
     // ========================================================================
     const signupData = {
       email: cleanEmail,
-      source: source || (isNewsletter ? 'website-newsletter' : 'unknown'),
+      source: source || (isNewsletter ? 'website-newsletter' : isVideo ? 'video-page' : 'unknown'),
       timestamp: new Date().toISOString(),
       ip: req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown',
       userAgent: req.headers['user-agent'] || 'unknown'
@@ -117,7 +120,45 @@ module.exports = async (req, res) => {
         const resend = new Resend(process.env.RESEND_API_KEY);
         const fromEmail = process.env.RESEND_FROM_EMAIL || 'Faux Spy <hello@fauxspy.com>';
 
-        const emailPayload = isApp
+        const emailPayload = isVideo
+          ? {
+              from: fromEmail,
+              to: cleanEmail,
+              subject: "🎬 We'll tell you when Faux Spy can check videos",
+              html: `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 600px; margin: 0 auto; padding: 20px; background: #fff; }
+    .header { text-align: center; padding: 32px 0 16px; }
+    .logo { font-family: Georgia, serif; font-style: italic; font-size: 28px; font-weight: 800; color: #d97706; }
+    .badge { display: inline-block; padding: 6px 16px; background: #fbbf24; color: #1a1a1a; border-radius: 100px; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin: 12px 0; text-transform: uppercase; }
+    .content { padding: 24px; background: #fffbeb; border-left: 4px solid #fbbf24; border-radius: 0 8px 8px 0; margin: 16px 0; }
+    .footer { text-align: center; color: #9ca3af; font-size: 12px; padding: 24px 0 0; border-top: 1px solid #e5e7eb; margin-top: 24px; }
+    a { color: #d97706; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🕵️ Faux Spy</div>
+    <div class="badge">You're on the list</div>
+  </div>
+  <h2 style="margin:0 0 8px;">Got it. We'll email you when video checking is ready.</h2>
+  <p>Faux Spy can't check videos yet. When it can, you'll get one email from us saying so. Nothing else from this list.</p>
+  <div class="content">
+    <p style="margin:0 0 8px;"><strong>Until then:</strong></p>
+    <p style="margin:0;">Pause the video on a clear frame and take a screenshot. Then right-click the screenshot, or the video's thumbnail, and choose <strong>"Investigate this image"</strong>. Faux Spy checks it like any other image.</p>
+  </div>
+  <p><a href="https://www.fauxspy.com/blog/how-to-tell-if-video-is-ai-generated">How to spot an AI video yourself →</a></p>
+  <div class="footer">
+    <p>Faux Spy · <a href="https://www.fauxspy.com">fauxspy.com</a></p>
+    <p>You signed up at fauxspy.com/ai-video-detector. Changed your mind? Just reply "unsubscribe".</p>
+  </div>
+</body>
+</html>`,
+            }
+          : isApp
           ? {
               from: fromEmail,
               to: cleanEmail,
