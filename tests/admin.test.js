@@ -156,6 +156,7 @@ test('licenses list every plan once, newest first, and search by email or key', 
   sets.set('licenses:plan:monthly', new Set(['FAUX-AAAA-AAAA-AAAA', 'FAUX-BBBB-BBBB-BBBB']));
   sets.set('licenses:plan:yearly', new Set(['FAUX-AAAA-AAAA-AAAA']));
   const all = await call({ query: { resource: 'licenses' } });
+  assert.equal(all.body.trialTokens, 50);
   assert.deepEqual(all.body.licenses.map(l => l.key), ['FAUX-BBBB-BBBB-BBBB', 'FAUX-AAAA-AAAA-AAAA']);
   const byEmail = await call({ query: { resource: 'licenses', q: ' NEW@example.com ' } });
   assert.deepEqual(byEmail.body.licenses.map(l => l.key), ['FAUX-BBBB-BBBB-BBBB']);
@@ -179,12 +180,17 @@ test('revenue counts subscriptions by status and turns yearly prices into monthl
     { status: 'active', ...item(499, 'month') },
     { status: 'active', ...item(3600, 'year') },
     { status: 'trialing', ...item(499, 'month') },
-    { status: 'canceled', ...item(499, 'month') },
+    { status: 'canceled', ...item(499, 'month'), trial_end: 1000, ended_at: 999999 },
+    { status: 'canceled', ...item(499, 'month'), trial_end: 5000, ended_at: 5000 },
+    { status: 'canceled', ...item(499, 'month'), trial_end: 5000, ended_at: 4000 },
   ];
   stripeData.invoices = [{ amount_paid: 499, currency: 'usd' }, { amount_paid: 0, currency: 'usd' }];
   const res = await call({ query: { resource: 'revenue' } });
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body.byStatus, { active: 2, trialing: 1, canceled: 1 });
+  assert.deepEqual(res.body.byStatus, { active: 2, trialing: 1, canceled: 3 });
+  // A trial that ran out (or was cancelled during the trial) is not churn
+  assert.equal(res.body.trialsEnded, 2);
+  assert.equal(res.body.canceledAfterPaying, 1);
   assert.deepEqual(res.body.mrr, { usd: 799 });
   assert.deepEqual(res.body.paid30, { usd: 499 });
   assert.equal(res.body.paidCount, 1);

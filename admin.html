@@ -260,6 +260,7 @@
             <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="chip" data-filter="trial" aria-pressed="false">Trial</button>
             <button type="button" class="chip" data-filter="active" aria-pressed="false">Paying</button>
+            <button type="button" class="chip" data-filter="trial-ended" aria-pressed="false">Trial ended</button>
             <button type="button" class="chip" data-filter="ended" aria-pressed="false">Cancelled</button>
           </div>
         </form>
@@ -635,8 +636,8 @@
         const s = r.byStatus || {};
         rev = [
           tile({ label: 'Monthly recurring revenue', value: fmtMoney((r.mrr || {})[cur] || 0, cur), sub: 'Active subscriptions, yearly plans ÷ 12' + (r.truncated ? ' · first 100 only' : '') }),
-          tile({ label: 'Paying subscribers', value: fmtInt((s.active || 0) + (s.past_due || 0)), sub: fmtInt(s.canceled || 0) + ' cancelled all-time', tab: 'customers' }),
-          tile({ label: 'In free trial', value: fmtInt(s.trialing || 0), sub: 'Not charged yet', tab: 'customers' }),
+          tile({ label: 'Paying subscribers', value: fmtInt((s.active || 0) + (s.past_due || 0)), sub: fmtInt(r.canceledAfterPaying ?? s.canceled ?? 0) + ' cancelled after paying', tab: 'customers' }),
+          tile({ label: 'In free trial', value: fmtInt(s.trialing || 0), sub: fmtInt(r.trialsEnded || 0) + ' earlier trial' + (r.trialsEnded === 1 ? '' : 's') + ' ended without paying', tab: 'customers' }),
           tile({ label: 'Paid in the last 30 days', value: fmtMoney((r.paid30 || {})[paidCur] || 0, paidCur), sub: fmtInt(r.paidCount || 0) + ' paid invoice' + (r.paidCount === 1 ? '' : 's') }),
         ];
       }
@@ -701,22 +702,34 @@
     }
 
     // ── Customers ────────────────────────────────────────────────────────────
+    // A card-free trial that runs out is cancelled by Stripe, so the stored
+    // status alone can't tell it from a paying customer who left. A license
+    // that converted has trialEndsAt cleared (webhook.js), so one that still has
+    // it and ended by the trial's last day was never charged.
+    function endedInTrial(l) {
+      return l.status === 'cancelled' && l.trialEndsAt && (!l.cancelledAt || l.cancelledAt <= l.trialEndsAt + 86400000);
+    }
     function licenseState(l) {
+      if (endedInTrial(l)) return { key: 'trial-ended', label: 'Trial ended', cls: 'idle' };
       if (l.status === 'cancelled') return { key: 'ended', label: 'Cancelled', cls: 'idle' };
       if (l.status && l.status !== 'active') return { key: 'ended', label: l.status === 'inactive' ? 'Payment issue' : l.status, cls: 'bad' };
       if (l.trialEndsAt && l.trialEndsAt > Date.now()) return { key: 'trial', label: 'Trial', cls: 'trial' };
       return { key: 'active', label: 'Paying', cls: 'ok' };
+    }
+    function allowance(l) {
+      const st = licenseState(l).key;
+      return st === 'trial' || st === 'trial-ended' ? (state.licenses.trialTokens || 50) : l.tokensIncluded;
     }
     function renderCustomers() {
       const d = state.licenses;
       if (!d) return;
       const all = d.licenses || [];
       const rows = all.filter(l => state.customerFilter === 'all' || licenseState(l).key === state.customerFilter);
-      const counts = { trial: 0, active: 0, ended: 0 };
+      const counts = { trial: 0, active: 0, 'trial-ended': 0, ended: 0 };
       all.forEach(l => { counts[licenseState(l).key]++; });
       $('customerNote').textContent = state.customerQuery
         ? (all.length ? 'Found ' + all.length + ' for "' + state.customerQuery + '".' : 'No license for "' + state.customerQuery + '". Search by the exact email used at checkout or the full key.')
-        : fmtInt(all.length) + ' licenses · ' + counts.active + ' paying · ' + counts.trial + ' in trial · ' + counts.ended + ' cancelled. Click a row for the key and Stripe links.';
+        : fmtInt(all.length) + ' licenses · ' + counts.active + ' paying · ' + counts.trial + ' in trial · ' + counts['trial-ended'] + (counts['trial-ended'] === 1 ? ' trial' : ' trials') + ' ended without paying · ' + counts.ended + ' cancelled after paying. Click a row for details.';
       $('customerClear').hidden = !state.customerQuery;
       const tb = $('customersBody');
       if (!rows.length) {
@@ -726,8 +739,11 @@
       tb.innerHTML = rows.map((l, i) => {
         const st = licenseState(l);
         const isOpen = state.open.customers === l.key;
-        const tokens = fmtInt(l.tokenBalance) + (l.tokensIncluded ? '<span class="dim"> / ' + fmtInt(l.tokensIncluded) + '</span>' : '') + (l.topupBalance ? '<br><span class="dim" style="font-size:0.75rem;">+' + fmtInt(l.topupBalance) + ' top-up</span>' : '');
-        const renew = st.key === 'trial' ? 'Trial ends ' + fmtDate(l.trialEndsAt, false) : st.key === 'ended' ? (l.cancelledAt ? 'Cancelled ' + fmtDate(l.cancelledAt, false) : '—') : fmtDate(l.expiresAt, false);
+        const tokens = fmtInt(l.tokenBalance) + (allowance(l) ? '<span class="dim"> / ' + fmtInt(allowance(l)) + '</span>' : '') + (l.topupBalance ? '<br><span class="dim" style="font-size:0.75rem;">+' + fmtInt(l.topupBalance) + ' top-up</span>' : '');
+        const renew = st.key === 'trial' ? 'Trial ends ' + fmtDate(l.trialEndsAt, false)
+          : st.key === 'trial-ended' ? 'Trial ended ' + fmtDate(l.cancelledAt || l.trialEndsAt, false)
+          : st.key === 'ended' ? (l.cancelledAt ? 'Cancelled ' + fmtDate(l.cancelledAt, false) : '—')
+          : fmtDate(l.expiresAt, false);
         return '<tr class="row-click' + (isOpen ? ' is-open' : '') + '" tabindex="0" aria-expanded="' + isOpen + '" data-open="customers" data-id="' + esc(l.key) + '">' +
           '<td style="word-break:break-all;">' + esc(l.email || '—') + '<span class="show-sm dim" style="font-size:0.78rem;"><br>' + esc(PLAN_NAMES[l.plan] || l.plan || '—') + '</span></td>' +
           '<td class="nowrap hide-sm">' + esc(PLAN_NAMES[l.plan] || l.plan || '—') + '</td>' +
@@ -738,6 +754,14 @@
           (isOpen ? '<tr><td colspan="6" class="detail-cell">' + customerDetail(l) + '</td></tr>' : '');
       }).join('');
     }
+    function outcome(l) {
+      const k = licenseState(l).key;
+      if (k === 'trial-ended') return l.cancelledAt && l.cancelledAt < l.trialEndsAt - 3600000 ? 'Cancelled during the free trial. Never charged.' : 'Free trial ran out without a card. Never charged.';
+      if (k === 'trial') return 'In free trial. Not charged yet.';
+      if (k === 'ended') return 'Cancelled after paying.';
+      if (k === 'active') return 'Paying subscriber.';
+      return 'Status: ' + (l.status || 'unknown');
+    }
     function customerDetail(l) {
       const stripe = 'https://dashboard.stripe.com/';
       const field = (k, v) => '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>';
@@ -745,8 +769,9 @@
         field('License key', '<span class="mono">' + esc(l.key) + '</span>') +
         field('Email', esc(l.email || '—')) +
         field('Plan', esc(PLAN_NAMES[l.plan] || l.plan || '—')) +
-        field('Stored status', esc(l.status || '—')) +
-        field('Tokens left', fmtInt(l.tokenBalance) + ' of ' + fmtInt(l.tokensIncluded) + (l.topupBalance ? ' (+' + fmtInt(l.topupBalance) + ' top-up)' : '')) +
+        field('Outcome', esc(outcome(l))) +
+        field('Tokens left', fmtInt(l.tokenBalance) + ' of ' + fmtInt(allowance(l)) + (l.topupBalance ? ' (+' + fmtInt(l.topupBalance) + ' top-up)' : '')) +
+        (licenseState(l).key.startsWith('trial') ? field('Pro scans used in trial', fmtInt(Math.max(0, allowance(l) - (l.tokenBalance || 0))) + ' of ' + fmtInt(allowance(l))) : '') +
         field('Tokens last refilled', esc(fmtDate(l.lastTokenRefresh))) +
         field('Started', esc(fmtDate(l.createdAt))) +
         field('Trial ends', esc(fmtDate(l.trialEndsAt))) +

@@ -9,6 +9,8 @@ const crypto = require('crypto');
 
 const LISTS = { waitlist: 'waitlist', newsletter: 'newsletter', 'app-waitlist': 'app-waitlist' };
 const PLANS = ['monthly', 'yearly', 'video-monthly', 'video-yearly'];
+// Same default as webhook.js: what a trial starts with, before the plan's allowance.
+const TRIAL_TOKENS = parseInt(process.env.TRIAL_TOKENS) || 50;
 const CONTACT_STATUSES = new Set(['unread', 'read', 'replied']);
 const INBOX_STATUSES = new Set(['unread', 'read']);
 
@@ -317,7 +319,7 @@ ${escapeHtml(body).replace(/\n/g, '<br>')}
       const licenses = (await getMany(keys.map(k => `license:${k}`)))
         .filter(l => l && typeof l === 'object');
       licenses.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      return res.status(200).json({ total: licenses.length, licenses });
+      return res.status(200).json({ total: licenses.length, trialTokens: TRIAL_TOKENS, licenses });
     } catch (error) {
       console.error('Admin licenses error:', error);
       return res.status(500).json({ error: 'Failed to load licenses', message: error.message });
@@ -333,8 +335,15 @@ ${escapeHtml(body).replace(/\n/g, '<br>')}
       const subs = await stripe.subscriptions.list({ status: 'all', limit: 100 });
       const byStatus = {};
       const mrr = {};
+      // Stripe counts a card-free trial that ran out as "canceled", the same as
+      // a subscriber who paid and left. Split them so trials don't read as churn.
+      let trialsEnded = 0, canceledAfterPaying = 0;
       for (const sub of subs.data || []) {
         byStatus[sub.status] = (byStatus[sub.status] || 0) + 1;
+        if (sub.status === 'canceled') {
+          const endedInTrial = sub.trial_end && sub.ended_at && sub.ended_at <= sub.trial_end + 3600;
+          if (endedInTrial) trialsEnded++; else canceledAfterPaying++;
+        }
         if (sub.status !== 'active' && sub.status !== 'past_due') continue;
         for (const item of sub.items?.data || []) {
           const price = item.price || {};
@@ -356,6 +365,8 @@ ${escapeHtml(body).replace(/\n/g, '<br>')}
       return res.status(200).json({
         configured: true,
         byStatus,
+        trialsEnded,
+        canceledAfterPaying,
         mrr,
         paid30,
         paidCount,
