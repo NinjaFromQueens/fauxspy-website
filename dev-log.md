@@ -10,6 +10,11 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Rebuilt admin panel with new sections for managing customers, revenue, and feedback
 - Added safer inbox feature to the admin panel
 - Published new guide about deepfake doctors, including fake medical videos and GLP-1 ads
+- Changed video signup collection instead of selling paused subscription plans
+- Updated trial status display to show "Trial ended" instead of "Cancelled"
+- Rebuilt admin panel with new sections for customers, revenue, and feedback
+- Added safer inbox feature to admin panel
+- Added educational guide about deepfake doctors, fake medical videos, and AI ads
 
 ## 2026-12-14
 - Added a guide about deepfake doctors and fake medical videos
