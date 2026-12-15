@@ -4,350 +4,179 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Admin — Faux Spy</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/styles.css">
   <style>
-    .admin-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
+    :root {
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --info: #60a5fa;
+      --card: #1e2536;
+      --card-2: #161c2b;
+      --line: rgba(255,255,255,0.07);
+      --line-gold: rgba(251,191,36,0.14);
     }
-    .admin-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-    }
-    .admin-title {
-      font-family: 'Georgia', serif;
-      font-style: italic;
-      font-size: 1.6rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .admin-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    /* Login form */
-    #loginPanel {
-      max-width: 420px;
-      margin: 100px auto 0;
-      padding: 2.5rem;
-      background: #1e2536;
-      border: 1px solid rgba(251,191,36,0.15);
-      border-radius: 16px;
-    }
-    #loginPanel h2 {
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-      color: #fbbf24;
-    }
-    #loginPanel .login-error {
-      color: #f87171;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      display: none;
-    }
-    /* Token input */
-    .token-input {
-      width: 100%;
-      padding: 10px 14px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(251,191,36,0.25);
-      border-radius: 8px;
-      color: #f8fafc;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    .token-input:focus {
-      border-color: rgba(251,191,36,0.5);
-    }
+    body { background: #0a0e1a; }
+    .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+    [hidden] { display: none !important; }
+
+    /* Header */
+    .admin-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .admin-title { font-family: Georgia, serif; font-style: italic; font-size: 1.5rem; font-weight: 800; background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .admin-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .updated { font-size: 0.78rem; color: #64748b; }
+
     /* Buttons */
-    .btn-admin {
-      padding: 9px 20px;
-      border-radius: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: opacity 0.15s;
-    }
-    .btn-admin:hover { opacity: 0.85; }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      color: #0a0e1a;
-      width: 100%;
-      padding: 11px;
-      font-size: 1rem;
-    }
-    .btn-ghost {
-      background: rgba(255,255,255,0.07);
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .btn-blue {
-      background: rgba(59,130,246,0.15);
-      color: #60a5fa;
-      border: 1px solid rgba(59,130,246,0.3);
-    }
-    .btn-danger {
-      background: rgba(239,68,68,0.1);
-      color: #f87171;
-      border: 1px solid rgba(239,68,68,0.25);
-    }
+    .btn-admin { padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, opacity 0.15s; font-family: inherit; line-height: 1.2; white-space: nowrap; }
+    .btn-admin:disabled { opacity: 0.55; cursor: default; }
+    .btn-admin:focus-visible, .tab-btn:focus-visible, .seg button:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .btn-gold { background: var(--gradient-gold); color: #0a0e1a; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #cbd5e1; border-color: rgba(255,255,255,0.1); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
+    .btn-blue { background: rgba(59,130,246,0.14); color: #93c5fd; border-color: rgba(59,130,246,0.3); }
+    .btn-blue:hover:not(:disabled) { background: rgba(59,130,246,0.22); }
+    .btn-green { background: rgba(34,197,94,0.14); color: var(--ok); border-color: rgba(34,197,94,0.3); }
+    .btn-green:hover:not(:disabled) { background: rgba(34,197,94,0.22); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .linkish { background: none; border: none; color: #64748b; text-decoration: underline; cursor: pointer; font-size: 0.8rem; font-family: inherit; padding: 4px; }
+    .linkish:hover { color: var(--bad); }
+
+    /* Login */
+    #loginPanel { max-width: 420px; margin: 90px auto 0; padding: 2.25rem; background: var(--card); border: 1px solid var(--line-gold); border-radius: 16px; }
+    #loginPanel h1 { font-size: 1.15rem; margin: 0 0 1.25rem; color: var(--gold); }
+    .login-error { color: var(--bad); font-size: 0.85rem; margin-bottom: 1rem; }
+    .input { width: 100%; box-sizing: border-box; padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(251,191,36,0.22); border-radius: 8px; color: #f8fafc; font-size: 0.9rem; outline: none; font-family: inherit; }
+    .input:focus { border-color: rgba(251,191,36,0.55); box-shadow: 0 0 0 3px rgba(251,191,36,0.08); }
+    #loginPanel .input { margin-bottom: 14px; }
+    #loginPanel .btn-gold { width: 100%; padding: 11px; font-size: 0.95rem; }
+
     /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid rgba(251,191,36,0.12);
-      padding-bottom: 0;
-    }
-    .tab-btn {
-      padding: 10px 22px;
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .tab-btn.active {
-      color: #fbbf24;
-      border-bottom-color: #fbbf24;
-    }
-    .tab-btn:hover:not(.active) { color: #cbd5e1; }
-    /* Stats bar */
-    .stats-bar {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .stat-pill {
-      padding: 6px 16px;
-      background: #1e2536;
-      border: 1px solid rgba(251,191,36,0.15);
-      border-radius: 20px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-    }
-    .stat-pill strong { color: #fbbf24; }
-    .stat-pill.blue { border-color: rgba(59,130,246,0.25); }
-    .stat-pill.blue strong { color: #60a5fa; }
-    .stat-pill.red { border-color: rgba(239,68,68,0.25); }
-    .stat-pill.red strong { color: #f87171; }
+    .tabs { display: flex; gap: 2px; margin-bottom: 22px; border-bottom: 1px solid var(--line-gold); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; padding: 10px 16px; background: none; border: none; color: #94a3b8; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+    .tab-btn[aria-selected="true"] { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-btn:hover:not([aria-selected="true"]) { color: #e2e8f0; }
+    .count-badge { background: #ef4444; color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 0.7rem; font-weight: 700; }
+
+    /* Toolbar */
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar .input { width: auto; flex: 1 1 220px; max-width: 360px; padding: 8px 12px; }
+    .toolbar .spacer { flex: 1 1 auto; }
+    .toolbar select.input, select.input { flex: 0 0 auto; width: auto; cursor: pointer; }
+    select.input option { background: #1e2536; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .chip[aria-pressed="true"] { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.4); color: var(--gold); }
+    .seg { display: inline-flex; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+    .seg button { background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 0.85rem; padding: 6px 12px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+    .seg button[aria-pressed="true"] { background: rgba(251,191,36,0.14); color: var(--gold); }
+    .muted-note { color: #94a3b8; font-size: 0.82rem; margin: 0 0 14px; line-height: 1.55; }
+
+    /* Overview cards */
+    .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; font-weight: 700; margin: 22px 0 10px; }
+    .section-label:first-child { margin-top: 0; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-height: 88px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-family: inherit; color: inherit; }
+    button.tile { cursor: pointer; transition: border-color 0.15s; }
+    button.tile:hover { border-color: rgba(251,191,36,0.35); }
+    .tile-label { font-size: 0.8rem; color: #94a3b8; font-weight: 600; }
+    .tile-value { font-size: 1.6rem; font-weight: 700; color: #f8fafc; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .tile-sub { font-size: 0.76rem; color: #64748b; }
+    .tile.attn { border-color: rgba(239,68,68,0.35); }
+    .tile.attn .tile-value { color: #fecaca; }
+    .tile.calm .tile-value { color: #f8fafc; }
+    .panel-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .panel-card h2 { font-size: 0.95rem; margin: 0 0 4px; color: #f8fafc; }
+    .panel-card .card-sub { font-size: 0.78rem; color: #64748b; margin: 0 0 14px; }
+
+    /* Status (icon + label, never color alone) */
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+    .status.ok { color: var(--ok); }
+    .status.bad { color: var(--bad); }
+    .status.warn { color: var(--warn); }
+    .status.idle { color: #94a3b8; }
+    .health-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: #cbd5e1; gap: 10px; }
+    .health-row:last-of-type { border-bottom: none; }
+
+    /* Bar lists */
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: minmax(120px, 1.3fr) 2fr 64px; gap: 10px; align-items: center; font-size: 0.84rem; color: #cbd5e1; }
+    .bar-track { height: 10px; background: rgba(251,191,36,0.10); border-radius: 0 4px 4px 0; overflow: hidden; }
+    .bar-fill { height: 100%; background: #f59e0b; border-radius: 0 4px 4px 0; min-width: 2px; }
+    .bar-val { text-align: right; color: #f8fafc; font-variant-numeric: tabular-nums; }
+    .bar-val span { color: #64748b; font-size: 0.76rem; margin-left: 4px; }
+
     /* Table */
-    .data-table-wrap {
-      overflow-x: auto;
-      border: 1px solid rgba(251,191,36,0.1);
-      border-radius: 12px;
-    }
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.875rem;
-    }
-    .data-table th {
-      text-align: left;
-      padding: 12px 16px;
-      background: rgba(251,191,36,0.06);
-      color: #94a3b8;
-      font-weight: 600;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid rgba(251,191,36,0.1);
-      white-space: nowrap;
-    }
-    .data-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      color: #cbd5e1;
-      vertical-align: top;
-    }
+    .data-table-wrap { overflow-x: auto; border: 1px solid var(--line-gold); border-radius: 14px; background: rgba(15,20,25,0.4); }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .data-table th { text-align: left; padding: 11px 14px; background: rgba(251,191,36,0.05); color: #94a3b8; font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--line-gold); white-space: nowrap; }
+    .data-table th.num, .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .data-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); color: #cbd5e1; vertical-align: top; }
     .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
-    .badge-unread {
-      display: inline-block;
-      padding: 2px 8px;
-      background: rgba(239,68,68,0.15);
-      color: #f87171;
-      border: 1px solid rgba(239,68,68,0.3);
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .badge-read {
-      display: inline-block;
-      padding: 2px 8px;
-      background: rgba(255,255,255,0.05);
-      color: #64748b;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .msg-preview {
-      max-width: 320px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      color: #94a3b8;
-    }
-    .msg-expand {
-      max-width: 320px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: #cbd5e1;
-      cursor: pointer;
-    }
-    .msg-expand::after {
-      content: ' ▲ collapse';
-      font-size: 0.7rem;
-      color: #64748b;
-    }
-    .msg-preview::after {
-      content: ' ▼ expand';
-      font-size: 0.7rem;
-      color: #64748b;
-    }
-    .email-link {
-      color: #60a5fa;
-      text-decoration: none;
-    }
+    .data-table tbody tr.row-click { cursor: pointer; }
+    .data-table tbody tr.row-click:hover td { background: rgba(255,255,255,0.025); }
+    .data-table tbody tr.row-click:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .data-table tr.is-unread td { color: #f8fafc; font-weight: 600; }
+    .data-table tr.is-open td { background: rgba(255,255,255,0.03); }
+    .nowrap { white-space: nowrap; }
+    .show-sm { display: none; }
+    .dim { color: #64748b; }
+    .preview { max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #94a3b8; font-weight: 400 !important; }
+    .email-link { color: #93c5fd; text-decoration: none; }
     .email-link:hover { text-decoration: underline; }
-    /* Empty / loading states */
-    .state-msg {
-      padding: 48px;
-      text-align: center;
-      color: #64748b;
-      font-size: 0.9rem;
-    }
-    .spinner {
-      display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(251,191,36,0.2);
-      border-top-color: #fbbf24;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
+    .state-msg { padding: 40px 20px; text-align: center; color: #64748b; font-size: 0.9rem; }
+    .state-msg.err { color: var(--bad); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; border: 1px solid; white-space: nowrap; }
+    .badge.unread, .badge.bad { background: rgba(239,68,68,0.12); color: var(--bad); border-color: rgba(239,68,68,0.3); }
+    .badge.read, .badge.idle { background: rgba(255,255,255,0.04); color: #94a3b8; border-color: rgba(255,255,255,0.1); }
+    .badge.replied, .badge.ok { background: rgba(34,197,94,0.1); color: var(--ok); border-color: rgba(34,197,94,0.28); }
+    .badge.trial { background: rgba(59,130,246,0.12); color: #93c5fd; border-color: rgba(59,130,246,0.3); }
+    .badge.warn { background: rgba(251,191,36,0.1); color: var(--warn); border-color: rgba(251,191,36,0.3); }
+
+    /* Detail rows */
+    .detail-cell { padding: 18px 20px !important; background: #111827 !important; border-top: 2px solid rgba(251,191,36,0.2); cursor: default; }
+    .meta { background: rgba(15,23,42,0.8); border: 1px solid var(--line); border-left: 3px solid rgba(251,191,36,0.5); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; line-height: 1.9; word-break: break-word; }
+    .meta b { color: #64748b; font-weight: 600; display: inline-block; min-width: 70px; }
+    .body-text { white-space: pre-wrap; word-break: break-word; color: #e2e8f0; font-size: 0.9rem; line-height: 1.7; max-height: 420px; overflow-y: auto; background: #0f172a; border: 1px solid var(--line); padding: 14px 16px; border-radius: 8px; margin-bottom: 14px; font-weight: 400; }
+    .email-frame { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 8px; display: block; }
+    .frame-note { font-size: 0.76rem; color: #64748b; margin-bottom: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .reply-form { padding-top: 14px; border-top: 1px solid var(--line); }
+    .reply-form label { font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 6px; }
+    .reply-form textarea { width: 100%; min-height: 130px; padding: 12px 14px; background: #0f172a; border: 1px solid rgba(251,191,36,0.22); border-radius: 8px; color: #f8fafc; font-size: 0.875rem; font-family: inherit; resize: vertical; outline: none; box-sizing: border-box; line-height: 1.6; }
+    .reply-form textarea:focus { border-color: rgba(251,191,36,0.55); }
+    .reply-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; font-size: 0.84rem; margin-bottom: 12px; }
+    .kv-grid div { display: flex; flex-direction: column; gap: 2px; }
+    .kv-grid span:first-child { color: #64748b; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kv-grid span:last-child { color: #e2e8f0; word-break: break-all; }
+
+    /* Toast */
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f172a; border: 1px solid rgba(251,191,36,0.35); color: #f8fafc; padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; box-shadow: 0 10px 30px rgba(0,0,0,0.4); z-index: 50; max-width: calc(100vw - 32px); }
+    #toast.err { border-color: rgba(239,68,68,0.5); }
+
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(251,191,36,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    /* Signout */
-    .sign-out-link {
-      font-size: 0.8rem;
-      color: #64748b;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .sign-out-link:hover { color: #f87171; }
-    #mainPanel { display: none; }
-    /* Inbox styles */
-    .badge-replied {
-      display: inline-block;
-      padding: 2px 8px;
-      background: rgba(34,197,94,0.1);
-      color: #4ade80;
-      border: 1px solid rgba(34,197,94,0.25);
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .inbox-row { cursor: pointer; }
-    .inbox-row.expanded { background: rgba(255,255,255,0.03); }
-    .inbox-detail {
-      padding: 20px 24px;
-      background: #111827;
-      border-top: 2px solid rgba(251,191,36,0.2);
-    }
-    .inbox-body {
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: #e2e8f0;
-      font-size: 0.9rem;
-      line-height: 1.75;
-      max-height: 400px;
-      overflow-y: auto;
-      background: #0f172a;
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 16px 18px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    .reply-form {
-      margin-top: 0;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .reply-form textarea {
-      width: 100%;
-      min-height: 130px;
-      padding: 12px 14px;
-      background: #0f172a;
-      border: 1px solid rgba(251,191,36,0.25);
-      border-radius: 8px;
-      color: #f8fafc;
-      font-size: 0.875rem;
-      font-family: inherit;
-      resize: vertical;
-      outline: none;
-      box-sizing: border-box;
-      line-height: 1.6;
-    }
-    .reply-form textarea:focus { border-color: rgba(251,191,36,0.55); box-shadow: 0 0 0 2px rgba(251,191,36,0.08); }
-    .reply-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-    .reply-status { font-size: 0.8rem; }
-    .reply-status.ok { color: #4ade80; }
-    .reply-status.err { color: #f87171; }
-    .btn-green {
-      background: rgba(34,197,94,0.15);
-      color: #4ade80;
-      border: 1px solid rgba(34,197,94,0.3);
-    }
-    .btn-green:hover { background: rgba(34,197,94,0.25); }
-    .email-meta-header {
-      background: rgba(15,23,42,0.8);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-left: 3px solid rgba(251,191,36,0.5);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 0.85rem;
-      line-height: 2;
-    }
-    .meta-label {
-      color: #64748b;
-      font-weight: 600;
-      display: inline-block;
-      width: 62px;
-      flex-shrink: 0;
-    }
-    .email-frame {
-      width: 100%;
-      min-height: 200px;
-      max-height: 560px;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px;
-      background: #fff;
-      margin-bottom: 16px;
-      display: block;
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+    @media (max-width: 640px) {
+      .admin-wrap { padding: 18px 12px 60px; }
+      .tile-value { font-size: 1.35rem; }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .tile { padding: 12px 14px; }
+      .bar-row { grid-template-columns: 1fr 64px; }
+      .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; }
+      .toolbar .input { max-width: none; }
+      .hide-sm { display: none; }
+      .show-sm { display: inline !important; }
+      .data-table th, .data-table td { padding: 10px 10px; }
+      .preview { max-width: 160px; }
     }
   </style>
 </head>
@@ -358,203 +187,215 @@
         <img src="/logo.png" alt="Faux Spy" width="32" height="32">
         <span class="nav-brand">Faux Spy</span>
       </a>
-      <div style="font-size:0.8rem;color:#64748b;font-style:italic;">Admin Panel</div>
+      <div style="font-size:0.8rem;color:#64748b;font-style:italic;">Admin</div>
     </div>
   </nav>
 
   <!-- LOGIN -->
-  <div id="loginPanel">
-    <h2>🔐 Admin Access</h2>
-    <div class="login-error" id="loginError">Invalid token. Try again.</div>
-    <input type="password" class="token-input" id="tokenInput" placeholder="Admin token" autocomplete="off">
-    <button class="btn-admin btn-gold" onclick="login()">Access Panel</button>
-  </div>
+  <form id="loginPanel" autocomplete="off">
+    <h1>Admin access</h1>
+    <div class="login-error" id="loginError" role="alert" hidden></div>
+    <label for="tokenInput" class="tile-label" style="display:block;margin-bottom:6px;">Admin token</label>
+    <input type="password" class="input" id="tokenInput" autocomplete="off" required>
+    <button type="submit" class="btn-admin btn-gold" id="loginBtn">Sign in</button>
+  </form>
 
   <!-- MAIN PANEL -->
-  <div id="mainPanel">
+  <main id="mainPanel" hidden>
     <div class="admin-wrap">
       <div class="admin-header">
         <div class="admin-title">Faux Spy Admin</div>
         <div class="admin-actions">
-          <button class="btn-admin btn-ghost" onclick="refresh()">↻ Refresh</button>
-          <span class="sign-out-link" onclick="signOut()">Sign out</span>
+          <span class="updated" id="updatedAt" aria-live="polite"></span>
+          <button class="btn-admin btn-ghost" id="refreshBtn" type="button">↻ Refresh</button>
+          <button class="linkish" id="signOutBtn" type="button">Sign out</button>
         </div>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="tabMessages" onclick="switchTab('messages')">📬 Messages</button>
-        <button class="tab-btn" id="tabWaitlist" onclick="switchTab('waitlist')">📋 Waitlist</button>
-        <button class="tab-btn" id="tabInbox" onclick="switchTab('inbox')">📥 Inbox <span id="inboxBadge" style="display:none;background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:0.7rem;font-weight:700;margin-left:4px;"></span></button>
-        <button class="tab-btn" id="tabFunnel" onclick="switchTab('funnel')">📱 Phone funnel</button>
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab-btn" role="tab" data-tab="overview">Overview</button>
+        <button class="tab-btn" role="tab" data-tab="customers">Customers</button>
+        <button class="tab-btn" role="tab" data-tab="messages">Messages <span class="count-badge" id="badge-messages" hidden></span></button>
+        <button class="tab-btn" role="tab" data-tab="inbox">Inbox <span class="count-badge" id="badge-inbox" hidden></span></button>
+        <button class="tab-btn" role="tab" data-tab="lists">Lists</button>
+        <button class="tab-btn" role="tab" data-tab="feedback">Feedback</button>
+        <button class="tab-btn" role="tab" data-tab="funnel">Phone funnel</button>
       </div>
 
-      <!-- PHONE FUNNEL TAB -->
-      <div id="panelFunnel" style="display:none;">
-        <div class="stats-bar" id="statsFunnel">
-          <div class="stat-pill"><span class="spinner"></span> Loading…</div>
+      <!-- OVERVIEW -->
+      <section id="panel-overview" role="tabpanel" hidden>
+        <div class="section-label">Needs attention</div>
+        <div class="tiles" id="attnTiles"></div>
+
+        <div class="section-label">Revenue <span class="dim" style="text-transform:none;letter-spacing:0;font-weight:500;">· from Stripe</span></div>
+        <div class="tiles" id="revenueTiles"></div>
+
+        <div class="section-label">Audience</div>
+        <div class="tiles" id="audienceTiles"></div>
+
+        <div class="section-label">System</div>
+        <div class="grid-2">
+          <div class="panel-card">
+            <h2>Detection providers</h2>
+            <p class="card-sub">Checks the API keys are accepted. It can't see a monthly quota running out, so check a real scan after any outage.</p>
+            <div id="healthRows"><div class="state-msg"><span class="spinner"></span></div></div>
+            <div style="margin-top:12px;"><button class="btn-admin btn-ghost btn-sm" id="healthBtn" type="button">Run check again</button></div>
+          </div>
+          <div class="panel-card">
+            <h2>Why people uninstalled</h2>
+            <p class="card-sub" id="ovFeedbackSub">From the survey on the goodbye page</p>
+            <div class="bars" id="ovFeedbackBars"></div>
+          </div>
         </div>
-        <p style="color:#94a3b8;font-size:0.82rem;margin:0 0 14px;">Anonymous counts from /api/funnel, phone vs desktop. Decide on a native app when, over a month: 50+ phone checks a day, 10+ phone trials, and 100+ home-screen installs or app-list signups.</p>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="panel-customers" role="tabpanel" hidden>
+        <form class="toolbar" id="customerSearch">
+          <input class="input" type="search" id="customerQuery" placeholder="Find by email or license key" aria-label="Find by email or license key" data-search>
+          <button class="btn-admin btn-ghost" type="submit">Search</button>
+          <button class="btn-admin btn-ghost" type="button" id="customerClear" hidden>Show all</button>
+          <span class="spacer"></span>
+          <div class="chips" id="customerChips" role="group" aria-label="Filter by status">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="trial" aria-pressed="false">Trial</button>
+            <button type="button" class="chip" data-filter="active" aria-pressed="false">Paying</button>
+            <button type="button" class="chip" data-filter="ended" aria-pressed="false">Cancelled</button>
+          </div>
+        </form>
+        <p class="muted-note" id="customerNote"></p>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Phone · 7 days</th>
-                <th>Desktop · 7 days</th>
-                <th>Phone · 30 days</th>
-                <th>Desktop · 30 days</th>
-              </tr>
-            </thead>
-            <tbody id="funnelBody">
-              <tr><td colspan="5" class="state-msg"><span class="spinner"></span> Loading…</td></tr>
-            </tbody>
+            <thead><tr><th>Customer</th><th class="hide-sm">Plan</th><th>Status</th><th class="num">Tokens</th><th class="hide-sm">Renews / ends</th><th class="hide-sm">Started</th></tr></thead>
+            <tbody id="customersBody"><tr><td colspan="6" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- MESSAGES TAB -->
-      <div id="panelMessages">
-        <div class="stats-bar" id="statsMessages">
-          <div class="stat-pill"><span class="spinner"></span> Loading…</div>
+      <!-- MESSAGES -->
+      <section id="panel-messages" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input class="input" type="search" id="messagesQuery" placeholder="Search name, email or text" aria-label="Search messages" data-search>
+          <select class="input" id="messagesFilter" aria-label="Show">
+            <option value="all">All</option>
+            <option value="unread">Unread</option>
+            <option value="read">Read, not replied</option>
+            <option value="replied">Replied</option>
+          </select>
+          <span class="spacer"></span>
+          <button class="btn-admin btn-blue" type="button" data-export="contact">⬇ Export CSV</button>
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;">
-          <button class="btn-admin btn-blue" onclick="exportCSV('contact')">⬇ Export CSV</button>
+        <p class="muted-note" id="messagesNote"></p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>From</th><th class="hide-sm">Topic</th><th class="hide-sm">Message</th><th>Status</th></tr></thead>
+            <tbody id="messagesBody"><tr><td colspan="5" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INBOX -->
+      <section id="panel-inbox" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input class="input" type="search" id="inboxQuery" placeholder="Search sender or subject" aria-label="Search inbox" data-search>
+          <select class="input" id="inboxFilter" aria-label="Show">
+            <option value="all">All</option>
+            <option value="unread">Unread</option>
+            <option value="read">Read, not replied</option>
+            <option value="replied">Replied</option>
+          </select>
+          <span class="spacer"></span>
+          <button class="btn-admin btn-blue" type="button" id="syncBtn" title="Import emails Resend received that aren't in the inbox yet">⬇ Sync from Resend</button>
+        </div>
+        <p class="muted-note" id="inboxNote"></p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>From</th><th>Subject</th><th>Status</th></tr></thead>
+            <tbody id="inboxBody"><tr><td colspan="4" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LISTS -->
+      <section id="panel-lists" role="tabpanel" hidden>
+        <div class="toolbar">
+          <div class="seg" id="listSeg" role="group" aria-label="Which list">
+            <button type="button" data-list="waitlist" aria-pressed="true">Waitlist <span class="dim" data-count="waitlist"></span></button>
+            <button type="button" data-list="newsletter" aria-pressed="false">Newsletter <span class="dim" data-count="newsletter"></span></button>
+            <button type="button" data-list="app-waitlist" aria-pressed="false">App waitlist <span class="dim" data-count="app-waitlist"></span></button>
+          </div>
+          <input class="input" type="search" id="listsQuery" placeholder="Search email or source" aria-label="Search list" data-search>
+          <span class="spacer"></span>
+          <button class="btn-admin btn-ghost" type="button" id="copyEmailsBtn">Copy emails</button>
+          <button class="btn-admin btn-blue" type="button" data-export="list">⬇ Export CSV</button>
+        </div>
+        <p class="muted-note" id="listsNote"></p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Date</th><th>Email</th><th>Source</th></tr></thead>
+            <tbody id="listsBody"><tr><td colspan="3" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section id="panel-feedback" role="tabpanel" hidden>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="panel-card">
+            <h2>Why people uninstalled</h2>
+            <p class="card-sub" id="feedbackSub"></p>
+            <div class="bars" id="feedbackBars"></div>
+          </div>
+          <div class="panel-card">
+            <h2>Would you use a phone app?</h2>
+            <p class="card-sub" id="pollSub">Asked under photo-check results</p>
+            <div class="bars" id="pollBars"></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <select class="input" id="feedbackFilter" aria-label="Reason"><option value="all">All reasons</option></select>
+          <label class="tile-label" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="feedbackTextOnly"> Only with a comment</label>
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Topic</th>
-                <th>Message</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="messagesBody">
-              <tr><td colspan="6" class="state-msg"><span class="spinner"></span> Loading…</td></tr>
-            </tbody>
+            <thead><tr><th>Date</th><th>Reason</th><th>Comment</th><th class="hide-sm">Version</th></tr></thead>
+            <tbody id="feedbackBody"><tr><td colspan="4" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- WAITLIST TAB -->
-      <div id="panelWaitlist" style="display:none;">
-        <div class="stats-bar" id="statsWaitlist">
-          <div class="stat-pill"><span class="spinner"></span> Loading…</div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;">
-          <button class="btn-admin btn-blue" onclick="exportCSV('waitlist')">⬇ Export CSV</button>
-        </div>
+      <!-- PHONE FUNNEL -->
+      <section id="panel-funnel" role="tabpanel" hidden>
+        <div class="tiles" id="funnelTiles" style="margin-bottom:16px;"></div>
+        <p class="muted-note">Anonymous counts from /api/funnel, phone vs desktop. Decide on a native app when, over a month: 50+ phone checks a day, 10+ phone trials, and 100+ home-screen installs or app-list signups.</p>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Email</th>
-                <th>Source</th>
-              </tr>
-            </thead>
-            <tbody id="waitlistBody">
-              <tr><td colspan="3" class="state-msg"><span class="spinner"></span> Loading…</td></tr>
-            </tbody>
+            <thead><tr><th>Step</th><th class="num">Phone · 7d</th><th class="num">Desktop · 7d</th><th class="num">Phone · 30d</th><th class="num">Desktop · 30d</th></tr></thead>
+            <tbody id="funnelBody"><tr><td colspan="5" class="state-msg"><span class="spinner"></span> Loading…</td></tr></tbody>
           </table>
         </div>
-      </div>
-
-      <!-- INBOX TAB -->
-      <div id="panelInbox" style="display:none;">
-        <div class="stats-bar" id="statsInbox" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div class="stat-pill"><span class="spinner"></span> Loading…</div>
-          <button class="btn-admin" id="btnBackfill" onclick="backfillInbox()" style="margin-left:auto;background:#1e3a5f;color:#93c5fd;border:1px solid #3b82f6;" title="Import all past emails from Resend into the inbox">⬇ Sync from Resend</button>
-        </div>
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>From</th>
-                <th>Subject</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="inboxBody">
-              <tr><td colspan="4" class="state-msg"><span class="spinner"></span> Loading…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+      </section>
     </div>
-  </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
+  (function () {
     const SESSION_KEY = 'fs_admin_token';
-    let currentTab = 'messages';
-    let cachedToken = '';
-    let inboxMessages = [];
-
-    function getToken() {
-      return sessionStorage.getItem(SESSION_KEY) || '';
-    }
-
-    function signOut() {
-      sessionStorage.removeItem(SESSION_KEY);
-      cachedToken = '';
-      document.getElementById('mainPanel').style.display = 'none';
-      document.getElementById('loginPanel').style.display = 'block';
-      document.getElementById('tokenInput').value = '';
-      document.getElementById('loginError').style.display = 'none';
-    }
-
-    function showUnauthorized() {
-      signOut();
-      document.getElementById('loginError').textContent = 'Token rejected or expired. Re-enter your admin token.';
-      document.getElementById('loginError').style.display = 'block';
-    }
-
-    async function login() {
-      const input = document.getElementById('tokenInput');
-      const token = input.value.trim();
-      if (!token) return;
-      document.getElementById('loginError').style.display = 'none';
-
-      // Quick validation — try fetching contact with this token
-      try {
-        const res = await fetch('/api/admin/contact?token=' + encodeURIComponent(token));
-        if (res.status === 401 || res.status === 403) {
-          document.getElementById('loginError').textContent = 'Invalid token. Try again.';
-          document.getElementById('loginError').style.display = 'block';
-          return;
-        }
-        sessionStorage.setItem(SESSION_KEY, token);
-        cachedToken = token;
-        showPanel();
-        const data = await res.json();
-        renderMessages(data);
-        fetchWaitlist();
-        fetchInbox();
-        fetchFunnel();
-      } catch (e) {
-        document.getElementById('loginError').textContent = 'Could not reach API. Check your connection.';
-        document.getElementById('loginError').style.display = 'block';
-      }
-    }
-
-    function showPanel() {
-      document.getElementById('loginPanel').style.display = 'none';
-      document.getElementById('mainPanel').style.display = 'block';
-    }
-
-    async function fetchMessages() {
-      const token = getToken();
-      const res = await fetch('/api/admin/contact?token=' + encodeURIComponent(token));
-      if (res.status === 401 || res.status === 403) { showUnauthorized(); return; }
-      const data = await res.json();
-      renderMessages(data);
-    }
-
+    const TABS = ['overview', 'customers', 'messages', 'inbox', 'lists', 'feedback', 'funnel'];
+    const REASONS = {
+      not_working: "Didn't work on a site they use",
+      wrong_results: 'Results seemed wrong',
+      too_few_scans: '3 free scans a day not enough',
+      too_expensive: 'Pro costs too much',
+      privacy: 'Privacy concerns',
+      not_needed: "Don't need it anymore",
+      other: 'Something else',
+    };
+    const PROVIDERS = { sightengine: 'Sightengine', thehive: 'Hive' };
+    const POLL = { iphone: 'Yes, on iPhone', android: 'Yes, on Android', no: 'No' };
+    const PLAN_NAMES = { monthly: 'Pro monthly', yearly: 'Pro yearly', 'video-monthly': 'Pro + Video monthly', 'video-yearly': 'Pro + Video yearly' };
     const FUNNEL_LABELS = {
       visit: 'Visited a page with the photo checker',
       check: 'Started a check',
@@ -571,338 +412,693 @@
       share: 'Shared a photo to the app',
     };
 
-    async function fetchFunnel() {
-      const token = getToken();
-      const res = await fetch('/api/admin/data?resource=funnel&token=' + encodeURIComponent(token));
-      if (res.status === 401 || res.status === 403) { showUnauthorized(); return; }
-      renderFunnel(await res.json());
-    }
+    const state = {
+      tab: 'overview',
+      contact: null, inbox: null, licenses: null, revenue: null, listCounts: null,
+      list: 'waitlist', listData: {}, feedback: null, poll: null, funnel: null, health: null,
+      customerFilter: 'all', customerQuery: '',
+      open: { messages: null, inbox: null, customers: null },
+      showImages: {},
+    };
 
-    function renderFunnel(data) {
-      const days = data.days || [];
-      const sum = (n, step, device) => days.slice(0, n).reduce((t, d) => t + Number((d.counts || {})[step + ':' + device] || 0), 0);
-      const steps = data.steps || Object.keys(FUNNEL_LABELS);
-      document.getElementById('funnelBody').innerHTML = steps.map(step =>
-        '<tr' + (step === 'install_prompt' ? ' style="border-top:2px solid rgba(251,191,36,0.25);"' : '') + '>' +
-          '<td>' + esc(FUNNEL_LABELS[step] || step) + '</td>' +
-          '<td>' + sum(7, step, 'phone') + '</td><td>' + sum(7, step, 'desktop') + '</td>' +
-          '<td>' + sum(30, step, 'phone') + '</td><td>' + sum(30, step, 'desktop') + '</td>' +
-        '</tr>').join('');
-      const tracked = days.filter(d => Object.keys(d.counts || {}).length).map(d => d.date).sort();
-      const perDay = tracked.length ? (sum(30, 'check', 'phone') / tracked.length).toFixed(1) : '0';
-      document.getElementById('statsFunnel').innerHTML =
-        '<div class="stat-pill"><strong>' + perDay + '</strong> phone checks a day</div>' +
-        '<div class="stat-pill"><strong>' + sum(30, 'trial', 'phone') + '</strong> phone trials (30 days)</div>' +
-        '<div class="stat-pill"><strong>' + (sum(30, 'installed', 'phone') + sum(30, 'app_open', 'phone')) + '</strong> installs + home-screen opens</div>' +
-        '<div class="stat-pill">' + (tracked.length ? 'Counting since ' + esc(tracked[0]) : 'No counts yet') + '</div>';
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const fmtInt = (n) => Number(n || 0).toLocaleString('en-US');
+    function fmtMoney(cents, cur) {
+      const digits = Number(cents || 0) % 100 ? 2 : 0;
+      return (Number(cents || 0) / 100).toLocaleString('en-US', { style: 'currency', currency: (cur || 'usd').toUpperCase(), minimumFractionDigits: digits, maximumFractionDigits: digits });
     }
-
-    async function fetchWaitlist() {
-      const token = getToken();
-      const res = await fetch('/api/admin/waitlist?token=' + encodeURIComponent(token));
-      if (res.status === 401 || res.status === 403) { showUnauthorized(); return; }
-      const data = await res.json();
-      renderWaitlist(data);
-    }
-
-    function formatDate(ts) {
+    function fmtDate(ts, withTime = true) {
       if (!ts) return '—';
       const d = new Date(ts);
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-        + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      if (isNaN(d)) return '—';
+      const opts = { month: 'short', day: 'numeric' };
+      if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+      return d.toLocaleDateString('en-US', opts) + (withTime ? ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
+    }
+    function ago(ts) {
+      const s = (Date.now() - new Date(ts).getTime()) / 1000;
+      if (!isFinite(s)) return '';
+      if (s < 60) return 'just now';
+      if (s < 3600) return Math.floor(s / 60) + 'm ago';
+      if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+      if (s < 86400 * 30) return Math.floor(s / 86400) + 'd ago';
+      return fmtDate(ts, false);
+    }
+    const within = (ts, days) => ts && Date.now() - new Date(ts).getTime() <= days * 86400000;
+
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back below */ }
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      return ok;
     }
 
-    function esc(str) {
-      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    function toast(msg, isErr) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = isErr ? 'err' : '';
+      t.hidden = false;
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => { t.hidden = true; }, 3500);
     }
 
-    function renderMessages(data) {
-      const submissions = data.submissions || [];
-      const unread = data.unread || 0;
-      const total = data.count || submissions.length;
+    // ── API ──────────────────────────────────────────────────────────────────
+    const token = () => sessionStorage.getItem(SESSION_KEY) || '';
 
-      document.getElementById('statsMessages').innerHTML =
-        '<div class="stat-pill"><strong>' + total + '</strong> total</div>' +
-        '<div class="stat-pill red"><strong>' + unread + '</strong> unread</div>';
-
-      const tbody = document.getElementById('messagesBody');
-      if (!submissions.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="state-msg">No messages yet.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = submissions.map((s, i) => {
-        const badge = s.status === 'unread'
-          ? '<span class="badge-unread">UNREAD</span>'
-          : '<span class="badge-read">read</span>';
-        const msgId = 'msg_' + i;
-        return '<tr>' +
-          '<td style="white-space:nowrap;color:#94a3b8;">' + esc(formatDate(s.timestamp)) + '</td>' +
-          '<td style="white-space:nowrap;">' + esc(s.name || '—') + '</td>' +
-          '<td><a class="email-link" href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></td>' +
-          '<td style="white-space:nowrap;color:#94a3b8;">' + esc(s.topic || '—') + '</td>' +
-          '<td><div id="' + msgId + '" class="msg-preview" onclick="toggleMsg(\'' + msgId + '\')">' + esc(s.message || '') + '</div></td>' +
-          '<td>' + badge + '</td>' +
-          '</tr>';
-      }).join('');
-    }
-
-    function toggleMsg(id) {
-      const el = document.getElementById(id);
-      if (el.classList.contains('msg-preview')) {
-        el.classList.remove('msg-preview');
-        el.classList.add('msg-expand');
-      } else {
-        el.classList.remove('msg-expand');
-        el.classList.add('msg-preview');
-      }
-    }
-
-    function renderWaitlist(data) {
-      const signups = data.signups || [];
-      const total = data.count || signups.length;
-
-      document.getElementById('statsWaitlist').innerHTML =
-        '<div class="stat-pill blue"><strong>' + total + '</strong> signups</div>';
-
-      const tbody = document.getElementById('waitlistBody');
-      if (!signups.length) {
-        tbody.innerHTML = '<tr><td colspan="3" class="state-msg">No signups yet.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = signups.map(s => {
-        return '<tr>' +
-          '<td style="white-space:nowrap;color:#94a3b8;">' + esc(formatDate(s.timestamp)) + '</td>' +
-          '<td><a class="email-link" href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></td>' +
-          '<td style="color:#94a3b8;">' + esc(s.source || '—') + '</td>' +
-          '</tr>';
-      }).join('');
-    }
-
-    // ── Inbox ─────────────────────────────────────────────────────────────────
-
-    async function fetchInbox() {
-      try {
-        const token = getToken();
-        const res = await fetch('/api/admin/data?resource=inbox&token=' + encodeURIComponent(token));
-        if (res.status === 401 || res.status === 403) { showUnauthorized(); return; }
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById('inboxBody').innerHTML =
-            '<tr><td colspan="4" class="state-msg" style="color:#f87171;">Failed to load inbox: ' + esc(data.message || data.error || 'Unknown error') + '</td></tr>';
-          return;
-        }
-        renderInbox(data);
-      } catch (e) {
-        document.getElementById('inboxBody').innerHTML =
-          '<tr><td colspan="4" class="state-msg" style="color:#f87171;">Network error loading inbox.</td></tr>';
-        console.error('fetchInbox failed:', e);
-      }
-    }
-
-    async function backfillInbox() {
-      const btn = document.getElementById('btnBackfill');
-      btn.disabled = true;
-      btn.textContent = '⏳ Syncing…';
-      const token = getToken();
-      try {
-        const res = await fetch('/api/admin/data?token=' + encodeURIComponent(token), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'backfill' }) });
-        const d = await res.json();
-        if (res.ok) {
-          btn.textContent = '✓ Synced (' + d.imported + ' new)';
-          if (d.imported > 0) fetchInbox();
-        } else {
-          btn.textContent = '✗ ' + (d.error || 'Failed');
-          console.error('Backfill error:', d);
-        }
-      } catch (e) {
-        btn.textContent = '✗ Network error';
-        console.error('Backfill network error:', e);
-      }
-      setTimeout(() => { btn.disabled = false; btn.textContent = '⬇ Sync from Resend'; }, 4000);
-    }
-
-    function renderInbox(data) {
-      inboxMessages = data.messages || [];
-      const unread = data.unread || 0;
-
-      document.getElementById('statsInbox').innerHTML =
-        '<div class="stat-pill"><strong>' + (data.total ?? data.messages?.length ?? 0) + '</strong> received</div>' +
-        '<div class="stat-pill red"><strong>' + unread + '</strong> unread</div>';
-
-      const badge = document.getElementById('inboxBadge');
-      if (unread > 0) {
-        badge.style.display = 'inline';
-        badge.textContent = unread;
-      } else {
-        badge.style.display = 'none';
-      }
-
-      const tbody = document.getElementById('inboxBody');
-      if (!inboxMessages.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="state-msg">No inbound messages yet.<br><span style="font-size:0.8rem;color:#475569;">Configure reply.fauxspy.com as an inbound domain in Resend, then set the webhook to /api/resend-inbound.</span></td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = inboxMessages.map((m, i) => {
-        const statusBadge = m.status === 'unread'
-          ? '<span class="badge-unread">UNREAD</span>'
-          : m.status === 'replied'
-            ? '<span class="badge-replied">replied</span>'
-            : '<span class="badge-read">read</span>';
-        const fromDisplay = m.fromName
-          ? esc(m.fromName) + ' <span style="color:#64748b;">&lt;' + esc(m.from) + '&gt;</span>'
-          : esc(m.from);
-
-        const bodyHtml = m.html
-          ? '<iframe class="email-frame" id="email_frame_' + i + '" sandbox="allow-same-origin"></iframe>'
-          : '<div class="inbox-body" id="inbox_body_' + i + '"></div>';
-
-        return (
-          '<tr class="inbox-row" id="inbox_row_' + i + '" onclick="toggleInbox(' + i + ')">' +
-            '<td style="white-space:nowrap;color:#94a3b8;">' + esc(formatDate(m.timestamp)) + '</td>' +
-            '<td>' + fromDisplay + '</td>' +
-            '<td style="color:#f8fafc;">' + esc(m.subject || '(no subject)') + '</td>' +
-            '<td>' + statusBadge + '</td>' +
-          '</tr>' +
-          '<tr id="inbox_detail_' + i + '" style="display:none;">' +
-            '<td colspan="4" class="inbox-detail">' +
-              '<div class="email-meta-header">' +
-                '<div><span class="meta-label">From</span> ' + fromDisplay + '</div>' +
-                '<div><span class="meta-label">Subject</span> ' + esc(m.subject || '(no subject)') + '</div>' +
-                '<div><span class="meta-label">Date</span> ' + esc(formatDate(m.timestamp)) + '</div>' +
-              '</div>' +
-              bodyHtml +
-              '<div class="reply-form">' +
-                '<div style="font-size:0.8rem;color:#94a3b8;margin-bottom:6px;">Reply to <strong style="color:#f8fafc;">' + esc(m.from) + '</strong></div>' +
-                '<textarea id="reply_body_' + i + '" placeholder="Write your reply…"></textarea>' +
-                '<div class="reply-actions">' +
-                  '<button class="btn-admin btn-green" onclick="sendReply(event,' + i + ')">Send Reply</button>' +
-                  '<span class="reply-status" id="reply_status_' + i + '"></span>' +
-                '</div>' +
-              '</div>' +
-            '</td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      // Set iframe srcdoc and text body via JS to avoid HTML attribute escaping issues
-      inboxMessages.forEach((m, i) => {
-        if (m.html) {
-          const frame = document.getElementById('email_frame_' + i);
-          if (frame) frame.srcdoc = m.html;
-        } else {
-          const bodyEl = document.getElementById('inbox_body_' + i);
-          if (bodyEl) bodyEl.textContent = m.text || '(no body)';
-        }
+    class Unauthorized extends Error {}
+    async function api(path, opts = {}) {
+      // The token goes in a header, never the URL, so it stays out of server
+      // logs and browser history.
+      const res = await fetch(path, {
+        ...opts,
+        headers: { 'x-admin-token': token(), ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
       });
+      if (res.status === 401 || res.status === 403) { showUnauthorized(); throw new Unauthorized(); }
+      const isJson = (res.headers.get('content-type') || '').includes('json');
+      const data = isJson ? await res.json() : await res.blob();
+      if (!res.ok) throw new Error((data && (data.message || data.error)) || ('HTTP ' + res.status));
+      return data;
     }
+    const get = (resource, params = {}) => api('/api/admin/data?' + new URLSearchParams({ resource, ...params }));
+    const post = (body) => api('/api/admin/data', { method: 'POST', body: JSON.stringify(body) });
 
-    function toggleInbox(i) {
-      const m = inboxMessages[i];
-      if (!m) return;
-      const detail = document.getElementById('inbox_detail_' + i);
-      const row = document.getElementById('inbox_row_' + i);
-      const isOpen = detail.style.display !== 'none';
-
-      detail.style.display = isOpen ? 'none' : '';
-      row.classList.toggle('expanded', !isOpen);
-
-      if (!isOpen && m.status === 'unread') {
-        const token = getToken();
-        fetch('/api/admin/data?token=' + encodeURIComponent(token), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'mark-read', id: m.id })
-        }).then(() => { m.status = 'read'; }).catch(() => {});
-      }
+    // ── Auth ─────────────────────────────────────────────────────────────────
+    function showLogin(message) {
+      $('mainPanel').hidden = true;
+      $('loginPanel').hidden = false;
+      $('loginError').hidden = !message;
+      $('loginError').textContent = message || '';
+      $('tokenInput').value = '';
+      $('tokenInput').focus();
     }
-
-    async function sendReply(e, i) {
-      e.stopPropagation();
-      const m = inboxMessages[i];
-      if (!m) return;
-
-      const body = document.getElementById('reply_body_' + i).value.trim();
-      const statusEl = document.getElementById('reply_status_' + i);
-      if (!body) { statusEl.className = 'reply-status err'; statusEl.textContent = 'Write a reply first.'; return; }
-
-      const btn = e.target;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      statusEl.textContent = '';
-
-      const replySubject = (m.subject || '').startsWith('Re:') ? m.subject : 'Re: ' + (m.subject || '');
-      const token = getToken();
-
+    function showUnauthorized() {
+      sessionStorage.removeItem(SESSION_KEY);
+      showLogin('Token rejected or expired. Enter your admin token again.');
+    }
+    $('loginPanel').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const value = $('tokenInput').value.trim();
+      if (!value) return;
+      const btn = $('loginBtn');
+      btn.disabled = true; btn.textContent = 'Checking…';
       try {
-        const res = await fetch('/api/admin/data?token=' + encodeURIComponent(token), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'reply', id: m.id, to: m.from, subject: replySubject, body, messageId: m.messageId || '' })
-        });
-        const d = await res.json();
-        if (res.ok) {
-          statusEl.className = 'reply-status ok';
-          statusEl.textContent = '✓ Sent';
-          btn.textContent = 'Sent ✓';
-          m.status = 'replied';
-          fetchInbox();
-        } else {
-          statusEl.className = 'reply-status err';
-          statusEl.textContent = d.error || 'Send failed';
-          btn.disabled = false;
-          btn.textContent = 'Send Reply';
-        }
+        const res = await fetch('/api/admin/data?resource=list-counts', { headers: { 'x-admin-token': value } });
+        if (res.status === 401 || res.status === 403) { showLogin('That token is wrong. Try again.'); return; }
+        sessionStorage.setItem(SESSION_KEY, value);
+        start();
       } catch {
-        statusEl.className = 'reply-status err';
-        statusEl.textContent = 'Network error';
-        btn.disabled = false;
-        btn.textContent = 'Send Reply';
+        showLogin("Couldn't reach the API. Check your connection.");
+      } finally {
+        btn.disabled = false; btn.textContent = 'Sign in';
       }
+    });
+    $('signOutBtn').addEventListener('click', () => { sessionStorage.removeItem(SESSION_KEY); showLogin(); });
+
+    // ── Tabs (hash routing so a reload keeps your place) ─────────────────────
+    function switchTab(tab, focus) {
+      if (!TABS.includes(tab)) tab = 'overview';
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      TABS.forEach(t => { $('panel-' + t).hidden = t !== tab; });
+      if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+      if (tab === 'lists' && !state.listData[state.list]) loadList(state.list);
     }
-
-    // ── Tab switching ─────────────────────────────────────────────────────────
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('panelMessages').style.display = tab === 'messages' ? '' : 'none';
-      document.getElementById('panelWaitlist').style.display = tab === 'waitlist' ? '' : 'none';
-      document.getElementById('panelInbox').style.display = tab === 'inbox' ? '' : 'none';
-      document.getElementById('panelFunnel').style.display = tab === 'funnel' ? '' : 'none';
-      document.getElementById('tabMessages').classList.toggle('active', tab === 'messages');
-      document.getElementById('tabWaitlist').classList.toggle('active', tab === 'waitlist');
-      document.getElementById('tabInbox').classList.toggle('active', tab === 'inbox');
-      document.getElementById('tabFunnel').classList.toggle('active', tab === 'funnel');
-    }
-
-    function refresh() {
-      fetchMessages();
-      fetchWaitlist();
-      fetchInbox();
-      fetchFunnel();
-    }
-
-    function exportCSV(type) {
-      const token = getToken();
-      const endpoint = type === 'contact' ? '/api/admin/contact' : '/api/admin/waitlist';
-      window.open(endpoint + '?token=' + encodeURIComponent(token) + '&format=csv', '_blank');
-    }
-
-    // Allow Enter key on token input
-    document.getElementById('tokenInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') login();
+    document.querySelector('.tabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.tab-btn');
+      if (b) switchTab(b.dataset.tab);
+    });
+    document.querySelector('.tabs').addEventListener('keydown', (e) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      let i = TABS.indexOf(state.tab);
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+      switchTab(TABS[i], true);
+    });
+    window.addEventListener('hashchange', () => switchTab(location.hash.slice(1)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || /input|textarea|select/i.test(document.activeElement.tagName)) return;
+      const box = document.querySelector('#panel-' + state.tab + ' [data-search]');
+      if (box) { e.preventDefault(); box.focus(); }
     });
 
-    // Auto-login if token already in session
-    (async function init() {
-      const saved = getToken();
-      if (!saved) return;
-      cachedToken = saved;
-      showPanel();
-      await Promise.all([fetchMessages(), fetchWaitlist(), fetchInbox(), fetchFunnel()]);
-    })();
+    // ── Loading ──────────────────────────────────────────────────────────────
+    function failRow(bodyId, cols, err) {
+      if (err instanceof Unauthorized) return;
+      $(bodyId).innerHTML = '<tr><td colspan="' + cols + '" class="state-msg err">Couldn\'t load: ' + esc(err.message) + '</td></tr>';
+    }
+    const loaders = {
+      contact: () => get('contact').then(d => { state.contact = d; renderMessages(); }).catch(e => failRow('messagesBody', 5, e)),
+      inbox: () => get('inbox').then(d => { state.inbox = d; renderInbox(); }).catch(e => failRow('inboxBody', 4, e)),
+      licenses: () => get('licenses', state.customerQuery ? { q: state.customerQuery } : {}).then(d => { state.licenses = d; renderCustomers(); }).catch(e => failRow('customersBody', 6, e)),
+      revenue: () => get('revenue').then(d => { state.revenue = d; }).catch(e => { state.revenue = { error: e.message }; }),
+      listCounts: () => get('list-counts').then(d => { state.listCounts = d.counts; renderListCounts(); }).catch(() => {}),
+      feedback: () => get('feedback').then(d => { state.feedback = d; renderFeedback(); }).catch(e => failRow('feedbackBody', 4, e)),
+      poll: () => get('app-interest').then(d => { state.poll = d; renderPoll(); }).catch(e => { $('pollBars').innerHTML = '<div class="state-msg err">Couldn\'t load: ' + esc(e.message) + '</div>'; }),
+      funnel: () => get('funnel').then(d => { state.funnel = d; renderFunnel(); }).catch(e => failRow('funnelBody', 5, e)),
+      health: loadHealth,
+    };
+
+    async function loadHealth() {
+      $('healthBtn').disabled = true;
+      try {
+        state.health = await api('/api/health');
+      } catch (e) {
+        if (e instanceof Unauthorized) return;
+        state.health = { error: e.message };
+      } finally {
+        $('healthBtn').disabled = false;
+      }
+      renderHealth();
+      renderOverview();
+    }
+
+    async function refreshAll() {
+      const btn = $('refreshBtn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Refreshing';
+      state.listData = {};
+      renderOverview();
+      await Promise.all(Object.values(loaders).map(fn => fn().then(renderOverview)));
+      if (state.tab === 'lists') await loadList(state.list);
+      renderOverview();
+      btn.disabled = false; btn.textContent = '↻ Refresh';
+      $('updatedAt').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    }
+    $('refreshBtn').addEventListener('click', refreshAll);
+    $('healthBtn').addEventListener('click', loadHealth);
+
+    function start() {
+      $('loginPanel').hidden = true;
+      $('mainPanel').hidden = false;
+      switchTab(location.hash.slice(1) || 'overview');
+      refreshAll();
+    }
+
+    // ── Overview ─────────────────────────────────────────────────────────────
+    function tile({ label, value, sub, tab, attn }) {
+      const tag = tab ? 'button' : 'div';
+      return '<' + tag + ' class="tile' + (attn ? ' attn' : '') + '"' + (tab ? ' type="button" data-goto="' + tab + '"' : '') + '>' +
+        '<span class="tile-label">' + esc(label) + '</span>' +
+        '<span class="tile-value">' + value + '</span>' +
+        (sub ? '<span class="tile-sub">' + sub + '</span>' : '') +
+        '</' + tag + '>';
+    }
+    const pending = '<span class="spinner"></span>';
+
+    function renderOverview() {
+      const c = state.contact, ib = state.inbox, r = state.revenue, h = state.health;
+      const healthFails = h && h.checks ? Object.entries(h.checks).filter(([, v]) => v.status === 'fail').map(([k]) => k) : [];
+      const pastDue = r && r.byStatus ? (r.byStatus.past_due || 0) + (r.byStatus.unpaid || 0) : 0;
+      $('attnTiles').innerHTML = [
+        tile({ label: 'Unread messages', value: c ? fmtInt(c.unread) : pending, sub: c ? fmtInt(c.total) + ' total from the contact form' : '', tab: 'messages', attn: c && c.unread > 0 }),
+        tile({ label: 'Unread email', value: ib ? fmtInt(ib.unread) : pending, sub: ib ? fmtInt(ib.total) + ' received' : '', tab: 'inbox', attn: ib && ib.unread > 0 }),
+        tile({ label: 'Payment problems', value: r && r.byStatus ? fmtInt(pastDue) : (r && r.error ? '—' : pending), sub: 'Past-due or unpaid subscriptions', tab: 'customers', attn: pastDue > 0 }),
+        tile({ label: 'Detection providers', value: h ? (h.error ? '—' : healthFails.length ? fmtInt(healthFails.length) + ' failing' : 'OK') : pending, sub: h ? (h.error ? esc(h.error) : healthFails.length ? esc(healthFails.map(k => PROVIDERS[k] || k).join(', ')) : 'Checked ' + ago(h.checkedAt)) : '', attn: healthFails.length > 0 || (h && h.error) }),
+      ].join('');
+
+      let rev;
+      if (!r) rev = [tile({ label: 'Monthly recurring revenue', value: pending })];
+      else if (r.error) rev = [tile({ label: 'Stripe', value: '—', sub: "Couldn't load: " + esc(r.error) })];
+      else if (r.configured === false) rev = [tile({ label: 'Stripe', value: '—', sub: 'STRIPE_SECRET_KEY is not set' })];
+      else {
+        const cur = Object.keys(r.mrr || {})[0] || 'usd';
+        const paidCur = Object.keys(r.paid30 || {})[0] || cur;
+        const s = r.byStatus || {};
+        rev = [
+          tile({ label: 'Monthly recurring revenue', value: fmtMoney((r.mrr || {})[cur] || 0, cur), sub: 'Active subscriptions, yearly plans ÷ 12' + (r.truncated ? ' · first 100 only' : '') }),
+          tile({ label: 'Paying subscribers', value: fmtInt((s.active || 0) + (s.past_due || 0)), sub: fmtInt(s.canceled || 0) + ' cancelled all-time', tab: 'customers' }),
+          tile({ label: 'In free trial', value: fmtInt(s.trialing || 0), sub: 'Not charged yet', tab: 'customers' }),
+          tile({ label: 'Paid in the last 30 days', value: fmtMoney((r.paid30 || {})[paidCur] || 0, paidCur), sub: fmtInt(r.paidCount || 0) + ' paid invoice' + (r.paidCount === 1 ? '' : 's') }),
+        ];
+      }
+      $('revenueTiles').innerHTML = rev.join('');
+
+      const lc = state.listCounts, fb = state.feedback, poll = state.poll, fn = state.funnel;
+      const fb30 = fb ? fb.entries.filter(e => within(e.timestamp, 30)).length : 0;
+      const pollTotal = poll ? Object.values(poll.counts || {}).reduce((a, b) => a + b, 0) : 0;
+      const pollYes = poll ? (poll.counts.iphone || 0) + (poll.counts.android || 0) : 0;
+      $('audienceTiles').innerHTML = [
+        tile({ label: 'Waitlist', value: lc ? fmtInt(lc.waitlist) : pending, tab: 'lists' }),
+        tile({ label: 'Newsletter', value: lc ? fmtInt(lc.newsletter) : pending, tab: 'lists' }),
+        tile({ label: 'App waitlist', value: lc ? fmtInt(lc['app-waitlist']) : pending, tab: 'lists' }),
+        tile({ label: 'Phone checks a day', value: fn ? funnelPerDay(fn) : pending, sub: '30-day average', tab: 'funnel' }),
+        tile({ label: 'Uninstall surveys', value: fb ? fmtInt(fb30) : pending, sub: fb ? 'Last 30 days · ' + fmtInt(fb.total) + ' all-time' : '', tab: 'feedback' }),
+        tile({ label: 'Want a phone app', value: poll ? (pollTotal ? Math.round(pollYes / pollTotal * 100) + '%' : '—') : pending, sub: poll ? fmtInt(pollYes) + ' of ' + fmtInt(pollTotal) + ' answers' : '', tab: 'feedback' }),
+      ].join('');
+
+      if (fb) $('ovFeedbackBars').innerHTML = bars(reasonCounts(fb.entries.filter(e => within(e.timestamp, 90))), REASONS, 'No surveys in the last 90 days.');
+      $('ovFeedbackSub').textContent = 'Last 90 days, from the survey on the goodbye page';
+
+      const badge = (id, n) => { $(id).hidden = !n; $(id).textContent = n || ''; };
+      badge('badge-messages', c && c.unread);
+      badge('badge-inbox', ib && ib.unread);
+    }
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-goto]');
+      if (t) switchTab(t.dataset.goto);
+    });
+
+    function renderHealth() {
+      const h = state.health;
+      if (!h) return;
+      if (h.error) { $('healthRows').innerHTML = '<div class="state-msg err">Health check failed: ' + esc(h.error) + '</div>'; return; }
+      const names = { sightengine: 'Sightengine (API key accepted)', thehive: 'Hive (service reachable)' };
+      $('healthRows').innerHTML = Object.entries(h.checks || {}).map(([k, v]) => {
+        const cls = v.status === 'ok' ? 'ok' : v.status === 'fail' ? 'bad' : 'idle';
+        const label = v.status === 'ok' ? '✓ OK' : v.status === 'fail' ? '✕ Failing' : '– Skipped';
+        const why = v.error || v.reason || '';
+        return '<div class="health-row"><span>' + esc(names[k] || k) + (why ? '<br><span class="dim" style="font-size:0.76rem;">' + esc(why) + '</span>' : '') + '</span><span class="status ' + cls + '">' + label + '</span></div>';
+      }).join('') + '<div class="tile-sub" style="margin-top:6px;">Checked ' + esc(fmtDate(h.checkedAt)) + '</div>';
+    }
+
+    // ── Bars (one series: gold on a lighter gold track, number in text ink) ──
+    function reasonCounts(entries) {
+      const out = {};
+      for (const e of entries) out[e.reason] = (out[e.reason] || 0) + 1;
+      return out;
+    }
+    function bars(counts, labels, emptyMsg) {
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      if (!total) return '<div class="state-msg" style="padding:20px;">' + esc(emptyMsg) + '</div>';
+      const max = Math.max(...Object.values(counts));
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+        const pct = Math.round(n / total * 100);
+        const name = labels[k] || k;
+        return '<div class="bar-row" title="' + esc(name + ': ' + n + ' (' + pct + '%)') + '">' +
+          '<span>' + esc(name) + '</span>' +
+          '<span class="bar-track" role="img" aria-label="' + esc(name + ': ' + n + ', ' + pct + ' percent') + '"><span class="bar-fill" style="display:block;width:' + (n / max * 100) + '%"></span></span>' +
+          '<span class="bar-val">' + fmtInt(n) + '<span>' + pct + '%</span></span></div>';
+      }).join('');
+    }
+
+    // ── Customers ────────────────────────────────────────────────────────────
+    function licenseState(l) {
+      if (l.status === 'cancelled') return { key: 'ended', label: 'Cancelled', cls: 'idle' };
+      if (l.status && l.status !== 'active') return { key: 'ended', label: l.status === 'inactive' ? 'Payment issue' : l.status, cls: 'bad' };
+      if (l.trialEndsAt && l.trialEndsAt > Date.now()) return { key: 'trial', label: 'Trial', cls: 'trial' };
+      return { key: 'active', label: 'Paying', cls: 'ok' };
+    }
+    function renderCustomers() {
+      const d = state.licenses;
+      if (!d) return;
+      const all = d.licenses || [];
+      const rows = all.filter(l => state.customerFilter === 'all' || licenseState(l).key === state.customerFilter);
+      const counts = { trial: 0, active: 0, ended: 0 };
+      all.forEach(l => { counts[licenseState(l).key]++; });
+      $('customerNote').textContent = state.customerQuery
+        ? (all.length ? 'Found ' + all.length + ' for "' + state.customerQuery + '".' : 'No license for "' + state.customerQuery + '". Search by the exact email used at checkout or the full key.')
+        : fmtInt(all.length) + ' licenses · ' + counts.active + ' paying · ' + counts.trial + ' in trial · ' + counts.ended + ' cancelled. Click a row for the key and Stripe links.';
+      $('customerClear').hidden = !state.customerQuery;
+      const tb = $('customersBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="6" class="state-msg">' + (all.length ? 'No licenses match this filter.' : state.customerQuery ? 'No match.' : 'No licenses yet.') + '</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map((l, i) => {
+        const st = licenseState(l);
+        const isOpen = state.open.customers === l.key;
+        const tokens = fmtInt(l.tokenBalance) + (l.tokensIncluded ? '<span class="dim"> / ' + fmtInt(l.tokensIncluded) + '</span>' : '') + (l.topupBalance ? '<br><span class="dim" style="font-size:0.75rem;">+' + fmtInt(l.topupBalance) + ' top-up</span>' : '');
+        const renew = st.key === 'trial' ? 'Trial ends ' + fmtDate(l.trialEndsAt, false) : st.key === 'ended' ? (l.cancelledAt ? 'Cancelled ' + fmtDate(l.cancelledAt, false) : '—') : fmtDate(l.expiresAt, false);
+        return '<tr class="row-click' + (isOpen ? ' is-open' : '') + '" tabindex="0" aria-expanded="' + isOpen + '" data-open="customers" data-id="' + esc(l.key) + '">' +
+          '<td style="word-break:break-all;">' + esc(l.email || '—') + '<span class="show-sm dim" style="font-size:0.78rem;"><br>' + esc(PLAN_NAMES[l.plan] || l.plan || '—') + '</span></td>' +
+          '<td class="nowrap hide-sm">' + esc(PLAN_NAMES[l.plan] || l.plan || '—') + '</td>' +
+          '<td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span></td>' +
+          '<td class="num nowrap">' + tokens + '</td>' +
+          '<td class="nowrap hide-sm">' + esc(renew) + '</td>' +
+          '<td class="nowrap hide-sm dim">' + esc(fmtDate(l.createdAt, false)) + '</td></tr>' +
+          (isOpen ? '<tr><td colspan="6" class="detail-cell">' + customerDetail(l) + '</td></tr>' : '');
+      }).join('');
+    }
+    function customerDetail(l) {
+      const stripe = 'https://dashboard.stripe.com/';
+      const field = (k, v) => '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>';
+      return '<div class="kv-grid">' +
+        field('License key', '<span class="mono">' + esc(l.key) + '</span>') +
+        field('Email', esc(l.email || '—')) +
+        field('Plan', esc(PLAN_NAMES[l.plan] || l.plan || '—')) +
+        field('Stored status', esc(l.status || '—')) +
+        field('Tokens left', fmtInt(l.tokenBalance) + ' of ' + fmtInt(l.tokensIncluded) + (l.topupBalance ? ' (+' + fmtInt(l.topupBalance) + ' top-up)' : '')) +
+        field('Tokens last refilled', esc(fmtDate(l.lastTokenRefresh))) +
+        field('Started', esc(fmtDate(l.createdAt))) +
+        field('Trial ends', esc(fmtDate(l.trialEndsAt))) +
+        field('Period ends', esc(fmtDate(l.expiresAt))) +
+        '</div><div class="detail-actions">' +
+        '<button class="btn-admin btn-ghost btn-sm" type="button" data-copy="' + esc(l.key) + '">Copy key</button>' +
+        (l.email ? '<button class="btn-admin btn-ghost btn-sm" type="button" data-copy="' + esc(l.email) + '">Copy email</button>' : '') +
+        (l.customerId ? '<a class="btn-admin btn-blue btn-sm" target="_blank" rel="noopener" href="' + stripe + 'customers/' + encodeURIComponent(l.customerId) + '">Customer in Stripe ↗</a>' : '') +
+        (l.subscriptionId ? '<a class="btn-admin btn-blue btn-sm" target="_blank" rel="noopener" href="' + stripe + 'subscriptions/' + encodeURIComponent(l.subscriptionId) + '">Subscription in Stripe ↗</a>' : '') +
+        '</div>';
+    }
+    $('customerSearch').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.customerQuery = $('customerQuery').value.trim();
+      state.open.customers = null;
+      $('customersBody').innerHTML = '<tr><td colspan="6" class="state-msg"><span class="spinner"></span> Searching…</td></tr>';
+      loaders.licenses();
+    });
+    $('customerClear').addEventListener('click', () => {
+      $('customerQuery').value = '';
+      $('customerSearch').requestSubmit();
+    });
+    $('customerChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.customerFilter = chip.dataset.filter;
+      $('customerChips').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+      renderCustomers();
+    });
+
+    // ── Messages (contact form) ──────────────────────────────────────────────
+    function statusBadge(s) {
+      return s === 'unread' ? '<span class="badge unread">Unread</span>' : s === 'replied' ? '<span class="badge replied">Replied</span>' : '<span class="badge read">Read</span>';
+    }
+    function matches(q, ...fields) {
+      if (!q) return true;
+      q = q.toLowerCase();
+      return fields.some(f => String(f || '').toLowerCase().includes(q));
+    }
+    function renderMessages() {
+      const d = state.contact;
+      if (!d) return;
+      const q = $('messagesQuery').value.trim(), f = $('messagesFilter').value;
+      const rows = (d.submissions || []).filter(s => (f === 'all' || (s.status || 'unread') === f) && matches(q, s.name, s.email, s.message, s.topic));
+      $('messagesNote').textContent = fmtInt(d.total) + ' messages · ' + fmtInt(d.unread) + ' unread' + (rows.length !== d.total ? ' · showing ' + rows.length : '');
+      const tb = $('messagesBody');
+      if (!rows.length) { tb.innerHTML = '<tr><td colspan="5" class="state-msg">' + (d.total ? 'Nothing matches.' : 'No messages yet.') + '</td></tr>'; return; }
+      tb.innerHTML = rows.map(s => {
+        const isOpen = state.open.messages === s.id;
+        return '<tr class="row-click' + (s.status === 'unread' ? ' is-unread' : '') + (isOpen ? ' is-open' : '') + '" tabindex="0" aria-expanded="' + isOpen + '" data-open="messages" data-id="' + esc(s.id) + '">' +
+          '<td class="nowrap" title="' + esc(fmtDate(s.timestamp)) + '">' + esc(ago(s.timestamp)) + '</td>' +
+          '<td>' + esc(s.name || '—') + '<br><span class="dim" style="font-weight:400;">' + esc(s.email) + '</span></td>' +
+          '<td class="nowrap hide-sm">' + esc(s.topic || '—') + '</td>' +
+          '<td class="hide-sm"><div class="preview">' + esc(s.message) + '</div></td>' +
+          '<td>' + statusBadge(s.status || 'unread') + '</td></tr>' +
+          (isOpen ? '<tr><td colspan="5" class="detail-cell">' + messageDetail(s) + '</td></tr>' : '');
+      }).join('');
+    }
+    function messageDetail(s) {
+      const subject = 'Re: Your message to Faux Spy' + (s.topic ? ' (' + s.topic + ')' : '');
+      return '<div class="meta"><div><b>From</b> ' + esc(s.name || '—') + ' &lt;<a class="email-link" href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>&gt;</div>' +
+        '<div><b>Topic</b> ' + esc(s.topic || '—') + '</div><div><b>Sent</b> ' + esc(fmtDate(s.timestamp)) + '</div>' +
+        (s.repliedAt ? '<div><b>Replied</b> ' + esc(fmtDate(s.repliedAt)) + '</div>' : '') + '</div>' +
+        '<div class="body-text">' + esc(s.message || '(empty)') + '</div>' +
+        '<div class="detail-actions">' +
+        (s.status === 'unread'
+          ? '<button class="btn-admin btn-ghost btn-sm" type="button" data-contact-status="read" data-id="' + esc(s.id) + '">Mark read</button>'
+          : '<button class="btn-admin btn-ghost btn-sm" type="button" data-contact-status="unread" data-id="' + esc(s.id) + '">Mark unread</button>') +
+        (s.status !== 'replied' ? '<button class="btn-admin btn-ghost btn-sm" type="button" data-contact-status="replied" data-id="' + esc(s.id) + '" title="If you answered outside the admin panel">Mark replied</button>' : '') +
+        '<button class="btn-admin btn-ghost btn-sm" type="button" data-copy="' + esc(s.email) + '">Copy email</button>' +
+        '</div>' + replyForm('contact', s.id, s.email, subject);
+    }
+    function replyForm(kind, id, to, subject) {
+      return '<form class="reply-form" data-reply="' + kind + '" data-id="' + esc(id) + '" data-to="' + esc(to) + '" data-subject="' + esc(subject) + '">' +
+        '<label for="reply-' + esc(id) + '">Reply to ' + esc(to) + ' · subject "' + esc(subject) + '"</label>' +
+        '<textarea id="reply-' + esc(id) + '" placeholder="Write your reply…" required></textarea>' +
+        '<div class="reply-actions"><button class="btn-admin btn-green" type="submit">Send reply</button><span class="dim" style="font-size:0.76rem;">Sent from hello@fauxspy.com · Ctrl+Enter sends</span></div></form>';
+    }
+    ['messagesQuery', 'messagesFilter'].forEach(id => $(id).addEventListener('input', renderMessages));
+
+    // ── Inbox (email received at fauxspy.com) ────────────────────────────────
+    function renderInbox() {
+      const d = state.inbox;
+      if (!d) return;
+      const q = $('inboxQuery').value.trim(), f = $('inboxFilter').value;
+      const rows = (d.messages || []).filter(m => (f === 'all' || m.status === f) && matches(q, m.from, m.fromName, m.subject, m.text));
+      $('inboxNote').textContent = fmtInt(d.total) + ' received · ' + fmtInt(d.unread) + ' unread' + (rows.length !== d.total ? ' · showing ' + rows.length : '');
+      const tb = $('inboxBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="4" class="state-msg">' + (d.total ? 'Nothing matches.' : 'No email yet. Inbound mail arrives through the Resend webhook at /api/resend-inbound.') + '</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.map(m => {
+        const isOpen = state.open.inbox === m.id;
+        const from = m.fromName ? esc(m.fromName) + '<br><span class="dim" style="font-weight:400;">' + esc(m.from) + '</span>' : esc(m.from);
+        return '<tr class="row-click' + (m.status === 'unread' ? ' is-unread' : '') + (isOpen ? ' is-open' : '') + '" tabindex="0" aria-expanded="' + isOpen + '" data-open="inbox" data-id="' + esc(m.id) + '">' +
+          '<td class="nowrap" title="' + esc(fmtDate(m.timestamp)) + '">' + esc(ago(m.timestamp)) + '</td>' +
+          '<td>' + from + '</td><td>' + esc(m.subject || '(no subject)') + '</td><td>' + statusBadge(m.status) + '</td></tr>' +
+          (isOpen ? '<tr><td colspan="4" class="detail-cell">' + inboxDetail(m) + '</td></tr>' : '');
+      }).join('');
+      rows.forEach(m => { if (state.open.inbox === m.id) fillInboxBody(m); });
+    }
+    function inboxDetail(m) {
+      const subject = /^re:/i.test(m.subject || '') ? m.subject : 'Re: ' + (m.subject || '');
+      const body = m.html
+        ? '<iframe class="email-frame" id="frame-' + esc(m.id) + '" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Email body"></iframe>' +
+          '<div class="frame-note">' + (state.showImages[m.id] ? 'Images from the sender are shown.' : 'Remote images are blocked so the sender can\'t tell you opened it.') +
+          (state.showImages[m.id] ? '' : ' <button class="btn-admin btn-ghost btn-sm" type="button" data-show-images="' + esc(m.id) + '">Show images</button>') + '</div>'
+        : '<div class="body-text" id="text-' + esc(m.id) + '"></div>';
+      return '<div class="meta"><div><b>From</b> ' + (m.fromName ? esc(m.fromName) + ' ' : '') + '&lt;' + esc(m.from) + '&gt;</div>' +
+        '<div><b>Subject</b> ' + esc(m.subject || '(no subject)') + '</div><div><b>Date</b> ' + esc(fmtDate(m.timestamp)) + '</div>' +
+        (m.repliedAt ? '<div><b>Replied</b> ' + esc(fmtDate(m.repliedAt)) + '</div>' : '') + '</div>' + body +
+        '<div class="detail-actions">' +
+        (m.status === 'unread' ? '' : '<button class="btn-admin btn-ghost btn-sm" type="button" data-inbox-status="unread" data-id="' + esc(m.id) + '">Mark unread</button>') +
+        '<button class="btn-admin btn-ghost btn-sm" type="button" data-copy="' + esc(m.from) + '">Copy email</button></div>' +
+        replyForm('inbox', m.id, m.from, subject);
+    }
+    function fillInboxBody(m) {
+      if (m.html) {
+        const frame = $('frame-' + m.id);
+        if (!frame) return;
+        // A CSP inside the sandboxed frame stops remote images and tracking
+        // pixels until you ask for them; links open in a new tab.
+        const csp = state.showImages[m.id]
+          ? "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; font-src https: data:"
+          : "default-src 'none'; img-src data:; style-src 'unsafe-inline'";
+        frame.srcdoc = '<meta http-equiv="Content-Security-Policy" content="' + csp + '"><base target="_blank">' + m.html;
+      } else {
+        const el = $('text-' + m.id);
+        if (el) el.textContent = m.text || '(no body — imported by Sync. Open it in Resend to read it.)';
+      }
+    }
+    ['inboxQuery', 'inboxFilter'].forEach(id => $(id).addEventListener('input', renderInbox));
+
+    $('syncBtn').addEventListener('click', async () => {
+      const btn = $('syncBtn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Syncing…';
+      try {
+        const d = await post({ action: 'backfill' });
+        toast(d.imported ? 'Imported ' + d.imported + ' new email' + (d.imported === 1 ? '' : 's') + '.' : 'Inbox is up to date.');
+        if (d.imported) await loaders.inbox();
+        renderOverview();
+      } catch (e) {
+        if (!(e instanceof Unauthorized)) toast('Sync failed: ' + e.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '⬇ Sync from Resend';
+      }
+    });
+
+    // ── Row open/close, status changes, replies, copy ────────────────────────
+    function findRecord(kind, id) {
+      if (kind === 'messages') return (state.contact?.submissions || []).find(s => s.id === id);
+      if (kind === 'inbox') return (state.inbox?.messages || []).find(m => m.id === id);
+    }
+    function recount(kind) {
+      const d = kind === 'messages' ? state.contact : state.inbox;
+      const list = kind === 'messages' ? d.submissions : d.messages;
+      d.unread = list.filter(r => r.status === 'unread').length;
+    }
+    async function setStatus(kind, id, status, quiet) {
+      const rec = findRecord(kind, id);
+      if (!rec) return;
+      const prev = rec.status;
+      rec.status = status;
+      recount(kind);
+      kind === 'messages' ? renderMessages() : renderInbox();
+      renderOverview();
+      try {
+        const res = await post(kind === 'messages' ? { action: 'contact-status', id, status } : { action: 'inbox-status', id, status });
+        rec.status = res.status || status;
+      } catch (e) {
+        rec.status = prev;
+        recount(kind);
+        kind === 'messages' ? renderMessages() : renderInbox();
+        renderOverview();
+        if (!(e instanceof Unauthorized)) toast("Couldn't update: " + e.message, true);
+        return;
+      }
+      if (!quiet) toast(status === 'unread' ? 'Marked unread.' : status === 'replied' ? 'Marked replied.' : 'Marked read.');
+    }
+
+    function toggleRow(kind, id) {
+      state.open[kind] = state.open[kind] === id ? null : id;
+      if (kind === 'customers') return renderCustomers();
+      const rec = findRecord(kind, id);
+      if (state.open[kind] && rec && rec.status === 'unread') setStatus(kind, id, 'read', true);
+      else kind === 'messages' ? renderMessages() : renderInbox();
+    }
+    document.addEventListener('click', async (e) => {
+      const row = e.target.closest('tr[data-open]');
+      if (row && !e.target.closest('a,button')) return toggleRow(row.dataset.open, row.dataset.id);
+
+      const cs = e.target.closest('[data-contact-status]');
+      if (cs) return setStatus('messages', cs.dataset.id, cs.dataset.contactStatus);
+      const is = e.target.closest('[data-inbox-status]');
+      if (is) { state.open.inbox = null; return setStatus('inbox', is.dataset.id, is.dataset.inboxStatus); }
+
+      const img = e.target.closest('[data-show-images]');
+      if (img) { state.showImages[img.dataset.showImages] = true; return renderInbox(); }
+
+      const cp = e.target.closest('[data-copy]');
+      if (cp) {
+        if (await copyText(cp.dataset.copy)) toast('Copied.');
+        else toast("Couldn't copy. Select it and copy by hand.", true);
+        return;
+      }
+
+      const ex = e.target.closest('[data-export]');
+      if (ex) return exportCSV(ex.dataset.export === 'contact' ? { resource: 'contact' } : { resource: 'waitlist', list: state.list }, ex);
+    });
+    document.addEventListener('keydown', (e) => {
+      const row = e.target.closest && e.target.closest('tr[data-open]');
+      if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleRow(row.dataset.open, row.dataset.id); }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.closest('.reply-form')) e.target.closest('.reply-form').requestSubmit();
+    });
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('form[data-reply]');
+      if (!form) return;
+      e.preventDefault();
+      const text = form.querySelector('textarea').value.trim();
+      if (!text) return;
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      const kind = form.dataset.reply;
+      const id = form.dataset.id;
+      const rec = findRecord(kind === 'contact' ? 'messages' : 'inbox', id);
+      try {
+        const res = await post({
+          action: 'reply', to: form.dataset.to, subject: form.dataset.subject, body: text,
+          ...(kind === 'contact' ? { contactId: id } : { id, messageId: rec?.messageId || '' }),
+        });
+        if (rec) { rec.status = 'replied'; rec.repliedAt = res.repliedAt; }
+        recount(kind === 'contact' ? 'messages' : 'inbox');
+        toast('Reply sent to ' + form.dataset.to + '.');
+        kind === 'contact' ? renderMessages() : renderInbox();
+        renderOverview();
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Send reply';
+        if (!(err instanceof Unauthorized)) toast('Not sent: ' + err.message, true);
+      }
+    });
+
+    async function exportCSV(params, btn) {
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Preparing…';
+      try {
+        const blob = await api('/api/admin/data?' + new URLSearchParams({ ...params, format: 'csv' }));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (params.list || 'contacts') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      } catch (e) {
+        if (!(e instanceof Unauthorized)) toast('Export failed: ' + e.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    }
+
+    // ── Lists ────────────────────────────────────────────────────────────────
+    function renderListCounts() {
+      const c = state.listCounts || {};
+      document.querySelectorAll('[data-count]').forEach(el => { el.textContent = c[el.dataset.count] != null ? fmtInt(c[el.dataset.count]) : ''; });
+    }
+    async function loadList(name) {
+      $('listsBody').innerHTML = '<tr><td colspan="3" class="state-msg"><span class="spinner"></span> Loading…</td></tr>';
+      try {
+        state.listData[name] = await get('waitlist', { list: name });
+        if (state.list === name) renderList();
+      } catch (e) { failRow('listsBody', 3, e); }
+    }
+    function renderList() {
+      const d = state.listData[state.list];
+      if (!d) return;
+      const q = $('listsQuery').value.trim();
+      const rows = d.signups.filter(s => matches(q, s.email, s.source));
+      const week = d.signups.filter(s => within(s.timestamp, 7)).length;
+      $('listsNote').textContent = fmtInt(d.total) + ' signups · ' + week + ' in the last 7 days' + (rows.length !== d.total ? ' · showing ' + rows.length : '');
+      $('listsBody').innerHTML = rows.length
+        ? rows.map(s => '<tr><td class="nowrap" title="' + esc(fmtDate(s.timestamp)) + '">' + esc(fmtDate(s.timestamp, false)) + '</td><td>' + esc(s.email) + '</td><td class="dim">' + esc(s.source || '—') + '</td></tr>').join('')
+        : '<tr><td colspan="3" class="state-msg">' + (d.total ? 'Nothing matches.' : 'Nobody on this list yet.') + '</td></tr>';
+    }
+    $('listSeg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-list]');
+      if (!b) return;
+      state.list = b.dataset.list;
+      $('listSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      state.listData[state.list] ? renderList() : loadList(state.list);
+    });
+    $('listsQuery').addEventListener('input', renderList);
+    $('copyEmailsBtn').addEventListener('click', async () => {
+      const d = state.listData[state.list];
+      if (!d) return;
+      const q = $('listsQuery').value.trim();
+      const emails = d.signups.filter(s => matches(q, s.email, s.source)).map(s => s.email);
+      if (await copyText(emails.join(', '))) toast('Copied ' + emails.length + ' email' + (emails.length === 1 ? '' : 's') + '.');
+      else toast("Couldn't copy. Use Export CSV instead.", true);
+    });
+
+    // ── Feedback ─────────────────────────────────────────────────────────────
+    function renderFeedback() {
+      const d = state.feedback;
+      if (!d) return;
+      const entries = d.entries || [];
+      const last30 = entries.filter(e => within(e.timestamp, 30)).length;
+      $('feedbackSub').textContent = fmtInt(d.total) + ' answers all-time · ' + last30 + ' in the last 30 days';
+      $('feedbackBars').innerHTML = bars(reasonCounts(entries), REASONS, 'No uninstall surveys yet.');
+      const sel = $('feedbackFilter');
+      if (sel.options.length === 1) Object.entries(REASONS).forEach(([k, v]) => sel.add(new Option(v, k)));
+      const f = sel.value, textOnly = $('feedbackTextOnly').checked;
+      const rows = entries.filter(e => (f === 'all' || e.reason === f) && (!textOnly || (e.text || '').trim()));
+      $('feedbackBody').innerHTML = rows.length
+        ? rows.map(e => '<tr><td class="nowrap" title="' + esc(fmtDate(e.timestamp)) + '">' + esc(fmtDate(e.timestamp, false)) + '</td><td class="nowrap">' + esc(REASONS[e.reason] || e.reason) + '</td><td style="white-space:pre-wrap;word-break:break-word;">' + (e.text ? esc(e.text) : '<span class="dim">—</span>') + '</td><td class="hide-sm dim">' + esc(e.version || '—') + '</td></tr>').join('')
+        : '<tr><td colspan="4" class="state-msg">' + (entries.length ? 'Nothing matches.' : 'No surveys yet.') + '</td></tr>';
+    }
+    ['feedbackFilter', 'feedbackTextOnly'].forEach(id => $(id).addEventListener('input', renderFeedback));
+
+    function renderPoll() {
+      const d = state.poll;
+      const total = Object.values(d.counts || {}).reduce((a, b) => a + b, 0);
+      const touch = (d.responses || []).filter(r => r.touch).length;
+      $('pollSub').textContent = total ? fmtInt(total) + ' answers · ' + touch + ' of the last ' + (d.responses || []).length + ' from a phone or tablet' : 'Asked under photo-check results';
+      $('pollBars').innerHTML = bars(d.counts || {}, POLL, 'No answers yet.');
+    }
+
+    // ── Phone funnel ─────────────────────────────────────────────────────────
+    const funnelSum = (days, n, step, device) => days.slice(0, n).reduce((t, d) => t + Number((d.counts || {})[step + ':' + device] || 0), 0);
+    function funnelPerDay(data) {
+      const days = data.days || [];
+      const tracked = days.filter(d => Object.keys(d.counts || {}).length).length;
+      return tracked ? (funnelSum(days, 30, 'check', 'phone') / tracked).toFixed(1) : '0';
+    }
+    function renderFunnel() {
+      const data = state.funnel, days = data.days || [];
+      const steps = data.steps || Object.keys(FUNNEL_LABELS);
+      $('funnelBody').innerHTML = steps.map(step =>
+        '<tr' + (step === 'install_prompt' ? ' style="border-top:2px solid rgba(251,191,36,0.25);"' : '') + '>' +
+        '<td>' + esc(FUNNEL_LABELS[step] || step) + '</td>' +
+        '<td class="num">' + fmtInt(funnelSum(days, 7, step, 'phone')) + '</td><td class="num">' + fmtInt(funnelSum(days, 7, step, 'desktop')) + '</td>' +
+        '<td class="num">' + fmtInt(funnelSum(days, 30, step, 'phone')) + '</td><td class="num">' + fmtInt(funnelSum(days, 30, step, 'desktop')) + '</td></tr>').join('');
+      const tracked = days.filter(d => Object.keys(d.counts || {}).length).map(d => d.date).sort();
+      $('funnelTiles').innerHTML = [
+        tile({ label: 'Phone checks a day', value: funnelPerDay(data), sub: 'Goal: 50+' }),
+        tile({ label: 'Phone trials', value: fmtInt(funnelSum(days, 30, 'trial', 'phone')), sub: 'Last 30 days · goal: 10+' }),
+        tile({ label: 'Installs + home-screen opens', value: fmtInt(funnelSum(days, 30, 'installed', 'phone') + funnelSum(days, 30, 'app_open', 'phone')), sub: 'Last 30 days · goal: 100+' }),
+        tile({ label: 'Counting since', value: tracked.length ? esc(fmtDate(tracked[0] + 'T12:00:00', false)) : '—', sub: tracked.length + ' days with data' }),
+      ].join('');
+    }
+
+    // ── Boot ─────────────────────────────────────────────────────────────────
+    if (token()) start(); else showLogin();
+  })();
   </script>
 </body>
 </html>
