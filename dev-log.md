@@ -22,6 +22,11 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Added security guides to the site-wide footer for easier access
 - Stopped showing AI-generated images as "real" in results
 - Gave Pro users access to a second opinion feature for verification
+- Replaced 135 templated pages with 5 new practical guides on verifying content before trusting it
+- Rewrote the About page to explain how Faux Spy tests for deepfakes
+- Updated statistics pages to reflect 2025 data and improved image attribution
+- Changed how the Pro feature presents second opinions and stopped labeling AI images as "real"
+- Fixed publication dates to reflect when content actually went live
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
