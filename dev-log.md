@@ -5,6 +5,9 @@ Automatic record of what was built and changed. Updated on every push to main.
 ## 2026-12-20
 - Removed 135 templated pages to streamline the extension
 - Added 5 new "check before you trust" guides for user education
+- Removed 135 templated pages from the site
+- Added 5 new "check before you trust" security guides
+- Linked the new security guides in the site-wide footer
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
