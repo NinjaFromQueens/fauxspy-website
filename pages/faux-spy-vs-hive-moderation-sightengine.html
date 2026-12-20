@@ -6,7 +6,7 @@
   <title>FauxSpy vs Hive Moderation vs Sightengine: Which AI Image Detector Should You Use? (2026)</title>
   <meta name="description" content="Honest comparison of three AI image detectors: FauxSpy (consumer browser extension), Sightengine (developer API), and Hive Moderation (enterprise platform). Which fits your use case?">
   <meta property="og:title" content="FauxSpy vs Hive Moderation vs Sightengine: Which Should You Use? (2026)">
-  <meta property="og:description" content="FauxSpy is built on Sightengine's API. Hive Moderation is enterprise-grade. Here's an honest breakdown of what each does well — and who each one is actually for.">
+  <meta property="og:description" content="FauxSpy runs its checks through Hive's and Sightengine's APIs. Hive Moderation is enterprise-grade. Here's an honest breakdown of what each does well — and who each one is actually for.">
   <meta property="og:image" content="https://www.fauxspy.com/og-image-v2.png">
   <meta property="og:url" content="https://www.fauxspy.com/faux-spy-vs-hive-moderation-sightengine">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
         "name": "What is the difference between FauxSpy, Hive Moderation, and Sightengine?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "FauxSpy is a consumer Chrome/Firefox extension — install it, right-click any image, get a verdict. Sightengine is a developer API for programmatic image moderation; FauxSpy uses Sightengine as its detection backend. Hive Moderation is an enterprise platform for organizations moderating content at scale with custom models and compliance requirements. They serve completely different use cases."
+          "text": "FauxSpy is a consumer Chrome/Firefox extension — install it, right-click any image, get a verdict. Sightengine is a developer API for programmatic image moderation. Hive Moderation is an enterprise platform for organizations moderating content at scale with custom models and compliance requirements. FauxSpy is a paying customer of both and turns their results into one verdict. They serve completely different use cases."
         }
       },
       {
@@ -39,7 +39,7 @@
         "name": "Which is more accurate?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On AI-generated image detection for individual photos, all three tools deliver comparable accuracy — they use similar underlying detection approaches. Where they differ: Hive Moderation has broader pre-built categories for enterprise content policies; Sightengine covers deepfakes, NSFW, quality, and other categories alongside AI detection; FauxSpy adds a conservative threshold that returns Inconclusive rather than forcing a verdict when confidence is low."
+          "text": "On AI-generated image detection for individual photos, FauxSpy's verdicts come from Hive's and Sightengine's own models, so the core detection is the same technology. Where they differ: Hive Moderation has broader pre-built categories for enterprise content policies; Sightengine covers deepfakes, NSFW, quality, and other categories alongside AI detection; FauxSpy adds a conservative threshold that returns Inconclusive rather than forcing a verdict when confidence is low."
         }
       },
       {
@@ -133,20 +133,20 @@
 
       <div class="landing-hero">
         <h1>FauxSpy vs Hive Moderation vs Sightengine: Which AI Image Detector Should You Use?</h1>
-        <p class="landing-subtitle">Three tools, three completely different use cases. FauxSpy is a consumer browser extension. Sightengine is a developer API — and it's FauxSpy's own detection backend. Hive Moderation is an enterprise platform for content-heavy organizations. Here's an honest breakdown of what each does well and who each one is for.</p>
+        <p class="landing-subtitle">Three tools, three completely different use cases. FauxSpy is a consumer browser extension. Sightengine is a developer API. Hive Moderation is an enterprise platform for content-heavy organizations. FauxSpy is a paying customer of both and runs its checks through their APIs. Here's an honest breakdown of what each does well and who each one is for.</p>
       </div>
 
       <div style="background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:12px;padding:1.25rem 1.5rem;margin:0 0 2rem;position:relative;overflow:hidden;">
         <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,#facc15,#ca8a04);border-radius:4px 0 0 4px;"></div>
         <p style="margin:0 0 0.4rem;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted,#94a3b8);">Quick Answer</p>
-        <p style="margin:0;color:var(--text-primary,#f8fafc);line-height:1.6;">For individuals checking photos in a browser: use FauxSpy (free, right-click, no account). For developers integrating AI detection into an app: use Sightengine (the same API FauxSpy is built on). For enterprise content platforms moderating at scale: use Hive Moderation. All three are good at what they do — the choice is about use case, not accuracy.</p>
+        <p style="margin:0;color:var(--text-primary,#f8fafc);line-height:1.6;">For individuals checking photos in a browser: use FauxSpy (free, right-click, no account). For developers integrating AI detection into an app: use Sightengine (one of the two APIs FauxSpy uses). For enterprise content platforms moderating at scale: use Hive Moderation. All three are good at what they do — the choice is about use case, not accuracy.</p>
       </div>
 
       <div class="landing-section">
         <h2>The honest context you need to know first</h2>
         <p>Most AI image detector comparisons are written by one of the vendors and frame the comparison to favor their own product. This one isn't, so here's the disclosure upfront: <strong>FauxSpy's detection is powered by Sightengine's API.</strong> The <code>genai</code> and <code>type</code> models used on the FauxSpy free tier, and the <code>deepfake</code> model on Pro, are Sightengine's models called through FauxSpy's backend.</p>
         <p>That means FauxSpy and Sightengine deliver very similar accuracy on AI-generated image detection — because FauxSpy is Sightengine, wrapped in a consumer extension with a right-click interface, a free tier, and no API key required.</p>
-        <p>Hive Moderation is a separate company with its own models. It's genuinely strong — enterprise organizations trust it for a reason — but it solves a fundamentally different problem at a fundamentally different price point and complexity level.</p>
+        <p>Hive Moderation is a separate company with its own models; FauxSpy uses its AI-image model for the main score. It's genuinely strong — enterprise organizations trust it for a reason — but it solves a fundamentally different problem at a fundamentally different price point and complexity level.</p>
       </div>
 
       <div class="landing-section">
@@ -212,7 +212,7 @@
               </tr>
               <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                 <td style="padding:0.75rem 1rem;color:var(--text-secondary,#cbd5e1);">Video content moderation</td>
-                <td style="padding:0.75rem 1rem;text-align:center;color:#22c55e;font-weight:700;">Coming soon (Pro + Video)</td>
+                <td style="padding:0.75rem 1rem;text-align:center;color:#22c55e;font-weight:700;">Coming soon</td>
                 <td style="padding:0.75rem 1rem;text-align:center;color:#22c55e;font-weight:700;">✓ Yes (API)</td>
                 <td style="padding:0.75rem 1rem;text-align:center;color:#22c55e;font-weight:700;">✓ Yes</td>
               </tr>
@@ -316,7 +316,7 @@
           </div>
           <div style="border-left:3px solid #64748b;padding:0.75rem 1rem;background:var(--noir-card,#1e2536);border-radius:0 8px 8px 0;">
             <p style="margin:0 0 0.35rem;font-weight:700;color:var(--text-primary,#f8fafc);">You're a developer who just wants to test before committing</p>
-            <p style="margin:0;color:var(--text-secondary,#cbd5e1);font-size:0.9rem;">→ Start with <strong style="color:var(--text-primary,#f8fafc);">Sightengine's free tier</strong> (2,000 API calls/month). If your use case outgrows it, Hive is the upgrade path for enterprise needs. FauxSpy's free tier gives you a quick way to see what Sightengine's detection actually looks like without writing any code.</p>
+            <p style="margin:0;color:var(--text-secondary,#cbd5e1);font-size:0.9rem;">→ Start with <strong style="color:var(--text-primary,#f8fafc);">Sightengine's free tier</strong> (2,000 API calls/month). If your use case outgrows it, Hive is the upgrade path for enterprise needs. FauxSpy's free tier gives you a quick way to see what this kind of detection looks like without writing any code.</p>
           </div>
         </div>
 
@@ -331,7 +331,7 @@
         <h2>Common questions</h2>
         <details class="faq-item">
           <summary>What is the difference between FauxSpy, Hive Moderation, and Sightengine?</summary>
-          <p>FauxSpy is a consumer Chrome/Firefox extension — install it, right-click any image, get a verdict. Sightengine is a developer API for programmatic image moderation; FauxSpy uses Sightengine as its detection backend. Hive Moderation is an enterprise platform for organizations moderating content at scale with custom models and compliance requirements. They serve completely different use cases.</p>
+          <p>FauxSpy is a consumer Chrome/Firefox extension — install it, right-click any image, get a verdict. Sightengine is a developer API for programmatic image moderation. Hive Moderation is an enterprise platform for organizations moderating content at scale with custom models and compliance requirements. FauxSpy is a paying customer of both and turns their results into one verdict. They serve completely different use cases.</p>
         </details>
         <details class="faq-item">
           <summary>Does FauxSpy use Sightengine?</summary>
@@ -339,7 +339,7 @@
         </details>
         <details class="faq-item">
           <summary>Which is more accurate?</summary>
-          <p>On AI-generated image detection for individual photos, all three tools deliver comparable accuracy — they use similar underlying detection approaches. Where they differ: Hive Moderation has broader pre-built categories for enterprise content policies; Sightengine covers deepfakes, NSFW, quality, and other categories alongside AI detection; FauxSpy adds a conservative threshold that returns Inconclusive rather than forcing a verdict when confidence is low.</p>
+          <p>On AI-generated image detection for individual photos, FauxSpy's verdicts come from Hive's and Sightengine's own models, so the core detection is the same technology. Where they differ: Hive Moderation has broader pre-built categories for enterprise content policies; Sightengine covers deepfakes, NSFW, quality, and other categories alongside AI detection; FauxSpy adds a conservative threshold that returns Inconclusive rather than forcing a verdict when confidence is low.</p>
         </details>
         <details class="faq-item">
           <summary>Is Hive Moderation free?</summary>

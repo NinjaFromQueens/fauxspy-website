@@ -48,7 +48,7 @@
         "name": "How accurate are AI image detectors?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It's a strong signal, but no detector is 100% accurate. Images from major generators are the easiest to catch, while the latest generators (Midjourney v6, FLUX, SDXL) are harder to detect than earlier models. Faux Spy uses a two-stage pipeline: a local machine learning model for fast pre-filtering, then a cloud ensemble (Sightengine + HiveModeration) for ambiguous cases. The confidence score helps you weigh each result — a 98% AI score is very reliable; a 60% score warrants additional scrutiny."
+          "text": "It's a strong signal, but no detector is 100% accurate. Results are strongest on clear, full-size images; the newest generators and heavily compressed images are harder for every detector. That's why every result comes with a confidence percentage: treat a high score as a strong warning and a borderline score as a reason to look closer."
         }
       },
       {
@@ -72,7 +72,7 @@
         "name": "Does Faux Spy work on any website?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Faux Spy works on any image on any website you can visit in Chrome. Right-click any photo — on dating apps, Instagram, LinkedIn, Facebook, X (Twitter), TikTok, news sites, marketplaces, or anywhere else — and select \"Investigate this image.\" No uploading required. The image URL is sent to Faux Spy's detection API without you leaving the page."
+          "text": "Yes. Faux Spy works on any image on any website you can visit in Chrome. Right-click any photo — on dating apps, Instagram, LinkedIn, Facebook, X (Twitter), TikTok, news sites, marketplaces, or anywhere else — and select \"Investigate this image.\" No uploading required: the image is checked without you leaving the page."
         }
       },
       {
@@ -144,7 +144,7 @@
         "name": "How does Faux Spy's AI detection actually work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Faux Spy uses a two-stage detection pipeline. Stage 1: a local ONNX machine learning model (50MB, runs inside your browser) analyzes pixel patterns for high-confidence cases in about 50ms — no network call needed. Stage 2: for ambiguous cases, the image URL is sent to a cloud ensemble combining Sightengine and HiveModeration for a more detailed analysis. The combination keeps fast local verdicts for obvious cases."
+          "text": "Faux Spy uses a two-stage detection pipeline. Stage 1: a local ONNX machine learning model (50MB, runs inside your browser) analyzes pixel patterns for high-confidence cases in about 50ms — no network call needed. Stage 2: for everything else, the image is sent to commercial detection providers for a more detailed analysis. Hive's model gives the main score, and Sightengine's tells photos from illustrations and stands in when Hive is unavailable. We also read any Content Credentials (C2PA) and camera data in the file. The combination keeps fast local verdicts for obvious cases."
         }
       },
       {
@@ -288,7 +288,7 @@
 
           <details class="faq-item">
             <summary>How accurate are AI image detectors?</summary>
-            <p>It's a strong signal, but no detector is 100% accurate. Images from major generators are the easiest to catch, while the latest generators (Midjourney v6, FLUX, SDXL) are harder to detect than earlier models. Faux Spy uses a two-stage pipeline: a local machine learning model for fast pre-filtering, then a cloud ensemble (Sightengine + HiveModeration) for ambiguous cases. The confidence score helps you weigh each result — a 98% AI score is very reliable; a 60% score warrants additional scrutiny.</p>
+            <p>It's a strong signal, but no detector is 100% accurate. Results are strongest on clear, full-size images; the newest generators and heavily compressed images are harder for every detector. That's why every result comes with a confidence percentage: treat a high score as a strong warning and a borderline score as a reason to look closer.</p>
           </details>
 
           <details class="faq-item">
@@ -309,7 +309,7 @@
         <div class="landing-faq">
           <details class="faq-item">
             <summary>Does Faux Spy work on any website?</summary>
-            <p>Yes. Faux Spy works on any image on any website you can visit in Chrome. Right-click any photo — on dating apps, Instagram, LinkedIn, Facebook, X (Twitter), TikTok, news sites, marketplaces, or anywhere else — and select "Investigate this image." No uploading required. The image URL is sent to Faux Spy's detection API without you leaving the page.</p>
+            <p>Yes. Faux Spy works on any image on any website you can visit in Chrome. Right-click any photo — on dating apps, Instagram, LinkedIn, Facebook, X (Twitter), TikTok, news sites, marketplaces, or anywhere else — and select "Investigate this image." No uploading required: the image is checked without you leaving the page.</p>
           </details>
 
           <details class="faq-item">
@@ -370,7 +370,7 @@
         <div class="landing-faq">
           <details class="faq-item">
             <summary>How does Faux Spy's AI detection actually work?</summary>
-            <p>Faux Spy uses a two-stage detection pipeline. Stage 1: a local ONNX machine learning model (50MB, runs inside your browser) analyzes pixel patterns for high-confidence cases in about 50ms — no network call needed. Stage 2: for ambiguous cases, the image URL is sent to a cloud ensemble combining Sightengine and HiveModeration for a more detailed analysis. The combination keeps fast local verdicts for obvious cases.</p>
+            <p>Faux Spy uses a two-stage detection pipeline. Stage 1: a local ONNX machine learning model (50MB, runs inside your browser) analyzes pixel patterns for high-confidence cases in about 50ms — no network call needed. Stage 2: for everything else, the image is sent to commercial detection providers for a more detailed analysis. Hive's model gives the main score, and Sightengine's tells photos from illustrations and stands in when Hive is unavailable. We also read any Content Credentials (C2PA) and camera data in the file. The combination keeps fast local verdicts for obvious cases.</p>
           </details>
 
           <details class="faq-item">

@@ -41,7 +41,8 @@
 
     .pricing-card-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
       gap: 20px;
     }
 
@@ -191,7 +192,7 @@
 
     .comparison-row {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       padding: 16px 24px;
       border-bottom: 1px solid var(--border-subtle);
       min-width: 560px;
@@ -329,7 +330,6 @@
               <li>✓ Works on your phone too: use Pro in the <a href="/check">web checker</a>, no extension needed</li>
               <li>✓ Deep Dive mode</li>
               <li>✓ Detective Case Files</li>
-              <li>✓ Priority detection</li>
               <li>✓ Cancel anytime</li>
             </ul>
             <p class="trial-note">Free for 7 days (50 scans), no card needed. Add one before it ends to keep Pro at $9.99/month.</p>
@@ -362,32 +362,13 @@
             </button>
           </div>
 
-          <!-- Pro + Video Plan -->
-          <div class="pricing-option" style="border-color: rgba(59,130,246,0.4);">
-            <div class="pricing-option-badge" style="background:rgba(59,130,246,0.2);color:#93c5fd;">COMING SOON</div>
-            <div class="pricing-option-tier" style="color: #60a5fa;">🎬 PRO + VIDEO</div>
-            <div class="pricing-option-price">
-              <span class="price-amount">$29.99</span>
-              <span class="price-period">/month</span>
-            </div>
-            <p style="font-size: 12px; color: var(--text-secondary); margin: -8px 0 16px 0;">or $299/year — save ~17%</p>
-            <ul class="pricing-features">
-              <li>✓ <strong>Everything in Secret Agent</strong></li>
-              <li>✓ <strong>AI video detection</strong> — Sora, Runway, Pika, Veo &amp; more</li>
-              <li>✓ Generator identification (knows <em>which</em> AI made it)</li>
-              <li>✓ <strong>500 tokens a month</strong> (1 per image, 10 per video)</li>
-              <li>✓ Token top-ups available — never run out</li>
-              <li>✓ Cancel anytime</li>
-            </ul>
-            <p class="trial-note">We're finishing video detection before taking orders. Secret Agent and Master Spy include full image detection today.</p>
-            <button class="btn btn-block" type="button" disabled style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);color:#93c5fd;cursor:not-allowed;">
-              Coming soon
-            </button>
-          </div>
 
         </div>
         
         <p class="pay-note" style="text-align: center; color: var(--text-tertiary); font-size: 13px; margin-top: 16px;">
+          🎬 Video checking is coming soon. <a href="/ai-video-detector#notify">Get one email when it's ready</a>.
+        </p>
+        <p class="pay-note" style="text-align: center; color: var(--text-tertiary); font-size: 13px; margin-top: 8px;">
           🔒 Secure checkout by Stripe • The price shown is what you pay • <a href="/refunds">14-day money-back guarantee</a> • Cancel anytime
         </p>
         <p class="pay-note" style="text-align: center; color: var(--text-tertiary); font-size: 13px; margin-top: 8px;">
@@ -424,21 +405,21 @@
         </div>
 
         <div class="pro-feature-card">
-          <div class="pro-feature-icon">🚀</div>
-          <h4>Priority Detection</h4>
-          <p>Pro requests get priority routing through our detection APIs. Faster results, especially during high-traffic periods.</p>
+          <div class="pro-feature-icon">📱</div>
+          <h4>Every Browser, Plus Your Phone</h4>
+          <p>One key works in Chrome, Firefox and Edge, and in the photo checker on your phone. Your scans follow you.</p>
         </div>
 
         <div class="pro-feature-card">
           <div class="pro-feature-icon">🎯</div>
-          <h4>Higher Accuracy</h4>
-          <p>Every scan combines two detection engines. Pro adds a deepfake model that flags face swaps and composites.</p>
+          <h4>Face-Swap Check</h4>
+          <p>Pro adds a deepfake model that flags face swaps and composites, and sorts results into five categories, including AI art and digital art.</p>
         </div>
 
         <div class="pro-feature-card">
           <div class="pro-feature-icon">📊</div>
           <h4>Detective Case Files</h4>
-          <p>Every image you investigate is saved to your Case Files — up to 200 entries, stored on your device. Search, review, and export to CSV.</p>
+          <p>Every image you investigate is saved to your Case Files — up to 200 entries, stored on your device — so you can look back at what you checked and what it found.</p>
         </div>
 
         <div class="pro-feature-card">
@@ -462,73 +443,51 @@
           <div class="feature-col">Feature</div>
           <div class="free-col">Free</div>
           <div class="pro-col">Pro</div>
-          <div class="video-col">🎬 Pro+Video (soon)</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Scans</div>
           <div class="free-col">3 a day</div>
           <div class="pro-col">200 a month</div>
-          <div class="video-col">500 tokens a month</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Hover detection</div>
           <div class="free-col check">✓</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Ctrl+Click detection</div>
           <div class="free-col check">✓</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Stakeout mode (visible images)</div>
           <div class="free-col check">✓</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col"><strong>Deep Dive mode (all images)</strong></div>
           <div class="free-col cross">✗</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
-          <div class="feature-col">Multi-detector accuracy</div>
+          <div class="feature-col">Face-swap check + 5 result categories</div>
           <div class="free-col cross">✗</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Detective Case Files</div>
           <div class="free-col cross">✗</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Priority support</div>
           <div class="free-col cross">✗</div>
           <div class="pro-col check">✓</div>
-          <div class="video-col check">✓</div>
-        </div>
-        <div class="comparison-row">
-          <div class="feature-col"><strong>AI video detection</strong></div>
-          <div class="free-col cross">✗</div>
-          <div class="pro-col cross">✗</div>
-          <div class="video-col check">✓</div>
-        </div>
-        <div class="comparison-row">
-          <div class="feature-col">Generator identification</div>
-          <div class="free-col cross">✗</div>
-          <div class="pro-col cross">✗</div>
-          <div class="video-col check">✓</div>
         </div>
         <div class="comparison-row">
           <div class="feature-col">Price</div>
           <div class="free-col">Free</div>
           <div class="pro-col">$9.99/mo</div>
-          <div class="video-col">$29.99/mo</div>
         </div>
       </div>
 
@@ -543,7 +502,7 @@
     <div class="container">
       <div class="cta-card">
         <h2>Ready to upgrade your detective work?</h2>
-        <p>AI image and video detection, with no daily cap. Start today.</p>
+        <p>200 scans a month with no daily cap, plus face-swap checks. Start today.</p>
         <a href="#buyNowSection" class="btn btn-primary btn-large">🕵️ Start your free trial</a>
       </div>
     </div>
