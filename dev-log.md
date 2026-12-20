@@ -33,6 +33,12 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Added new "check before you trust" security guides linked from footer
 - Removed 135 templated pages and replaced with 5 focused verification guides
 - Fixed publication dates to reflect when content was actually published
+- Reorganized homepage messaging to emphasize "check before you trust"
+- Replaced unreliable statistics on dating apps with updated 2025 data
+- Rewrote /about page to focus on testing methodology and added security guides
+- Removed 135 templated pages and added 5 new deepfake detection guides
+- Improved image credibility labeling and enhanced Pro feature offerings
+- Made security guides more accessible through site-wide footer links
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
