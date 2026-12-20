@@ -27,6 +27,12 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Updated statistics pages to reflect 2025 data and improved image attribution
 - Changed how the Pro feature presents second opinions and stopped labeling AI images as "real"
 - Fixed publication dates to reflect when content actually went live
+- Replaced unreliable statistics on dating apps (Hinge, Bumble) with better sources
+- Updated site statistics and improved how image credits are attributed
+- Rewrote the About page to explain testing methodology and refreshed deepfake guides
+- Added new "check before you trust" security guides linked from footer
+- Removed 135 templated pages and replaced with 5 focused verification guides
+- Fixed publication dates to reflect when content was actually published
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
