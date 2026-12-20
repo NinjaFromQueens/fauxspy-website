@@ -3,60 +3,38 @@
   "entries": [
     {
       "file": "pages/romance-scam-statistics.html",
-      "answer": "<strong>Americans reported $672 million in romance and confidence-scam losses to the FBI in 2024, across 17,910 complaints — about $37,521 per victim.</strong> The FTC, which collects reports differently, recorded $1.14 billion in romance-scam losses in 2023. Most victims never report, so the true total is higher.",
-      "headings": {
-        "National overview (FBI IC3 2024)": "How much do romance scams cost? (FBI IC3 2024)",
-        "Romance scam losses by state": "Which states lose the most to romance scams?",
-        "Romance scam victims by age group": "Which age groups lose the most to romance scams?"
-      }
+      "answer": "<strong>Americans reported $929.3 million in romance and confidence-fraud losses to the FBI in 2025, across 23,159 complaints.</strong> That is up 38% from $672 million (17,910 complaints) in 2024, according to the FBI's 2025 Internet Crime Report. People 60 and older reported $584 million of the 2025 losses, about 63%. Divided out, the 2025 figures come to about $40,100 per complaint (our calculation, not an FBI figure). The FTC, which collects reports separately, says romance-scam losses reported to it rose 22% in 2025. Most victims never report, so real losses are higher.",
+      "headings": {}
     },
     {
       "file": "pages/catfishing-statistics.html",
-      "answer": "<strong>Catfishing is common: 52% of online daters say they've come across someone they thought was trying to scam them</strong> (Pew Research Center). In McAfee's February 2026 research, 1 in 4 Americans said they had encountered a fake profile or AI bot, and 35% had spotted AI-generated or modified photos on dating or social apps. Romance-scam losses reported to the FBI reached $672 million in 2024.",
-      "headings": {
-        "Who gets catfished": "Who gets catfished?",
-        "Platform enforcement: what dating apps remove": "How many fake profiles do dating apps remove?"
-      }
+      "answer": "<strong>No agency counts catfishing directly, but the best measures point the same way.</strong> In a 2022 Pew Research Center survey, 52% of Americans who had used online dating said they think they came across someone trying to scam them. The FBI recorded 23,159 romance and confidence-fraud complaints with $929 million in losses in 2025, up from $672 million in 2024. Platforms remove fake accounts at huge scale: Meta says it acted on 1.1 billion fake Facebook accounts in the fourth quarter of 2025. Not every fake profile is a catfish, and not every catfish is after money.",
+      "headings": {}
     },
     {
       "file": "pages/ai-fraud-statistics.html",
-      "answer": "<strong>Americans reported $16.6 billion in cybercrime losses to the FBI in 2024</strong>, and consumers reported $12.5 billion in fraud losses to the FTC the same year. AI makes these scams cheaper to run at scale, producing fake profile photos, cloned voices and deepfake video that are hard to spot by eye.",
-      "headings": {
-        "Deepfake fraud: scale and growth": "How fast is deepfake fraud growing?",
-        "Where online fraud originates: social media platforms": "Where does online fraud start?"
-      }
+      "answer": "<strong>The FBI's 2025 Internet Crime Report is the first to count AI-related complaints: 22,364 complaints with $893 million in reported losses.</strong> That covers every complaint that mentioned AI, not only deepfakes, and about $632 million of it was investment fraud. Overall, Americans reported $20.9 billion in internet crime losses to the FBI in 2025, up 26% from 2024, and $15.9 billion in fraud losses to the FTC. AI-related complaints are a small share of the total, about 4% of FBI-reported losses (our calculation). The FBI warns that AI-made content is getting harder to detect and easier to make.",
+      "headings": {}
     },
     {
       "file": "pages/online-dating-statistics.html",
-      "answer": "<strong>30% of U.S. adults have used a dating app or site, rising to 53% of adults under 30</strong> (Pew Research Center). Fake profiles are a common problem: 1 in 4 Americans have encountered a fake profile or AI bot (McAfee, 2026), and the FTC recorded $1.14 billion in romance-scam losses in 2023.",
-      "headings": {
-        "Online dating fraud statistics": "How much money is lost to online dating fraud?",
-        "Online dating usage by age group": "Who uses online dating, by age?"
-      }
+      "answer": "<strong>Three in ten US adults (30%) have used a dating site or app, rising to 53% of adults under 30, according to a 2022 Pew Research Center survey.</strong> Experiences are mixed: 53% of users called them positive and 46% negative, and 52% think they came across someone trying to scam them. Safety is the weak spot. Pew found 38% of users had received unwanted sexually explicit messages, and Americans split 48% to 49% on whether online dating is safe. The FBI recorded $929 million in romance and confidence-fraud losses in 2025, up from $672 million in 2024.",
+      "headings": {}
     },
     {
       "file": "pages/deepfake-statistics.html",
-      "answer": "<strong>Deepfake fraud is now routine: identity-verification firm Entrust detected a deepfake attempt every five minutes in 2024.</strong> Scammers use AI-generated faces and video in romance and investment scams as well as attacks on businesses. Because people can't reliably spot deepfakes by eye, check suspicious images with a detector and verify identities on a live video call.",
-      "headings": {
-        "Scale of deepfake fraud in 2024": "How common is deepfake fraud?",
-        "Corporate impact: who deepfakes target": "Who do deepfakes target?"
-      }
+      "answer": "<strong>There is no official count of deepfake losses. The closest figure: the FBI received 22,364 complaints mentioning AI in 2025, with $893 million in reported losses.</strong> That covers any AI involvement, and most of it was investment fraud. Other measured data: FinCEN reported a rise in bank reports describing deepfake media starting in 2023, mostly fake ID documents. NCMEC received more than 400,000 CyberTipline reports with a generative-AI connection in 2025. And in a 2022 study, people identified AI-generated faces correctly 48.2% of the time, slightly worse than a coin flip.",
+      "headings": {}
     },
     {
       "file": "pages/sextortion-statistics.html",
-      "answer": "<strong>Sextortion is rising fast and mostly targets teenage boys.</strong> Thorn's analysis of NCMEC CyberTipline data found an average of 812 sextortion reports per week, and 90% of victims in those reports were male, aged 14 to 17. AI-generated fake nudes mean scammers no longer need a real image to threaten someone.",
-      "headings": {
-        "Types of sextortion": "What are the types of sextortion?",
-        "Sextortion by platform": "Which platforms do sextortion scammers use?"
-      }
+      "answer": "<strong>The FBI's Internet Crime Complaint Center received more than 75,000 sextortion submissions in 2025, including more than 5,700 involving minors that it referred to the National Center for Missing &amp; Exploited Children (NCMEC).</strong> NCMEC itself received more than 50,000 reports of financially motivated sextortion in 2025, an average of 137 a day, up from more than 36,000 in 2024. Teenage boys are the most common targets: in NCMEC reports from 2020 to 2023, Thorn found 90% of financial sextortion victims were male, aged 14 to 17. If this is happening to you, stop replying, don't pay, and report it.",
+      "headings": {}
     },
     {
       "file": "pages/fake-dating-profile-statistics.html",
-      "answer": "<strong>About half of online daters (52%) say they've come across someone they thought was trying to scam them</strong> (Pew Research Center). McAfee's February 2026 research found 1 in 4 Americans have encountered a fake profile or AI bot. AI-generated faces don't exist anywhere else online, so reverse image search often can't catch them.",
-      "headings": {
-        "What online daters actually experience": "How common are fake dating profiles?",
-        "What dating platforms remove — and what gets through": "What do dating apps remove, and what gets through?"
-      }
+      "answer": "<strong>Nobody publishes an independent count of fake dating profiles, and dating apps don't release removal totals in a consistent way.</strong> The best available signals: 52% of Americans who have used online dating think they came across someone trying to scam them (Pew Research Center, 2022 survey), and 40% say dating companies do a bad job removing bots and fake accounts. Platforms report removals at scale: Meta says it acted on 1.1 billion fake Facebook accounts in the fourth quarter of 2025, and Tinder says selfie verification cut exposure to potential bad actors by 60% where tested. Treat any single \"X% of profiles are fake\" number with caution.",
+      "headings": {}
     },
     {
       "file": "pages/dating-apps.html",
@@ -117,7 +95,7 @@
     },
     {
       "file": "pages/ai-video-detector.html",
-      "answer": "<strong>An AI video detector checks whether a video was generated by AI tools such as Sora, Runway, Pika, Veo or Kling.</strong> With Faux Spy Pro + Video, right-click a video in your browser to get a frame-by-frame verdict and the likely generator, without uploading anything. AI video is harder to judge by eye than a still image, so a detector plus a check of the source is the safest approach.",
+      "answer": "<strong>To check if a video is AI today, pause it on a clear, well-lit frame, screenshot that frame (or save the video's thumbnail), and run it through an AI image detector such as Faux Spy's free checker.</strong> Then check the source: who posted it first, whether trusted outlets show the same event, and whether the account is new. A frame check looks at one still image, not the motion, audio or lip-sync, so a clean result doesn't prove the video is real. Don't lean on watermarks either: they're easy to remove, and not every generator adds one.",
       "headings": {
         "Why AI video is harder to catch than a fake image": "Why is AI video harder to catch than a fake image?",
         "How the detection actually works": "How does AI video detection work?",
@@ -171,7 +149,7 @@
     },
     {
       "file": "pages/what-is-a-romance-scam.html",
-      "answer": "<strong>A romance scam is fraud in which a criminal fakes a relationship online to win someone's trust and then steal their money.</strong> Americans reported $672 million in romance and confidence-scam losses to the FBI in 2024. Scammers often use stolen or AI-generated photos and eventually ask for money, gift cards or crypto.",
+      "answer": "<strong>A romance scam is fraud in which a criminal fakes a relationship online to win someone's trust and then steal their money.</strong> Americans reported $929 million in romance and confidence-scam losses to the FBI in 2025. Scammers often use stolen or AI-generated photos and eventually ask for money, gift cards or crypto.",
       "headings": {
         "How romance scams work": "How do romance scams work?",
         "Who is targeted by romance scams": "Who do romance scammers target?",
@@ -214,7 +192,7 @@
     },
     {
       "file": "pages/faq.html",
-      "answer": "<strong>Faux Spy is a free browser extension for Chrome, Firefox and Edge that checks whether an image is AI-generated: right-click any photo and get a verdict with a confidence score in about 2 seconds.</strong> The free plan includes 3 scans a day with no account. Paid plans add more scans, 5-category detection and AI video detection. Only the URL of the image you choose to scan is sent for analysis.",
+      "answer": "<strong>Faux Spy is a free browser extension for Chrome, Firefox and Edge that checks whether an image is AI-generated: right-click any photo and get a verdict with a confidence score in about 2 seconds.</strong> The free plan includes 3 scans a day with no account. Paid plans add more scans and 5-category detection, with AI video detection coming soon. Only the URL of the image you choose to scan is sent for analysis.",
       "headings": {}
     }
   ]
