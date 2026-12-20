@@ -34,9 +34,6 @@ const DEFAULT_FILES = [
   'pages/deepfake-statistics.html',
   'pages/sextortion-statistics.html',
   'pages/fake-dating-profile-statistics.html',
-  'blog/catfishing-statistics.html',
-  'blog/romance-scam-stats.html',
-  'blog/deepfake-fraud-statistics.html',
 ];
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const FILES = args.length ? args : DEFAULT_FILES;

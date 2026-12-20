@@ -45,9 +45,6 @@ const ABOUT = {
   'sextortion-statistics': wiki('Sextortion', 'Sextortion'),
   'online-dating-statistics': wiki('Online dating', 'Online_dating'),
   'ai-fraud-statistics': wiki('Fraud', 'Fraud'),
-  'blog/catfishing-statistics': wiki('Catfishing', 'Catfishing'),
-  'blog/romance-scam-stats': wiki('Romance scam', 'Romance_scam'),
-  'blog/deepfake-fraud-statistics': wiki('Deepfake', 'Deepfake'),
 };
 
 const isFauxSpyOrg = o => o && typeof o === 'object' && !Array.isArray(o)

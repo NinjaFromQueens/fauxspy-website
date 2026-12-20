@@ -26,6 +26,8 @@ const DATA_FILE = path.join(__dirname, 'data', 'sheet-data.json');
 const SITE_BASE = 'https://www.fauxspy.com';
 const CWS_URL = 'https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg';
 const TODAY = new Date().toISOString().split('T')[0];
+// Consolidated URLs redirect elsewhere; regenerating them would bring back the thin duplicates they replaced.
+const REDIRECTED = new Set(require(path.join(SITE_ROOT, 'vercel.json')).redirects.map(r => r.source));
 
 // ─── CLI args ─────────────────────────────────────────────────────────────────
 
@@ -428,7 +430,6 @@ HTML STRUCTURE — use EXACTLY this structure with these CSS classes:
         <div class="footer-col">
           <h4>Use Cases</h4>
           <a href="/deepfake-detector">Deepfake Detector</a>
-          <a href="/catfish-detector">Catfish Detector</a>
           <a href="/dating-apps">Dating Apps</a>
           <a href="/tinder">Tinder</a>
           <a href="/bumble">Bumble</a>
@@ -436,7 +437,7 @@ HTML STRUCTURE — use EXACTLY this structure with these CSS classes:
           <a href="/facebook">Facebook</a>
           <a href="/instagram">Instagram</a>
           <a href="/linkedin">LinkedIn</a>
-          <a href="/ai-art-detector">AI Art</a>
+          <a href="/check">Free AI Image Checker</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -495,7 +496,7 @@ CONTENT REQUIREMENTS:
 - Section 4: What to do if targeted in ${stateName} — report to FTC, IC3, local resources
 - FAQ: 4-5 ${stateName}-specific questions ("How many romance scam complaints were filed in ${stateName}?", "What's the average loss for ${stateName} victims?")
 - Schema: FAQPage + HowTo
-- Internal links: /catfish-detector, /dating-apps, /deepfake-detector, /romance-scam-statistics
+- Internal links: /dating-apps, /deepfake-detector, /romance-scam-statistics
 - Source attribution: FBI IC3 Internet Crime Report 2024
 
 MANDATORY UNIQUENESS REQUIREMENT: This page's differentiating stat is: "${page.keyStat || `${stateName} romance scam losses`}"
@@ -545,7 +546,7 @@ CONTENT REQUIREMENTS:
 - Section 4: Accuracy and limitations — be honest about what Faux Spy catches vs. what might slip through
 - FAQ: 4-5 questions — "Can Faux Spy detect ${generatorName} images?", "What makes ${generatorName} images hard to spot?", etc.
 - Schema: FAQPage + HowTo
-- Internal links: /deepfake-detector, /catfish-detector, and 2-3 related generator pages
+- Internal links: /deepfake-detector, /check
 
 MANDATORY UNIQUENESS REQUIREMENT: ${keyStat
     ? `This page's differentiating stat is: "${keyStat}"
@@ -595,7 +596,7 @@ CONTENT REQUIREMENTS:
 - Section 5: How to protect yourself — FauxSpy CTA integrated naturally
 - FAQ: 5+ questions — "How much is lost to romance scams per year?", "Which state loses the most to romance scams?", "Are romance scam statistics getting worse?"
 - Schema: Article (news article type) + Dataset schema (cite FBI IC3 as source)
-- Internal links: /catfish-detector, /deepfake-detector, 3-4 state pages (/romance-scam-california, /romance-scam-texas, /romance-scam-florida)
+- Internal links: /dating-apps, /deepfake-detector, /what-is-a-romance-scam
 - Source attribution: Cite FBI IC3 and FTC by name
 
 MANDATORY UNIQUENESS REQUIREMENT: This page's differentiating stat is: "${page.keyStat}"
@@ -630,7 +631,7 @@ CONTENT REQUIREMENTS:
 - Section: "Who should use FauxSpy" vs "Who might prefer ${competitor}" — be fair
 - FAQ: 4-5 questions — "Is FauxSpy better than ${competitor}?", "Can I use both?", "What does FauxSpy detect that ${competitor} doesn't?", "Is FauxSpy free?"
 - Schema: Review + FAQPage
-- Internal links: /pro, /deepfake-detector, /catfish-detector
+- Internal links: /pro, /deepfake-detector, /dating-apps
 - Tone: Confident but fair. The reader is evaluating tools, not looking to be sold.
 
 MANDATORY UNIQUENESS REQUIREMENT: This page's differentiating stat is: "${page.keyStat}"
@@ -673,7 +674,7 @@ CONTENT REQUIREMENTS:
 - How-to section: specific steps to use FauxSpy for this exact use case — use <ol class="landing-steps">
 - FAQ: 4-5 questions matching "people also ask" patterns for this keyword
 - Schema: FAQPage + HowTo
-- Internal links: 2-3 related pages (catfish-detector, deepfake-detector, relevant platform pages)
+- Internal links: 2-3 related pages (dating-apps, deepfake-detector, relevant platform pages)
 - Tone: Direct. Address the specific problem. No generic openers.
 
 MANDATORY UNIQUENESS REQUIREMENT: This page's differentiating stat is: "${page.keyStat}"
@@ -759,6 +760,11 @@ async function main() {
   for (let i = 0; i < toProcess.length; i++) {
     const page = toProcess[i];
     if (!page.slug) { skipped++; continue; }
+    if (REDIRECTED.has(`/${page.slug}`)) {
+      console.log(`[${i + 1}/${toProcess.length}] SKIP  /${page.slug} (redirected in vercel.json)`);
+      skipped++;
+      continue;
+    }
 
     // Write to pages/ for landing pages; blog/ stays in blog/
     const outputBase = page.slug.startsWith('blog/') ? SITE_ROOT : PAGES_DIR;

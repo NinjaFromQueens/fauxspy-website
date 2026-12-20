@@ -38,8 +38,8 @@ const SKIP_CONTENT = new Set([
 
 // Top pages to run PageSpeed on (E) — pick the most traffic-important ones
 const PAGESPEED_PAGES = new Set([
-  'index.html', 'deepfake-detector.html', 'catfish-detector.html',
-  'ai-video-detector.html', 'ai-art-detector.html', 'best-deepfake-detector.html',
+  'index.html', 'deepfake-detector.html',
+  'ai-video-detector.html', 'best-deepfake-detector.html',
   'dating-apps.html', 'tinder.html', 'instagram.html', 'how-to-spot-ai-generated-images.html'
 ]);
 
@@ -51,13 +51,6 @@ const COMPETITOR_MAP = {
     competitors: [
       'https://sensity.ai/deepfake-detection/',
       'https://isitai.com'
-    ]
-  },
-  'catfish-detector': {
-    keyword: 'catfish detector online tool',
-    ourH2s: [],
-    competitors: [
-      'https://www.socialcatfish.com/blog/how-to-find-a-catfish/'
     ]
   },
   'ai-video-detector': {

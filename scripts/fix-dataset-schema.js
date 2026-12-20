@@ -18,21 +18,6 @@ const SITE_ROOT = path.resolve(__dirname, '..');
 const SITE_BASE = 'https://www.fauxspy.com';
 
 const AFFECTED_FILES = [
-  { path: 'blog/romance-scam-guide.html',    slug: 'blog/romance-scam-guide' },
-  { path: 'blog/ai-influencer-fake.html',    slug: 'blog/ai-influencer-fake' },
-  { path: 'blog/investment-scam.html',       slug: 'blog/investment-scam',    fixCitation: true },
-  { path: 'blog/sextortion-scam.html',       slug: 'blog/sextortion-scam' },
-  { path: 'blog/romance-scammer-photos.html', slug: 'blog/romance-scammer-photos' },
-  { path: 'blog/romance-scam-stats.html',    slug: 'blog/romance-scam-stats' },
-  { path: 'blog/pig-butchering-scam.html',   slug: 'blog/pig-butchering-scam' },
-  { path: 'blog/military-romance-scam.html', slug: 'blog/military-romance-scam' },
-  { path: 'blog/grandparent-scam.html',      slug: 'blog/grandparent-scam' },
-  { path: 'blog/fake-job-scam.html',         slug: 'blog/fake-job-scam' },
-  { path: 'blog/detect-deepfake-news.html',  slug: 'blog/detect-deepfake-news' },
-  { path: 'blog/deepfake-scam.html',         slug: 'blog/deepfake-scam' },
-  { path: 'blog/crypto-romance-scam.html',   slug: 'blog/crypto-romance-scam' },
-  { path: 'blog/catfishing-statistics.html', slug: 'blog/catfishing-statistics' },
-  { path: 'blog/ai-identity-theft.html',     slug: 'blog/ai-identity-theft' },
 ];
 
 function fixDatasetSchema(html, slug, fixCitation) {

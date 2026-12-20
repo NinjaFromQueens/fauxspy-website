@@ -207,7 +207,6 @@ HTML STRUCTURE — use EXACTLY this:
         <div class="footer-col">
           <h4>Use Cases</h4>
           <a href="/deepfake-detector">Deepfake Detector</a>
-          <a href="/catfish-detector">Catfish Detector</a>
           <a href="/dating-apps">Dating Apps</a>
           <a href="/tinder">Tinder</a>
           <a href="/bumble">Bumble</a>
@@ -256,7 +255,7 @@ CONTENT REQUIREMENTS:
 - Section 4: Step-by-step how to use Faux Spy on ${platformName} — <ol class="landing-steps">
 - FAQ: 5-6 platform-specific questions using real stats in answers
 - Schema: FAQPage + HowTo
-- Internal links: /catfish-detector, /deepfake-detector, and 2-3 related platform pages
+- Internal links: /dating-apps, /deepfake-detector, and 2-3 related platform pages
 - Source: cite enforcement data by name (Meta transparency report, LinkedIn transparency report, etc.)
 
 MANDATORY: The opening stat (${platformStats[0]?.stat}) MUST appear in both the hero subtitle AND be bolded in the first landing-section. This is what differentiates this page from all other AI detector pages.`;

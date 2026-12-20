@@ -18,21 +18,23 @@ Key facts:
 - [FAQ](https://www.fauxspy.com/faq)
 
 ## Spot a fake profile
-- [Catfish detector](https://www.fauxspy.com/catfish-detector): check whether a dating or social profile uses AI-generated photos
 - [Dating apps](https://www.fauxspy.com/dating-apps): using Faux Spy on Tinder, Bumble, Hinge and others
 - [How to spot AI-generated images](https://www.fauxspy.com/how-to-spot-ai-generated-images)
 - [What AI-generated faces look like](https://www.fauxspy.com/what-do-ai-faces-look-like)
-- [Is this person real?](https://www.fauxspy.com/is-this-person-real): step-by-step checks for a profile photo and account
+- [Is this person real?](https://www.fauxspy.com/is-this-person-real): how to check whether anyone online is real: photo check, reverse search, account age, live verification
+- [Fake LinkedIn profile checker](https://www.fauxspy.com/linkedin): a 60-second LinkedIn profile check and which red flags count
+- [Fake recruiter check](https://www.fauxspy.com/fake-recruiter-check): verify a recruiter in 5 minutes, with copy-paste messages
+- [Fake job applicants](https://www.fauxspy.com/fake-ai-job-applicants): a hiring checklist for small businesses, including North Korean IT worker red flags
+- [AI social engineering](https://www.fauxspy.com/ai-social-engineering): how attackers fake faces, voices and IDs, what you can check, and defenses that work
 - [Romance scam warning signs](https://www.fauxspy.com/romance-scam-warning-signs)
 - [Online dating safety](https://www.fauxspy.com/online-dating-safety)
 - [Protect your parents from romance scams](https://www.fauxspy.com/protect-your-parents)
-- [Signs someone is catfishing you](https://www.fauxspy.com/blog/signs-someone-is-catfishing-you)
+- [How to catch a catfish](https://www.fauxspy.com/blog/how-to-catch-catfish)
 
 ## Detectors
 - [AI video detector](https://www.fauxspy.com/ai-video-detector)
 - [Deepfake detector](https://www.fauxspy.com/deepfake-detector)
-- [ChatGPT image detector](https://www.fauxspy.com/chatgpt-image-detector)
-- [Midjourney detector](https://www.fauxspy.com/midjourney-detector)
+- [Free AI image checker](https://www.fauxspy.com/check): check one photo online, no install needed
 - [How AI image detection works](https://www.fauxspy.com/how-ai-image-detection-works)
 - [What is C2PA (Content Credentials)](https://www.fauxspy.com/what-is-c2pa-content-credentials)
 - [SynthID checker](https://www.fauxspy.com/synthid-checker): how to check an image for Google's SynthID AI watermark, and what the result means
@@ -61,7 +63,6 @@ Key facts:
 
 ## Comparisons
 - [Best deepfake detectors compared](https://www.fauxspy.com/best-deepfake-detector)
-- [Faux Spy vs. Social Catfish](https://www.fauxspy.com/faux-spy-vs-social-catfish)
 - [Reverse image search vs. AI detector](https://www.fauxspy.com/blog/reverse-image-search-vs-ai-detector)
 
 ## Company

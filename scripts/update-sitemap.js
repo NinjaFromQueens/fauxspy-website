@@ -22,13 +22,15 @@ const EXCLUDED_SLUGS = new Set([
   'admin', 'success', 'og-design', 'goodbye',
 ]);
 
+// Redirected URLs must never be listed, even if a stale HTML file for one comes back.
+const REDIRECTED = new Set(require(path.join(SITE_ROOT, 'vercel.json')).redirects.map(r => r.source.replace(/^\//, '')));
+
 // Manually curated priority overrides — these override the defaults
 const PRIORITY_MAP = {
   '':                              { priority: '1.0', changefreq: 'weekly' },
   'pro':                           { priority: '0.9', changefreq: 'monthly' },
   'faq':                           { priority: '0.8', changefreq: 'monthly' },
   'deepfake-detector':             { priority: '0.8', changefreq: 'monthly' },
-  'catfish-detector':              { priority: '0.8', changefreq: 'monthly' },
   'dating-apps':                   { priority: '0.8', changefreq: 'monthly' },
   'instagram':                     { priority: '0.8', changefreq: 'monthly' },
   'linkedin':                      { priority: '0.8', changefreq: 'monthly' },
@@ -44,7 +46,6 @@ const PRIORITY_MAP = {
   'protect-your-parents':          { priority: '0.8', changefreq: 'monthly' },
   'pinterest':                     { priority: '0.7', changefreq: 'monthly' },
   'tiktok':                        { priority: '0.7', changefreq: 'monthly' },
-  'ai-art-detector':               { priority: '0.7', changefreq: 'monthly' },
   'what-do-ai-faces-look-like':    { priority: '0.7', changefreq: 'monthly' },
   'blog':                          { priority: '0.7', changefreq: 'weekly' },
   'buy-tokens':                    { priority: '0.6', changefreq: 'monthly' },
@@ -94,7 +95,7 @@ function collectPages(existingLastmod) {
     const slug = urlPrefix
       ? `${urlPrefix}/${file.replace('.html', '')}`
       : (file === 'index.html' ? '' : file.replace('.html', ''));
-    if (seen.has(slug) || EXCLUDED_SLUGS.has(slug)) return;
+    if (seen.has(slug) || EXCLUDED_SLUGS.has(slug) || REDIRECTED.has(slug)) return;
     seen.add(slug);
 
     const filePath = path.join(baseDir, file);
@@ -142,6 +143,7 @@ function collectPages(existingLastmod) {
     const blogFiles = fs.readdirSync(blogDir).filter(f => f.endsWith('.html') && f !== 'index.html');
     for (const file of blogFiles) {
       const slug = `blog/${file.replace('.html', '')}`;
+      if (REDIRECTED.has(slug)) continue;
       const filePath = path.join(blogDir, file);
       const lastmod = existingLastmod.get(slug) || fileLastmod(filePath);
       pages.push({
