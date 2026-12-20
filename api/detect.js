@@ -134,7 +134,10 @@ module.exports = async (req, res) => {
       const cached = await getCached(cacheKey);
       // A free scan caches { free, pro: null }. A Pro user hitting that entry
       // needs a real Pro scan, not an empty response.
-      const result = cached && (isPro ? cached.pro : cached.free);
+      let result = cached && (isPro ? cached.pro : cached.free);
+      // Entries cached before 2026-12-20 could say "Camera Verified" for any
+      // image carrying Content Credentials, including AI-generated ones.
+      if (result?.method === 'c2pa_verified') result = null;
 
       if (result) {
         console.log('💾 [CACHE HIT]', (imageUrl || 'imageData').substring(0, 60));
@@ -153,7 +156,6 @@ module.exports = async (req, res) => {
     
     // ========================================================================
     // IMAGE HEADER ANALYSIS: C2PA + EXIF metadata signals
-    // Runs before limit deduction — C2PA verifications are free.
     // Single 64KB Range fetch covers both C2PA JUMBF and EXIF APP1 segments.
     // Fails gracefully: any error falls through to normal detection.
     // ========================================================================
@@ -170,46 +172,6 @@ module.exports = async (req, res) => {
         exifData = headerAnalysis?.exif || null;
       } catch (headerErr) {
         console.warn('⚠️ [HEADER] Analysis threw unexpectedly:', headerErr.message?.substring(0, 60));
-      }
-
-      if (c2paResult?.valid) {
-        console.log('🏛️ [C2PA VERIFIED]', c2paResult.signerName || 'unknown signer', imageUrl.substring(0, 60));
-
-        const c2paEarlyResult = {
-          success: true,
-          isAI: false,
-          aiProbability: 0,
-          confidence: 1.0,
-          verdict: 'verified_real',
-          verdictLabel: 'Camera Verified',
-          category: 'real',
-          method: 'c2pa_verified',
-          signal: null,
-          trace: null,
-          indicators: [
-            'C2PA content credential verified',
-            c2paResult.signerName ? `Signed by: ${c2paResult.signerName}` : 'Cryptographic provenance signature present',
-            c2paResult.claimGenerator ? `Device: ${c2paResult.claimGenerator}` : null,
-            c2paResult.signingTime ? `Signed: ${c2paResult.signingTime}` : null,
-            'Camera-level provenance confirmed — not AI generated'
-          ].filter(Boolean),
-          proHint: null,
-          c2pa: {
-            present: true,
-            valid: true,
-            signerName: c2paResult.signerName || null,
-            signingTime: c2paResult.signingTime || null,
-            claimGenerator: c2paResult.claimGenerator || null
-          },
-          timestamp: Date.now()
-        };
-
-        // Cache so second scan returns instantly (no API consumed, no token deducted)
-        if (!skipCache && cacheKey) {
-          await cacheResult(cacheKey, { free: c2paEarlyResult, pro: c2paEarlyResult });
-        }
-
-        return res.status(200).json(c2paEarlyResult);
       }
     }
 
@@ -497,7 +459,10 @@ module.exports = async (req, res) => {
     let proResult = null;
     if (isPro) {
       // Pro tier: 5-category verdict (genai + type)
-      const proVerdict = getProTierVerdict(aiProbability, illustrationScore, deepfakeScore);
+      // Only a true second opinion when Hive gave the main score; if Hive
+      // failed, Sightengine's score already is the main score.
+      const secondScore = signalStatus === 'ok' && typeof traceScores?.genaiScore === 'number' ? traceScores.genaiScore : null;
+      const proVerdict = getProTierVerdict(aiProbability, illustrationScore, deepfakeScore, secondScore);
       proResult = {
         success: true,
         isAI: proVerdict.tier === 'likely_ai' || proVerdict.tier === 'definitely_ai' || proVerdict.tier === 'likely_ai_art',
@@ -524,6 +489,24 @@ module.exports = async (req, res) => {
       [freeResult, proResult].filter(Boolean).forEach(r => {
         r.indicators = [tamperNote, ...(r.indicators || [])];
         r.c2pa = { present: true, valid: false, error: c2paResult.error || 'structural_invalid' };
+      });
+    }
+
+    if (c2paResult?.present && c2paResult?.valid) {
+      const source = c2paResult.claimGenerator || c2paResult.signerName;
+      const note = c2paResult.aiDeclared
+        ? `Content Credentials in this file say it was made or edited with AI${source ? ` (${source})` : ''}`
+        : `Content Credentials found${source ? ` (${source})` : ''}. The signature isn't verified, so the verdict comes from the pixel check`;
+      // Not sent as `c2pa`: the extension and /check print "C2PA content
+      // credentials: verified" for c2pa.valid, and the signature isn't checked.
+      [freeResult, proResult].filter(Boolean).forEach(r => {
+        r.indicators = [note, ...(r.indicators || [])];
+        r.contentCredentials = {
+          aiDeclared: !!c2paResult.aiDeclared,
+          signerName: c2paResult.signerName || null,
+          signingTime: c2paResult.signingTime || null,
+          claimGenerator: c2paResult.claimGenerator || null
+        };
       });
     }
 
@@ -721,7 +704,33 @@ function getFreeTierVerdict(score, illustrationScore) {
 // (Sightengine returns illustration + photo = 1.0)
 // ============================================================================
 
-function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
+// secondScore: the other provider's AI score, when both answered. Agreement
+// between two independently trained models is the most useful extra signal
+// we have; a guess at which generator made the image is not.
+function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0, secondScore = null) {
+  const verdict = proTierBaseVerdict(aiScore, illustrationScore, deepfakeScore);
+  const [score, ...rest] = verdict.indicators;
+  verdict.indicators = [score, secondOpinion(aiScore, secondScore), ...rest, PRO_NEXT_STEP[verdict.category]].filter(Boolean);
+  return verdict;
+}
+
+function secondOpinion(aiScore, secondScore) {
+  if (typeof secondScore !== 'number') return null;
+  const pct = `${Math.round(secondScore * 100)}% AI`;
+  const diff = secondScore - aiScore;
+  if (Math.abs(diff) < 0.25) return `A second detection model agrees (${pct})`;
+  return `A second detection model scored it ${diff > 0 ? 'higher' : 'lower'} (${pct}), so treat this result as less certain`;
+}
+
+const PRO_NEXT_STEP = {
+  ai_photo: 'Next step: if this is someone contacting you, check where else the photo appears and ask for a live video call before you trust, pay or reply',
+  ai_art: 'Next step: if it\'s sold as hand-made, ask the artist for sketches or work-in-progress files',
+  inconclusive: 'Next step: check the original, full-size image if you can find it. Screenshots, crops and filters push scores toward the middle',
+  real: 'A real photo can still be stolen from someone else. Reverse-search it to see where else it appears',
+  manipulated: 'Next step: look closely at the edges of the face, hairline and neck, and ask for a live video call'
+};
+
+function proTierBaseVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
   const aiPercent = (aiScore * 100).toFixed(1);
   const realPercent = (100 - aiScore * 100).toFixed(1);
   const illustPercent = (illustrationScore * 100).toFixed(1);
@@ -739,8 +748,7 @@ function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
         indicators: [
           `AI confidence: ${aiPercent}%`,
           `Illustration confidence: ${illustPercent}%`,
-          'This appears to be AI-generated digital art — no detector is 100% accurate',
-          'Likely from: Midjourney, Stable Diffusion, DALL-E (artistic style)'
+          'This appears to be AI-generated digital art — no detector is 100% accurate'
         ]
       };
     } else {
@@ -750,8 +758,7 @@ function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
         category: 'ai_photo',
         indicators: [
           `AI confidence: ${aiPercent}%`,
-          'This appears to be a photorealistic AI-generated image — no detector is 100% accurate',
-          'Likely from: Midjourney v6, Flux, Imagen (photo mode)'
+          'This appears to be a photorealistic AI-generated image — no detector is 100% accurate'
         ]
       };
     }
@@ -797,7 +804,7 @@ function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
           `AI confidence: ${aiPercent}%`,
           `Illustration confidence: ${illustPercent}%`,
           'This appears to be human-created artwork — some AI signals present but not conclusive',
-          '⚠️ Could be AI-assisted art — use Pro for a definitive verdict'
+          '⚠️ Could be AI-assisted art, which no detector can rule out for certain'
         ]
       };
     } else {
@@ -808,7 +815,8 @@ function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
         indicators: [
           `Score: ${aiPercent}% AI / ${realPercent}% real`,
           'Photo-like image in uncertain detection zone',
-          'Could be: heavily filtered photo or AI-edited real image'
+          'Could be: heavily filtered photo or AI-edited real image',
+          ...(deepfakeScore > 0.50 ? [`⚠️ Possible face/body manipulation detected (${(deepfakeScore * 100).toFixed(0)}% confidence)`] : [])
         ]
       };
     }
@@ -857,7 +865,7 @@ function getProTierVerdict(aiScore, illustrationScore, deepfakeScore = 0) {
       indicators: [
         `Real confidence: ${realPercent}%`,
         `Illustration confidence: ${illustPercent}%`,
-        'Confirmed human-created artwork — not AI-generated',
+        'This appears to be human-created artwork — no AI signals found',
         'Could be: traditional painting, digital illustration, 3D render, cartoon, game art'
       ]
     };
@@ -972,14 +980,15 @@ async function cacheResult(cacheKey, data) {
 // ============================================================================
 // C2PA CONTENT CREDENTIAL CHECKER
 //
-// C2PA (Content Authenticity Initiative) embeds cryptographic provenance in
-// images. Cameras (Leica, Sony) and tools (Adobe) sign images at capture time.
-// Valid C2PA credentials mean the image came from a real camera — not AI.
+// C2PA (Content Authenticity Initiative) embeds signed provenance in images.
+// Cameras sign at capture, but so do AI generators (Adobe Firefly, Bing Image
+// Creator, OpenAI), which declare an IPTC digital source type of
+// trainedAlgorithmicMedia. So credentials alone never mean "real".
 //
 // Verification level: STRUCTURAL only (UUID match + well-formed JUMBF boxes).
 // Full X.509 chain verification requires c2pa-node which needs Rust/Cargo —
-// not available in Vercel serverless. Structural check is sufficient to detect
-// real camera provenance; cryptographic validation is a future enhancement.
+// not available in Vercel serverless. Because the signature isn't checked,
+// credentials are reported alongside the pixel check, never instead of it.
 // ============================================================================
 
 const C2PA_UUID = Buffer.from([
@@ -987,6 +996,8 @@ const C2PA_UUID = Buffer.from([
   0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71
 ]);
 const C2PA_APP11_MARKER = 0xFFEB;
+const AI_SOURCE_TYPE = /trainedAlgorithmicMedia|digitalsourcetype\/algorithmicMedia|compositeSynthetic/i;
+const AI_CLAIM_GENERATOR = /openai|dall[-·. ]?e|chatgpt|firefly|midjourney|imagen|gemini|bing image|image creator|microsoft designer|stable diffusion|stability ai|ideogram|leonardo|\bsora\b|\bveo\b/i;
 const C2PA_MAX_READ_BYTES = 65536; // 64KB — enough to capture any JPEG APP segments
 
 // A server-side fetch must never reach these (SSRF).
@@ -1077,6 +1088,14 @@ async function analyzeImageHeader(imageUrl) {
   const isWebP = buf.length >= 12 && buf.slice(8, 12).toString('ascii') === 'WEBP';
 
   const c2pa = isJpeg ? parseJpegForC2PA(buf) : (isWebP ? parseWebPForC2PA(buf) : null);
+  // Searched across the whole header: a manifest can span several APP11
+  // segments, and the IPTC source type can also sit in the XMP packet.
+  if (c2pa) {
+    const header = buf.toString('latin1');
+    const genAt = header.indexOf('claim_generator');
+    const genText = c2pa.claimGenerator || (genAt >= 0 ? header.slice(genAt, genAt + 200) : '');
+    c2pa.aiDeclared = AI_SOURCE_TYPE.test(header) || AI_CLAIM_GENERATOR.test(genText);
+  }
   const exif = isJpeg ? parseJpegExif(buf) : null;
 
   return { c2pa, exif };
@@ -1103,7 +1122,10 @@ function parseJpegForC2PA(buf) {
 
     if (marker === C2PA_APP11_MARKER) {
       const segEnd = Math.min(pos + 2 + segLen, buf.length);
-      const segData = buf.slice(pos + 4, segEnd);
+      let segData = buf.slice(pos + 4, segEnd);
+      // C2PA wraps JUMBF in JPEG XT packets: "JP", a 2-byte box instance and
+      // a 4-byte sequence number come before the box itself.
+      if (segData[0] === 0x4A && segData[1] === 0x50) segData = segData.slice(8);
       const result = parseJUMBF(segData);
       if (result) return result;
     }
@@ -1150,17 +1172,20 @@ function parseJUMBF(data) {
   while (offset + 8 <= data.length && iterations++ < 32) {
     if (data.length - offset < 8) break;
     const boxSize = data.readUInt32BE(offset);
-    if (boxSize < 8 || boxSize > data.length - offset) break; // bounds check
+    if (boxSize < 8) break; // malformed
+    // A manifest larger than one APP11 segment continues in the next packet,
+    // so read what this segment holds instead of rejecting the box.
+    const size = Math.min(boxSize, data.length - offset);
 
     const boxType = data.slice(offset + 4, offset + 8).toString('ascii');
 
     if (boxType === 'jumb') {
-      const inner = data.slice(offset + 8, offset + boxSize);
+      const inner = data.slice(offset + 8, offset + size);
       const result = parseJUMBFSubboxes(inner);
       if (result) return result;
     }
 
-    offset += boxSize;
+    offset += size;
   }
   return null;
 }
