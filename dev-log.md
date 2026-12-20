@@ -11,6 +11,12 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Removed 135 templated pages and added 5 new "check before you trust" security guides
 - Linked the new security guides from the website footer for easier access
 - Fixed datePublished metadata to not predate the site's launch
+- Replaced /about page with "how we test" content to explain testing methodology
+- Updated three deepfake guides with refreshed information
+- Added five new "check before you trust" guides to help users verify content
+- Removed 135 templated pages to streamline the site
+- Made security guides accessible from the site-wide footer
+- Fixed datePublished metadata to reflect accurate publication dates
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
