@@ -39,6 +39,11 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Removed 135 templated pages and added 5 new deepfake detection guides
 - Improved image credibility labeling and enhanced Pro feature offerings
 - Made security guides more accessible through site-wide footer links
+- Replaced unreliable statistics with 2025 data on dating apps and guides
+- Removed 135 templated pages and added 5 new "check before you trust" guides
+- Repositioned homepage messaging around verification before trusting content
+- Stopped calling AI-generated images "real" and updated Pro feature descriptions
+- Added security guides to site-wide footer for easier access
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
