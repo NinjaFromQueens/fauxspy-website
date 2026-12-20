@@ -1,12 +1,12 @@
 # Faux Spy
 
-> Faux Spy is a free browser extension for Chrome, Firefox and Edge that tells you whether a photo or video is AI-generated. Right-click any image — on Tinder, Bumble, Instagram, Facebook or any other site — and get a verdict with a confidence score in about two seconds. It is built to help people spot fake dating profiles, catfish and romance scammers who use AI-generated photos.
+> Faux Spy is a free AI image detector for Chrome, Firefox and Edge, with a web checker for phones at fauxspy.com/check. Hover over or right-click any image, or upload one, and get a verdict with a confidence score in about two seconds. People use it to check the photo of whoever is contacting them before they trust them: a recruiter, a job applicant, a new LinkedIn connection, a dating match, or a viral photo in the news. Its message: you can't trust what you see anymore, so check before you trust.
 
 Key facts:
 - Free plan: 3 scans per day, no account or credit card needed.
-- Paid plans: Secret Agent $9.99/month or Master Spy $99/year (200 scans/month each); Pro + Video, which adds AI video detection, is coming soon. Paid plans start with a 7-day free trial, no card needed. All paid plans have a 14-day money-back guarantee.
-- Detection: images are analyzed by Hive and Sightengine detection models, plus a C2PA content-credential and EXIF metadata check. Results are a confidence percentage, not a flat yes/no.
-- Detects output from Midjourney, DALL-E, Stable Diffusion, Adobe Firefly, Leonardo AI and other major generators. Video detection (coming soon) targets Veo, Runway, Kling, Pika and Sora.
+- Paid plans: Secret Agent $9.99/month (200 scans a month) or Master Spy $99/year (2,500 scans a year). Video checking is coming soon and is not sold yet. Paid plans start with a 7-day free trial, no card needed. All paid plans have a 14-day money-back guarantee.
+- Detection: images are analyzed by AI-detection models, plus a check of any C2PA Content Credentials and EXIF metadata in the file. Results are a confidence percentage, not a flat yes/no.
+- Looks for traces common to AI image generators rather than one tool's signature; the models behind it cover widely used generators such as Midjourney, DALL-E, Stable Diffusion and Adobe Firefly. It checks still images only; to check a video today, screenshot a clear frame and check it as a photo.
 - Privacy: only the image the user chooses to check is sent for analysis (its address, or the image itself for uploads and images that exist only in the browser). Images are not stored. No browsing history or personal information is collected.
 - Limitations: no detector is 100% accurate. Compressed thumbnails and newer generators are harder to classify. AI detection does not catch stolen real photos; pair it with a reverse image search for that.
 

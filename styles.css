@@ -367,6 +367,7 @@ body {
 .use-case-chip:hover {
   border-color: var(--gold, #fbbf24);
 }
+a.use-case-chip { text-decoration: none; color: inherit; }
 .use-case-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
 .use-case-chip strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
 .use-case-chip span { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }

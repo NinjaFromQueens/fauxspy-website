@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Faux Spy – Free AI Image &amp; Fake Profile Detector</title>
-  <meta name="description" content="Spot fake dating profiles and AI-generated photos in 2 seconds. Right-click any image to check it. Free for Chrome, Firefox and Edge, no signup.">
-  <meta property="og:title" content="Faux Spy – Free AI Image &amp; Fake Profile Detector">
-  <meta property="og:description" content="Right-click any photo on Tinder, Instagram, Facebook or anywhere else and find out if it's AI-generated. Free for Chrome, Firefox and Edge.">
+  <title>Faux Spy: Free AI Image Detector. Check Before You Trust</title>
+  <meta name="description" content="AI can fake a face, a recruiter or a news photo. Check any image before you trust it: right-click in Chrome, Firefox or Edge, or upload on a phone. Free.">
+  <meta property="og:title" content="You can't trust what you see anymore. Check it with Faux Spy">
+  <meta property="og:description" content="Check whether a photo was made by AI, right where you see it: a dating match, a recruiter, a job applicant or a viral post. Free, no account.">
   <meta property="og:image" content="https://www.fauxspy.com/og-image-v2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Faux Spy">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Faux Spy – Free AI Image &amp; Fake Profile Detector">
-  <meta name="twitter:description" content="Spot fake dating profiles and AI-generated photos in 2 seconds. Free for Chrome, Firefox and Edge.">
+  <meta name="twitter:title" content="You can't trust what you see anymore. Check it with Faux Spy">
+  <meta name="twitter:description" content="Check whether a photo was made by AI before you trust it. Free for Chrome, Firefox and Edge, or upload on your phone.">
   <meta name="twitter:image" content="https://www.fauxspy.com/og-image-v2.png">
   <meta name="google-site-verification" content="Mewi98GhRDtjzQsJ18RdJqu2SFINgNCxjgLVY2TPSAY">
   <meta name="facebook-domain-verification" content="1nsr6e6qkae4m60qililpigsdmgdaj">
@@ -36,14 +36,13 @@
     "installUrl": "https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg",
     "image": "https://www.fauxspy.com/og-image-v2.png",
     "screenshot": "https://www.fauxspy.com/og-image-v2.png",
-    "softwareVersion": "1.9.5",
-    "description": "Faux Spy is a browser extension for Chrome, Firefox and Edge that tells you whether a photo or video is AI-generated. Right-click any image on Tinder, Instagram, Facebook or any other site and get a verdict with a confidence score in about two seconds.",
-    "featureList": "Right-click detection, hover detection, confidence scoring, 5-category classification, C2PA content credential check, AI video detection (coming soon), batch page scanning",
+    "description": "Faux Spy is a free AI image detector for Chrome, Firefox and Edge, with a web checker for phones. Right-click or upload any image to see whether it looks AI-generated, with a confidence score. People use it to check the photo of a dating match, recruiter, job applicant or viral post before they trust it.",
+    "featureList": "Right-click detection, hover detection, photo upload, confidence scoring, AI photo vs AI art classification, face-swap check on still images (Pro), Content Credentials (C2PA) reading, batch page scanning, AI video detection (coming soon)",
     "publisher": { "@type": "Organization", "name": "Faux Spy", "url": "https://www.fauxspy.com/" },
     "offers": [
       { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "3 scans per day, no account needed." },
       { "@type": "Offer", "name": "Secret Agent", "price": "9.99", "priceCurrency": "USD", "description": "200 scans per month, 5-category detection, Case Files, Deep Dive mode. Billed monthly." },
-      { "@type": "Offer", "name": "Master Spy", "price": "99", "priceCurrency": "USD", "description": "200 scans per month, billed yearly." }
+      { "@type": "Offer", "name": "Master Spy", "price": "99", "priceCurrency": "USD", "description": "2,500 scans a year with no daily cap, 5-category detection, Case Files, Deep Dive mode. Billed yearly." }
     ]
   }
   </script>
@@ -54,74 +53,108 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How does Faux Spy detect AI-generated images?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Faux Spy sends the image URL to two AI-detection engines, Hive and Sightengine, and also checks the image for camera provenance (C2PA content credentials) and EXIF metadata. You get a confidence percentage, not a flat yes/no, so you can judge edge cases yourself." }
+        "name": "How does Faux Spy tell if an image is AI-generated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It runs the image through AI-detection models trained on the pixel patterns that image generators leave behind, and reads any Content Credentials (C2PA) or camera data saved in the file. You get a confidence percentage, not a flat yes/no, so you can judge borderline cases yourself."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can AI fake a recruiter's, job applicant's or new contact's photo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Free tools make a realistic face in seconds, and scammers use them for fake recruiters, fake job candidates and new connections who aren't who they say they are. Check the profile photo, then verify the person through a channel you find yourself, such as the company's own website, its main phone number or a live video call. A photo check catches a made-up face. It can't prove that a real photo belongs to the person using it."
+        }
       },
       {
         "@type": "Question",
         "name": "How can I tell if a dating profile photo is AI-generated?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Right-click the photo and run Faux Spy on it. AI-generated faces often look flawless but carry pixel-level patterns your eye can't see, which detection models pick up. Also watch for other warning signs: very few photos, a relationship that moves fast toward money, and excuses to avoid video calls." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hover over the photo and click Investigate, or upload a screenshot on your phone. AI-generated faces often look flawless but carry pixel-level patterns your eye can't see, which detection models pick up. Also watch for other warning signs: very few photos, a relationship that moves fast toward money, and excuses to avoid video calls."
+        }
       },
       {
         "@type": "Question",
         "name": "Is Faux Spy free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The free plan gives you 3 scans per day with no account or credit card. Paid plans start at $9.99/month for 200 scans, with a 7-day free trial and a 14-day money-back guarantee." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The free plan gives you 3 scans per day with no account or credit card. Paid plans start at $9.99/month for 200 scans, with a 7-day free trial and a 14-day money-back guarantee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work on my phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Browser extensions don't run on most phones, so on a phone use the free web checker at fauxspy.com/check. Screenshot the photo, crop it to just the picture, and upload it. You get the same 3 free checks a day, with no app or account."
+        }
       },
       {
         "@type": "Question",
         "name": "Which AI image generators can it detect?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Midjourney, DALL-E, Stable Diffusion, Adobe Firefly, Leonardo AI and most other major generators. Detection of newer generators improves as the underlying models are updated." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It looks for the traces image generators leave in the pixels rather than one tool's signature, so it isn't limited to a named list. The detection models behind it cover widely used generators such as Midjourney, DALL-E, Stable Diffusion and Adobe Firefly. A brand-new generator can slip past any detector until the models catch up, which is why every result comes with a confidence score."
+        }
       },
       {
         "@type": "Question",
-        "name": "Does it work on Instagram and other social media?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works on Instagram, Pinterest, X, Reddit, TikTok, Facebook, LinkedIn, Threads and any other site you open in your browser. The only exception is an image whose URL sits behind a login the detector can't reach." }
+        "name": "Can it check videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. Video checking is coming soon, and you can leave your email on the AI video detector page to hear when it's ready. For now, pause on a clear frame, screenshot it and check it as a photo. A still frame can reveal an AI-made face, but it won't catch a cloned voice."
+        }
       },
       {
         "@type": "Question",
-        "name": "Can I use it to check photos on dating apps like Tinder or Bumble?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open Tinder, Bumble or Hinge in your browser, hover over a profile photo and click Investigate. Checking dating profile photos is one of the most common reasons people install Faux Spy." }
+        "name": "Does it work on Instagram, LinkedIn and other social media?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It works on Instagram, LinkedIn, Pinterest, X, Reddit, TikTok, Facebook, Threads and any other site you open in your browser. The only exception is an image the detector can't reach because it sits behind a login."
+        }
       },
       {
         "@type": "Question",
         "name": "Is it accurate?",
-        "acceptedAnswer": { "@type": "Answer", "text": "It's a strong signal, but no detector is 100% accurate. Results are strongest on clear, full-size images; the newest generators and heavily compressed images are harder for every detector. That's why every result comes with a confidence percentage: treat a high score as a strong warning and a borderline score as a reason to look closer." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's a strong signal, but no detector is 100% accurate. Results are strongest on clear, full-size images; the newest generators and heavily compressed images are harder for every detector. That's why every result comes with a confidence percentage: treat a high score as a strong warning and a borderline score as a reason to look closer."
+        }
       },
       {
         "@type": "Question",
         "name": "What should I do if the result says \"Inconclusive\"?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Treat it as \"not enough signal\", not as \"real\". Inconclusive results are more likely on compressed thumbnails, images resaved many times, or unusual angles. Try scanning a larger version of the photo, and weigh the result alongside other warning signs." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Treat it as \"not enough signal\", not as \"real\". Inconclusive results are more likely on compressed thumbnails, images resaved many times, or unusual angles. Try scanning a larger version of the photo, and weigh the result alongside other warning signs."
+        }
       },
       {
         "@type": "Question",
         "name": "What data does Faux Spy collect?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Very little. When you scan, the image URL is sent to our detection API. We don't store your images, track your browsing history, or collect personal information." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Very little. When you check a picture on a web page, the extension sends that image's web address for analysis; when you upload a photo, the file itself is sent. We don't keep your images, track your browsing history, or need an account for the free plan."
+        }
       },
       {
         "@type": "Question",
         "name": "How do scans work? What happens when I run out?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Each image scan uses one scan. Free users get 3 per day, resetting every 24 hours with no signup. Secret Agent and Master Spy subscribers get 200 scans per month, refreshed on the billing date. Extra scan packs (50, 200 or 500) can be bought inside the extension and never expire." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each image scan uses one scan. Free users get 3 per day, resetting every 24 hours with no signup. Secret Agent subscribers get 200 scans a month, refreshed on the billing date, and Master Spy subscribers get 2,500 a year. Extra scan packs (50, 200 or 500) can be bought inside the extension and never expire."
+        }
       },
       {
         "@type": "Question",
         "name": "Can I cancel anytime?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel from your account dashboard at any time and keep Pro access until the end of your billing period. If you're not happy, email us within 14 days of purchase for a full refund." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cancel from your account dashboard at any time and keep Pro access until the end of your billing period. If you're not happy, email us within 14 days of purchase for a full refund."
+        }
       }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to check if a photo is AI-generated with Faux Spy",
-    "description": "Check any image in your browser for AI generation in about two seconds.",
-    "totalTime": "PT10S",
-    "tool": [{ "@type": "HowToTool", "name": "Faux Spy browser extension (Chrome, Firefox or Edge)" }],
-    "step": [
-      { "@type": "HowToStep", "position": 1, "name": "Hover over any image", "text": "Open the page with the photo — a Tinder, Instagram or LinkedIn profile, or any other site — and move your cursor over the image." },
-      { "@type": "HowToStep", "position": 2, "name": "Click Investigate", "text": "Click the Investigate button that appears, or right-click the image and choose Faux Spy." },
-      { "@type": "HowToStep", "position": 3, "name": "Read your verdict", "text": "The result panel shows the verdict and a confidence score within about two seconds." }
     ]
   }
   </script>
@@ -134,25 +167,25 @@
         "@id": "https://www.fauxspy.com/#website",
         "name": "Faux Spy",
         "url": "https://www.fauxspy.com/",
-        "description": "Free AI image and fake profile detector for Chrome, Firefox and Edge.",
+        "description": "Free AI image detector for Chrome, Firefox, Edge and phones. Check before you trust.",
         "publisher": { "@id": "https://www.fauxspy.com/#organization" }
       },
       {
         "@type": "WebPage",
         "@id": "https://www.fauxspy.com/#webpage",
         "url": "https://www.fauxspy.com/",
-        "name": "Faux Spy – Free AI Image & Fake Profile Detector",
+        "name": "Faux Spy: Free AI Image Detector. Check Before You Trust",
         "isPartOf": { "@id": "https://www.fauxspy.com/#website" },
         "about": { "@id": "https://www.fauxspy.com/#organization" },
-        "dateModified": "2026-10-03"
+        "dateModified": "2026-12-20"
       },
       {
         "@type": "Organization",
         "@id": "https://www.fauxspy.com/#organization",
         "name": "Faux Spy",
         "url": "https://www.fauxspy.com/",
-        "description": "Faux Spy makes a browser extension that detects AI-generated photos and videos, built to help people spot fake dating profiles, catfish and romance scams.",
-        "foundingDate": "2024",
+        "description": "Faux Spy makes an AI image detector for browsers and phones, built to help people check the photo of whoever is contacting them (a dating match, recruiter, job applicant or new connection) before they trust it.",
+        "foundingDate": "2026",
         "logo": { "@type": "ImageObject", "url": "https://www.fauxspy.com/logo.png", "width": 128, "height": 128 },
         "sameAs": [
           "https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg",
@@ -194,18 +227,19 @@
         <a href="/contact">Contact</a>
         <a href="/about">About</a>
         <a href="/blog">Blog</a>
-        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-small" target="_blank" rel="noopener">Add to Chrome</a>
+        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-small desktop-only" target="_blank" rel="noopener">Add to Chrome</a>
+        <a href="/check" class="btn btn-primary btn-small mobile-only">Check a photo</a>
       </div>
     </div>
   </nav>
 
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">🕵️ RATED 5★ ON THE CHROME WEB STORE</div>
-      <h1 class="hero-title">Spy on the <span class="text-gradient">fakes</span>. <span style="display:block;font-size:0.42em;line-height:1.3;margin-top:0.6rem;font-style:normal;">Free AI image &amp; fake profile detector</span></h1>
+      <div class="hero-badge">🕵️ FREE AI IMAGE DETECTOR</div>
+      <h1 class="hero-title">You can't trust what you <span class="text-gradient">see</span> anymore. <span style="display:block;font-size:0.42em;line-height:1.3;margin-top:0.6rem;font-style:normal;">Check the photo before you trust the person</span></h1>
       <p class="hero-subtitle">
-        Right-click any photo and find out — AI-generated or real?<br>
-        Works on Tinder, Bumble, Instagram, Facebook, X, TikTok. Anywhere images live.
+        AI can fake a recruiter, a job applicant, a dating match or a news photo in seconds.<br>
+        Faux Spy checks the image right where you see it and shows how likely it is to be AI-generated.
       </p>
       <div class="hero-trust">
         <div class="trust-item"><strong>3</strong><span>Free scans per day</span></div>
@@ -215,12 +249,13 @@
         <div class="trust-item"><strong>14-day</strong><span>Money-back guarantee</span></div>
       </div>
       <div class="hero-cta">
-        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large" target="_blank" rel="noopener">
+        <a href="/check" class="btn btn-primary btn-large mobile-only">📷 Check a photo free</a>
+        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large desktop-only" target="_blank" rel="noopener">
           🕵️ Add to Chrome — Free
         </a>
-        <a href="https://addons.mozilla.org/addon/faux-spy-ai-image-detector/" class="btn btn-secondary btn-large" target="_blank" rel="noopener">🦊 Add to Firefox — Free</a>
-        <a href="https://microsoftedge.microsoft.com/addons/detail/faux-spy-ai-image-detec/kgahaelogloejdlomjbfpfebecpgmjdh" class="btn btn-secondary btn-large" target="_blank" rel="noopener">🔷 Add to Edge — Free</a>
-        <p class="hero-waitlist-note">No account needed · No signup required</p>
+        <a href="https://addons.mozilla.org/addon/faux-spy-ai-image-detector/" class="btn btn-secondary btn-large desktop-only" target="_blank" rel="noopener">🦊 Add to Firefox — Free</a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/faux-spy-ai-image-detec/kgahaelogloejdlomjbfpfebecpgmjdh" class="btn btn-secondary btn-large desktop-only" target="_blank" rel="noopener">🔷 Add to Edge — Free</a>
+        <p class="hero-waitlist-note">No account needed<span class="desktop-only"> · <a href="/check" style="color:var(--gold,#fbbf24);">Or upload a photo without installing</a></span></p>
         <a href="#how-it-works" class="btn btn-secondary btn-large">See how it works ↓</a>
       </div>
 
@@ -272,7 +307,7 @@
       <div style="background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:12px;padding:1.25rem 1.5rem;position:relative;overflow:hidden;">
         <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,#facc15,#ca8a04);"></div>
         <p style="margin:0 0 0.5rem;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted,#94a3b8);">Quick Answer</p>
-        <p style="margin:0;color:var(--text-primary,#f8fafc);line-height:1.6;"><strong>Faux Spy is a free browser extension for Chrome, Firefox and Edge that tells you whether a photo or video is AI-generated.</strong> Right-click any image — on Tinder, Instagram, Facebook or anywhere else — and get a verdict with a confidence score in about two seconds. It's built to help people spot fake dating profiles, catfish and romance scammers who use AI-generated photos.</p>
+        <p style="margin:0;color:var(--text-primary,#f8fafc);line-height:1.6;"><strong>Faux Spy is a free AI image detector for Chrome, Firefox and Edge, with a web checker for phones.</strong> Hover over or right-click any image, or upload one, and get a verdict with a confidence score in about two seconds. People use it to check the photo of whoever is contacting them before they trust them: a recruiter, a job applicant, a new LinkedIn connection, a dating match, or a viral photo in the news. It checks still images; video checking is coming soon.</p>
       </div>
     </div>
   </section>
@@ -281,27 +316,27 @@
     <div class="container">
       <div class="section-header">
         <div class="section-tag">WHY IT MATTERS</div>
-        <h2 class="section-title">Romance scams cost Americans $929 million in 2025</h2>
-        <p class="section-subtitle">Scammers use stolen and AI-generated photos to build fake profiles. Here's what the FBI recorded in 2025.</p>
+        <h2 class="section-title">The FBI started counting AI scams in 2025: $893 million lost</h2>
+        <p class="section-subtitle">Fake faces, cloned voices and AI-written messages make a stranger look trustworthy. Here's what victims reported to the FBI in 2025.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;max-width:900px;margin:0 auto;">
         <div style="background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:var(--gold,#fbbf24);">23,159</div>
-          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Romance and confidence scam complaints reported to the FBI</div>
+          <div style="font-size:2rem;font-weight:800;color:var(--gold,#fbbf24);">22,364</div>
+          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Complaints that mentioned AI, with $893M in reported losses</div>
           <div style="font-size:0.75rem;color:var(--text-muted,#94a3b8);margin-top:0.5rem;">FBI IC3, 2025</div>
         </div>
         <div style="background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:12px;padding:1.5rem;text-align:center;">
           <div style="font-size:2rem;font-weight:800;color:var(--gold,#fbbf24);">$929M</div>
-          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Lost to romance and confidence scams</div>
+          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Lost to romance and confidence scams, up from $672M in 2024</div>
           <div style="font-size:0.75rem;color:var(--text-muted,#94a3b8);margin-top:0.5rem;">FBI IC3, 2025</div>
         </div>
         <div style="background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:12px;padding:1.5rem;text-align:center;">
-          <div style="font-size:2rem;font-weight:800;color:var(--gold,#fbbf24);">+38%</div>
-          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Rise in reported losses from 2024 ($672M)</div>
-          <div style="font-size:0.75rem;color:var(--text-muted,#94a3b8);margin-top:0.5rem;">Our calculation from FBI IC3, 2024–2025</div>
+          <div style="font-size:2rem;font-weight:800;color:var(--gold,#fbbf24);">$362.9M</div>
+          <div style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);margin-top:0.35rem;">Lost to employment fraud such as fake recruiters, up from $70.2M in 2023</div>
+          <div style="font-size:0.75rem;color:var(--text-muted,#94a3b8);margin-top:0.5rem;">FBI IC3, 2025</div>
         </div>
       </div>
-      <p style="text-align:center;margin-top:1.25rem;font-size:0.9rem;"><a href="/romance-scam-statistics" style="color:var(--gold,#fbbf24);">See the full romance scam statistics →</a></p>
+      <p style="text-align:center;margin-top:1.25rem;font-size:0.9rem;"><a href="/ai-fraud-statistics" style="color:var(--gold,#fbbf24);">AI fraud statistics</a> · <a href="/romance-scam-statistics" style="color:var(--gold,#fbbf24);">Romance scam statistics</a></p>
     </div>
   </section>
 
@@ -310,13 +345,13 @@
       <div class="section-header" style="text-align:center;margin-bottom:3rem;">
         <div class="section-tag">HOW IT WORKS</div>
         <h2 class="section-title">How to check if a photo is AI-generated</h2>
-        <p class="section-subtitle">Three seconds to a verdict. No copy-pasting. No uploading. Just hover, click, done.</p>
+        <p class="section-subtitle">Seconds to a verdict. No copy-pasting, no uploading: hover, click, done. On a phone? <a href="/check" style="color:var(--gold,#fbbf24);">Upload the photo instead</a>.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-bottom:3rem;">
         <div style="text-align:center;padding:2rem 1.5rem;">
           <div style="font-size:2.5rem;margin-bottom:1rem;">🖱️</div>
           <h3 style="margin:0 0 0.75rem;font-size:1.1rem;">1. Hover over any image</h3>
-          <p style="color:var(--text-secondary,#cbd5e1);font-size:0.9rem;margin:0;">See a profile photo on Tinder, Instagram, LinkedIn — anywhere in your browser. Move your cursor over it.</p>
+          <p style="color:var(--text-secondary,#cbd5e1);font-size:0.9rem;margin:0;">A recruiter's photo on LinkedIn, a match on Tinder, a post on X: anywhere in your browser. Move your cursor over it.</p>
         </div>
         <div style="text-align:center;padding:2rem 1.5rem;">
           <div style="font-size:2.5rem;margin-bottom:1rem;">🕵️</div>
@@ -331,7 +366,7 @@
       </div>
       <div style="max-width:420px;margin:0 auto 2.5rem;background:var(--noir-card,#1e2536);border:1px solid var(--border-default,rgba(251,191,36,0.15));border-radius:16px;padding:1.5rem;font-family:monospace;">
         <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
-          <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-detective,linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%));display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🕵️</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#fbbf24 0%,#ca8a04 100%);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🕵️</div>
           <span style="font-size:0.9rem;color:var(--text-secondary,#cbd5e1);font-family:inherit;">Faux Spy — Investigation Result</span>
         </div>
         <div style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:1rem;margin-bottom:1rem;">
@@ -353,31 +388,58 @@
     </div>
   </section>
 
-  <section class="use-cases">
+  <section class="use-cases" style="padding-top:56px;">
     <div class="container">
+      <div class="section-header">
+        <div class="section-tag">CHECK BEFORE YOU TRUST</div>
+        <h2 class="section-title">Who are you really talking to?</h2>
+        <p class="section-subtitle">A face in a profile picture used to mean someone was real. Now it takes seconds to make one.</p>
+      </div>
       <div class="use-cases-grid">
-        <div class="use-case-chip">
+        <a class="use-case-chip" href="/fake-recruiter-check">
+          <span class="use-case-icon">💼</span>
+          <div>
+            <strong>Recruiters</strong>
+            <span>Check a recruiter before you send your résumé, ID or bank details</span>
+          </div>
+        </a>
+        <a class="use-case-chip" href="/fake-ai-job-applicants">
+          <span class="use-case-icon">🧑‍💻</span>
+          <div>
+            <strong>Job applicants</strong>
+            <span>Spot AI-made faces in candidate profiles before the interview</span>
+          </div>
+        </a>
+        <a class="use-case-chip" href="/linkedin">
+          <span class="use-case-icon">🔗</span>
+          <div>
+            <strong>LinkedIn connections</strong>
+            <span>Check AI headshots on profiles that message you out of nowhere</span>
+          </div>
+        </a>
+        <a class="use-case-chip" href="/dating-apps">
           <span class="use-case-icon">💘</span>
           <div>
-            <strong>Dating Apps</strong>
-            <span>Spot AI-generated profile photos before you swipe right</span>
+            <strong>Dating matches</strong>
+            <span>Check a match's photos before you meet or send money</span>
           </div>
-        </div>
-        <div class="use-case-chip">
-          <span class="use-case-icon">📸</span>
-          <div>
-            <strong>Instagram &amp; Pinterest</strong>
-            <span>Check if that flawless photo is a real person or a render</span>
-          </div>
-        </div>
-        <div class="use-case-chip">
+        </a>
+        <a class="use-case-chip" href="/is-this-news-photo-real">
           <span class="use-case-icon">🗞️</span>
           <div>
-            <strong>News &amp; Social Media</strong>
-            <span>Verify images before you share — especially when something looks too dramatic</span>
+            <strong>News &amp; viral photos</strong>
+            <span>Check a dramatic photo before you share it</span>
           </div>
-        </div>
+        </a>
+        <a class="use-case-chip" href="/is-this-person-real">
+          <span class="use-case-icon">🕵️</span>
+          <div>
+            <strong>Anyone new</strong>
+            <span>The five checks that show whether someone online is real</span>
+          </div>
+        </a>
       </div>
+      <p style="text-align:center;margin-top:1.25rem;font-size:0.9rem;color:var(--text-muted,#94a3b8);">How scammers combine fake faces, cloned voices and AI-written messages: <a href="/ai-social-engineering" style="color:var(--gold,#fbbf24);">AI social engineering, explained</a></p>
     </div>
   </section>
 
@@ -386,7 +448,7 @@
       <div class="section-header">
         <div class="section-tag">SEE IT IN ACTION</div>
         <h2 class="section-title">One right-click. Instant verdict.</h2>
-        <p class="section-subtitle">Faux Spy reads every image you encounter — here's what the results look like.</p>
+        <p class="section-subtitle">Here's what results look like on a real photo and two AI-made faces.</p>
       </div>
       <div class="demo-grid">
         <div class="demo-card">
@@ -402,7 +464,7 @@
           <div class="demo-img-wrap">
             <img src="/images/try-it/ai-1.webp" alt="Photorealistic AI-generated portrait flagged by Faux Spy as an AI photo" width="800" height="800" loading="lazy">
             <div class="demo-badge demo-badge-ai">
-              <span class="demo-badge-dot"></span>AI Photo (Confirmed)
+              <span class="demo-badge-dot"></span>AI Photo
             </div>
           </div>
           <p class="demo-caption">Photorealistic AI image — flagged with high AI confidence</p>
@@ -411,7 +473,7 @@
           <div class="demo-img-wrap">
             <img src="/images/try-it/ai-2.webp" alt="GAN-generated face flagged by Faux Spy as an AI photo" width="800" height="800" loading="lazy">
             <div class="demo-badge demo-badge-ai">
-              <span class="demo-badge-dot"></span>AI Photo (Confirmed)
+              <span class="demo-badge-dot"></span>AI Photo
             </div>
           </div>
           <p class="demo-caption">GAN-generated face — no camera provenance detected</p>
@@ -433,8 +495,8 @@
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">🕵️</div>
-          <h3>Bulletproof Detection</h3>
-          <p>Catches images from Midjourney, DALL-E, Stable Diffusion, Adobe Firefly, Leonardo AI, and the newer generators too. Confidence scores, not vague verdicts.</p>
+          <h3>Pixel-Level Detection</h3>
+          <p>Looks for the traces AI image generators such as Midjourney, DALL-E, Stable Diffusion and Adobe Firefly leave in the pixels. You get a confidence score, not a vague verdict.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🌐</div>
@@ -447,14 +509,14 @@
           <p>Hover any image. Click "Investigate". Get a verdict in seconds with detailed confidence scores.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>Detective Noir Theme</h3>
-          <p>Sleek dark navy and gold interface with animated confidence bars. Drag the result panel anywhere on screen.</p>
+          <div class="feature-icon">📷</div>
+          <h3>Works on Your Phone</h3>
+          <p>No extensions on your phone? Screenshot the photo and upload it to the <a href="/check" style="color:var(--gold,#fbbf24);">free web checker</a>. Same 3 free checks a day, no app or account.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🗂️</div>
           <h3>Case Files</h3>
-          <p>Every investigation you run is saved to your personal Case Files. Review your history, spot patterns, and export findings — Pro only.</p>
+          <p>Every investigation you run is saved to your personal Case Files, so you can look back at what you checked and what it found. Pro only.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🏆</div>
@@ -469,7 +531,7 @@
         <div class="feature-card">
           <div class="feature-icon">🎬</div>
           <h3>AI Video Detection <span style="font-size:0.65em;background:rgba(59,130,246,0.15);color:#3b82f6;border:1px solid rgba(59,130,246,0.3);border-radius:4px;padding:2px 7px;vertical-align:middle;font-weight:600;letter-spacing:0.04em;">COMING SOON</span></h3>
-          <p>Right-click any video to check it for AI generation — built for clips from Sora, Runway, Pika, Veo and Kling. Results include the likely generator. <a href="/ai-video-detector" style="color:var(--gold,#fbbf24);">How video detection works →</a></p>
+          <p>Video checking isn't ready yet. Until it is, pause on a clear frame, screenshot it and check it as a photo. <a href="/ai-video-detector#notify" style="color:var(--gold,#fbbf24);">Get one email when it's ready →</a></p>
         </div>
       </div>
     </div>
@@ -521,13 +583,13 @@
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔬</div>
-          <h3>Two detection engines</h3>
-          <p>Scans are analyzed by Hive and Sightengine detection models, plus a camera-provenance (C2PA) and EXIF metadata check. You see a confidence score, not a black-box yes/no.</p>
+          <h3>Detection models plus file checks</h3>
+          <p>Every scan runs through AI-detection models and reads any Content Credentials (C2PA) and camera metadata saved in the file. You see a confidence score, not a black-box yes/no.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔒</div>
           <h3>Private by design</h3>
-          <p>Only the image URL you choose to scan is sent for analysis. No account needed, no browsing history collected. <a href="/privacy" style="color:var(--gold,#fbbf24);">Read the privacy policy</a>.</p>
+          <p>Only the image you choose to check is sent for analysis: its web address from the extension, or the file when you upload one. No account needed, no browsing history collected. <a href="/privacy" style="color:var(--gold,#fbbf24);">Read the privacy policy</a>.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">💸</div>
@@ -652,24 +714,8 @@
           </ul>
           <a href="/pro" data-checkout="yearly" class="btn btn-secondary btn-block">Try yearly free for 7 days →</a>
         </div>
-        <div class="pricing-card" style="border-color:rgba(59,130,246,0.35);">
-          <div class="pricing-badge" style="background:rgba(59,130,246,0.15);color:#3b82f6;border:1px solid rgba(59,130,246,0.3);">COMING SOON</div>
-          <div class="pricing-tier" style="color:#60a5fa;">PRO + VIDEO</div>
-          <div class="pricing-price">
-            <span class="price-amount">$29.99</span>
-            <span class="price-period">/month</span>
-          </div>
-          <p class="pricing-tagline">AI image + AI video detection</p>
-          <ul class="pricing-features">
-            <li>✅ Everything in Secret Agent</li>
-            <li>🎬 <strong>AI video detection</strong> — hover any video</li>
-            <li>✅ <strong>500 tokens/month</strong> (1 per image, 10 per video)</li>
-            <li>✅ Token top-ups available, never expire</li>
-            <li>✅ Yearly option: $299/year (save ~17%)</li>
-          </ul>
-          <span class="btn btn-secondary btn-block" aria-disabled="true" style="border-color:rgba(59,130,246,0.4);color:#60a5fa;opacity:0.7;cursor:not-allowed;">Coming soon</span>
-        </div>
       </div>
+      <p style="text-align:center;margin-top:1.5rem;font-size:0.9rem;color:var(--text-muted,#94a3b8);">🎬 Video checking is coming soon. <a href="/ai-video-detector#notify" style="color:var(--gold,#fbbf24);">Get one email when it's ready →</a></p>
     </div>
   </section>
 
@@ -681,28 +727,36 @@
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>How does Faux Spy detect AI-generated images?</summary>
-          <p>Faux Spy sends the image URL to two AI-detection engines, Hive and Sightengine, and also checks the image for camera provenance (C2PA content credentials) and EXIF metadata. You get a confidence percentage, not a flat yes/no, so you can judge edge cases yourself.</p>
+          <summary>How does Faux Spy tell if an image is AI-generated?</summary>
+          <p>It runs the image through AI-detection models trained on the pixel patterns that image generators leave behind, and reads any Content Credentials (C2PA) or camera data saved in the file. You get a confidence percentage, not a flat yes/no, so you can judge borderline cases yourself.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can AI fake a recruiter's, job applicant's or new contact's photo?</summary>
+          <p>Yes. Free tools make a realistic face in seconds, and scammers use them for <a href="/fake-recruiter-check">fake recruiters</a>, <a href="/fake-ai-job-applicants">fake job candidates</a> and new connections who aren't who they say they are. Check the profile photo, then verify the person through a channel you find yourself, such as the company's own website, its main phone number or a live video call. A photo check catches a made-up face. It can't prove that a real photo belongs to the person using it (<a href="/is-this-person-real">how to check if someone is real</a>).</p>
         </details>
         <details class="faq-item">
           <summary>How can I tell if a dating profile photo is AI-generated?</summary>
-          <p>Right-click the photo and run Faux Spy on it. AI-generated faces often look flawless but carry pixel-level patterns your eye can't see, which detection models pick up. Also watch for other warning signs: very few photos, a relationship that moves fast toward money, and excuses to avoid video calls.</p>
+          <p>Hover over the photo and click Investigate, or upload a screenshot on your phone. AI-generated faces often look flawless but carry pixel-level patterns your eye can't see, which detection models pick up. Also watch for other warning signs: very few photos, a relationship that moves fast toward money, and excuses to avoid video calls.</p>
         </details>
         <details class="faq-item">
           <summary>Is Faux Spy free?</summary>
           <p>Yes. The free plan gives you 3 scans per day with no account or credit card. Paid plans start at $9.99/month for 200 scans, with a 7-day free trial and a 14-day money-back guarantee.</p>
         </details>
         <details class="faq-item">
+          <summary>Does it work on my phone?</summary>
+          <p>Yes. Browser extensions don't run on most phones, so on a phone use the <a href="/check">free web checker</a>. Screenshot the photo, crop it to just the picture, and upload it. You get the same 3 free checks a day, with no app or account.</p>
+        </details>
+        <details class="faq-item">
           <summary>Which AI image generators can it detect?</summary>
-          <p>Midjourney, DALL-E, Stable Diffusion, Adobe Firefly, Leonardo AI and most other major generators. Detection of newer generators improves as the underlying models are updated.</p>
+          <p>It looks for the traces image generators leave in the pixels rather than one tool's signature, so it isn't limited to a named list. The detection models behind it cover widely used generators such as Midjourney, DALL-E, Stable Diffusion and Adobe Firefly. A brand-new generator can slip past any detector until the models catch up, which is why every result comes with a confidence score.</p>
         </details>
         <details class="faq-item">
-          <summary>Does it work on Instagram and other social media?</summary>
-          <p>Yes. It works on Instagram, Pinterest, X, Reddit, TikTok, Facebook, LinkedIn, Threads and any other site you open in your browser. The only exception is an image whose URL sits behind a login the detector can't reach.</p>
+          <summary>Can it check videos?</summary>
+          <p>Not yet. Video checking is coming soon, and you can <a href="/ai-video-detector#notify">leave your email</a> to hear when it's ready. For now, pause on a clear frame, screenshot it and check it as a photo. A still frame can reveal an AI-made face, but it won't catch a cloned voice.</p>
         </details>
         <details class="faq-item">
-          <summary>Can I use it to check photos on dating apps like Tinder or Bumble?</summary>
-          <p>Yes. Open Tinder, Bumble or Hinge in your browser, hover over a profile photo and click Investigate. Checking dating profile photos is one of the most common reasons people install Faux Spy.</p>
+          <summary>Does it work on Instagram, LinkedIn and other social media?</summary>
+          <p>Yes. It works on Instagram, LinkedIn, Pinterest, X, Reddit, TikTok, Facebook, Threads and any other site you open in your browser. The only exception is an image the detector can't reach because it sits behind a login.</p>
         </details>
         <details class="faq-item">
           <summary>Is it accurate?</summary>
@@ -714,11 +768,11 @@
         </details>
         <details class="faq-item">
           <summary>What data does Faux Spy collect?</summary>
-          <p>Very little. When you scan, the image URL is sent to our detection API. We don't store your images, track your browsing history, or collect personal information.</p>
+          <p>Very little. When you check a picture on a web page, the extension sends that image's web address for analysis; when you upload a photo, the file itself is sent. We don't keep your images, track your browsing history, or need an account for the free plan. <a href="/privacy">Privacy policy</a>.</p>
         </details>
         <details class="faq-item">
           <summary>How do scans work? What happens when I run out?</summary>
-          <p>Each image scan uses one scan. Free users get 3 per day, resetting every 24 hours with no signup. Secret Agent and Master Spy subscribers get 200 scans per month, refreshed on the billing date. Extra scan packs (50, 200 or 500) can be bought inside the extension and never expire.</p>
+          <p>Each image scan uses one scan. Free users get 3 per day, resetting every 24 hours with no signup. Secret Agent subscribers get 200 scans a month, refreshed on the billing date, and Master Spy subscribers get 2,500 a year. Extra scan packs (50, 200 or 500) can be bought inside the extension and never expire.</p>
         </details>
         <details class="faq-item">
           <summary>Can I cancel anytime?</summary>
@@ -734,11 +788,12 @@
   <section class="cta">
     <div class="container">
       <div class="cta-card">
-        <h2>Ready to spy on the fakes?</h2>
-        <p>Install Faux Spy free. 3 scans per day, no credit card required.</p>
-        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large" target="_blank" rel="noopener">🕵️ Add to Chrome — Free</a>
-        <a href="https://addons.mozilla.org/addon/faux-spy-ai-image-detector/" class="btn btn-secondary btn-large" target="_blank" rel="noopener" style="margin-top:0.75rem;">🦊 Add to Firefox — Free</a>
-        <a href="https://microsoftedge.microsoft.com/addons/detail/faux-spy-ai-image-detec/kgahaelogloejdlomjbfpfebecpgmjdh" class="btn btn-secondary btn-large" target="_blank" rel="noopener" style="margin-top:0.75rem;">🔷 Add to Edge — Free</a>
+        <h2>Check before you trust.</h2>
+        <p>Faux Spy is free: 3 scans per day, no account or credit card required.</p>
+        <a href="/check" class="btn btn-primary btn-large mobile-only">📷 Check a photo free</a>
+        <a href="https://chromewebstore.google.com/detail/faux-spy-ai-image-detecto/npdkneknfigfcledlnmedkobcjdcigcg" class="btn btn-primary btn-large desktop-only" target="_blank" rel="noopener">🕵️ Add to Chrome — Free</a>
+        <a href="https://addons.mozilla.org/addon/faux-spy-ai-image-detector/" class="btn btn-secondary btn-large desktop-only" target="_blank" rel="noopener" style="margin-top:0.75rem;">🦊 Add to Firefox — Free</a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/faux-spy-ai-image-detec/kgahaelogloejdlomjbfpfebecpgmjdh" class="btn btn-secondary btn-large desktop-only" target="_blank" rel="noopener" style="margin-top:0.75rem;">🔷 Add to Edge — Free</a>
       </div>
     </div>
   </section>
@@ -747,36 +802,40 @@
     <div class="container">
       <div class="section-header">
         <div class="section-tag">GUIDES &amp; RESOURCES</div>
-        <h2 class="section-title">Learn to spot fake profiles and AI images</h2>
+        <h2 class="section-title">Learn to check people, photos and the numbers</h2>
       </div>
       <div class="features-grid">
         <div class="feature-card">
-          <h3>Spot a fake</h3>
+          <h3>Check a person</h3>
           <p style="line-height:2;">
-            <a href="/how-to-spot-ai-generated-images" style="color:var(--gold,#fbbf24);">How to spot AI-generated images</a><br>
-            <a href="/what-do-ai-faces-look-like" style="color:var(--gold,#fbbf24);">What AI-generated faces look like</a><br>
+            <a href="/is-this-person-real" style="color:var(--gold,#fbbf24);">Is this person real? The five checks</a><br>
+            <a href="/fake-recruiter-check" style="color:var(--gold,#fbbf24);">How to tell if a recruiter is legit</a><br>
+            <a href="/fake-ai-job-applicants" style="color:var(--gold,#fbbf24);">Fake AI job applicants</a><br>
+            <a href="/linkedin" style="color:var(--gold,#fbbf24);">Fake LinkedIn profiles and AI headshots</a><br>
             <a href="/romance-scam-warning-signs" style="color:var(--gold,#fbbf24);">Romance scam warning signs</a><br>
-            <a href="/blog/how-to-catch-catfish" style="color:var(--gold,#fbbf24);">How to catch a catfish</a><br>
-            <a href="/protect-your-parents" style="color:var(--gold,#fbbf24);">Protect your parents from romance scams</a>
+            <a href="/protect-your-parents" style="color:var(--gold,#fbbf24);">Protect your parents from scams</a>
           </p>
         </div>
         <div class="feature-card">
-          <h3>Detectors</h3>
+          <h3>Check a photo or video</h3>
           <p style="line-height:2;">
-            <a href="/ai-video-detector" style="color:var(--gold,#fbbf24);">AI video detector</a><br>
             <a href="/check" style="color:var(--gold,#fbbf24);">Free AI image checker</a><br>
-            <a href="/best-deepfake-detector" style="color:var(--gold,#fbbf24);">Best deepfake detectors compared</a><br>
+            <a href="/how-to-spot-ai-generated-images" style="color:var(--gold,#fbbf24);">How to spot AI-generated images</a><br>
+            <a href="/what-do-ai-faces-look-like" style="color:var(--gold,#fbbf24);">What AI-generated faces look like</a><br>
+            <a href="/is-this-news-photo-real" style="color:var(--gold,#fbbf24);">Is this news photo real?</a><br>
+            <a href="/ai-video-detector" style="color:var(--gold,#fbbf24);">How to check a video for AI</a><br>
             <a href="/blog/reverse-image-search-vs-ai-detector" style="color:var(--gold,#fbbf24);">Reverse image search vs. AI detector</a>
           </p>
         </div>
         <div class="feature-card">
-          <h3>Data &amp; safety</h3>
+          <h3>Data &amp; threats</h3>
           <p style="line-height:2;">
+            <a href="/ai-fraud-statistics" style="color:var(--gold,#fbbf24);">AI fraud statistics</a><br>
+            <a href="/ai-social-engineering" style="color:var(--gold,#fbbf24);">AI social engineering, explained</a><br>
             <a href="/romance-scam-statistics" style="color:var(--gold,#fbbf24);">Romance scam statistics</a><br>
-            <a href="/fake-dating-profile-statistics" style="color:var(--gold,#fbbf24);">Fake dating profile statistics</a><br>
-            <a href="/online-dating-safety" style="color:var(--gold,#fbbf24);">Online dating safety guide</a><br>
-            <a href="/romance-scams-ai-photos" style="color:var(--gold,#fbbf24);">Romance scams using AI photos</a><br>
-            <a href="/pig-butchering-scam" style="color:var(--gold,#fbbf24);">What is a pig butchering scam?</a>
+            <a href="/best-deepfake-detector" style="color:var(--gold,#fbbf24);">Best deepfake detectors compared</a><br>
+            <a href="/pig-butchering-scam" style="color:var(--gold,#fbbf24);">What is a pig butchering scam?</a><br>
+            <a href="/online-dating-safety" style="color:var(--gold,#fbbf24);">Online dating safety guide</a>
           </p>
         </div>
       </div>
@@ -860,7 +919,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Faux Spy. Spy on the fakes. · Last updated <time datetime="2026-10-03">October 2026</time></p>
+        <p>© 2026 Faux Spy. Spy on the fakes. · Last updated <time datetime="2026-12-20">December 2026</time></p>
       </div>
     </div>
   </footer>
