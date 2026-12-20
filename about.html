@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About – Faux Spy</title>
-  <meta name="description" content="Faux Spy was built to help people detect AI-generated photos and deepfakes on dating apps and social media — before they get fooled.">
+  <title>About Faux Spy and How We Test Our AI Image Checks</title>
+  <meta name="description" content="What Faux Spy is, how an AI image check works, what we store, what the score means, its known limits, and how we review results and correct mistakes.">
   <link rel="canonical" href="https://www.fauxspy.com/about">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/styles.css">
-  <meta property="og:title" content="About Faux Spy">
-  <meta property="og:description" content="Faux Spy was built to help people detect AI-generated photos on dating apps and social media.">
+  <meta property="og:title" content="About Faux Spy and How We Test Our AI Image Checks">
+  <meta property="og:description" content="What Faux Spy is, how an AI image check works, what we store, what the score means, its known limits, and how we review results and correct mistakes.">
   <meta property="og:image" content="https://www.fauxspy.com/og-image-v2.png">
   <meta property="og:url" content="https://www.fauxspy.com/about">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,9 +17,70 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://www.fauxspy.com/#organization",
     "name": "Faux Spy",
     "url": "https://www.fauxspy.com",
-    "description": "AI image detector Chrome extension that detects AI-generated photos, deepfakes, and fake profiles in real-time."
+    "logo": "https://www.fauxspy.com/logo.png",
+    "description": "Faux Spy checks whether a still image is likely AI-generated and shows a confidence score, with a browser extension for Chrome, Edge and Firefox and a web checker at fauxspy.com/check."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Faux Spy and How We Test Our AI Image Checks",
+    "description": "What Faux Spy is, how an AI image check works, what we store, what the score means, its known limits, and how we review results and correct mistakes.",
+    "url": "https://www.fauxspy.com/about",
+    "dateModified": "2026-12-20",
+    "publisher": { "@id": "https://www.fauxspy.com/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate is Faux Spy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We don't publish an accuracy percentage, because we haven't yet published a benchmark that would back one up. Results are strongest on clear, full-size images and weakest on new generators, heavy compression, screenshots and small crops. Read the score, not just the label, and treat any single result as one signal. We plan to publish our test method and results, including the cases we get wrong."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Faux Spy keep the photos I check?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We don't keep copies of images. For link checks we store a one-way hash of the image's address with the result, so a repeat check returns the saved result and people can see how many others checked the same image. Uploaded files aren't cached or recorded. Free-check counters are deleted after about 25 hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Faux Spy check videos or voices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. Faux Spy checks still images today, and video checking is coming soon. You can check a paused frame or a video's thumbnail as an image, but that tests one frame only, not the audio or lip-sync, and a clean frame doesn't prove a video is real. Faux Spy doesn't check voices or live calls."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does \"No AI Detected\" mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The detection models found no strong signs that the image was generated. It doesn't prove the photo is real, unedited or of the person it claims to show. Real photos stolen from someone else get this result, correctly. If it matters, also reverse-search the image and confirm who you're dealing with through a channel you find yourself."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I report a wrong result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the contact page and choose Bug Report. Tell us where the image is (a link to the page or the image's address), the label and score you got, whether you used the extension, an upload or a pasted link, and why you think the result is wrong. Only send images you have the right to share."
+        }
+      }
+    ]
   }
   </script>
   <style>
@@ -85,6 +146,87 @@
       text-transform: uppercase;
       letter-spacing: 0.07em;
     }
+
+    .about-card h2 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin: 0 0 16px;
+    }
+
+    .about-card .about-bio:last-child,
+    .about-card .about-list:last-child,
+    .about-card .about-table-wrap:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-bio strong,
+    .about-list strong {
+      color: var(--text-primary);
+    }
+
+    .about-card a {
+      color: var(--gold);
+    }
+
+    .about-list {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-left: 20px;
+      margin: 0 0 20px;
+    }
+
+    .about-list li {
+      margin-bottom: 10px;
+    }
+
+    .about-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 0 20px;
+    }
+
+    .about-table {
+      width: 100%;
+      min-width: 460px;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .about-table th,
+    .about-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .about-table th {
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+
+    .about-table td:first-child {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .about-meta {
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      margin: 0 0 8px;
+    }
+
+    @media (max-width: 480px) {
+      .about-card {
+        padding: 24px;
+      }
+    }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -116,7 +258,7 @@
 
   <section class="about-container">
     <h1 style="font-family: Georgia, serif; font-style: italic; text-align: center; margin-bottom: 40px;">
-      The person behind Faux Spy
+      About Faux Spy and how we test
     </h1>
 
     <div class="about-stat-grid">
@@ -129,25 +271,185 @@
         <span class="about-stat-label">Works wherever images appear</span>
       </div>
       <div class="about-stat">
-        <span class="about-stat-value">2024</span>
-        <span class="about-stat-label">Founded</span>
+        <span class="about-stat-value">3 a day</span>
+        <span class="about-stat-label">Free checks, no account</span>
       </div>
     </div>
 
     <div class="about-card">
-      <p class="about-founder-title">The Story</p>
-
+      <p class="about-founder-title">In short</p>
       <p class="about-bio">
-        Faux Spy was built after seeing how easy it had become to flood dating apps and social media with AI-generated faces. Romance scammers, catfishers, and fake influencers were using tools that took seconds to create convincing fake profiles — and most people had no way to check.
-      </p>
-      <p class="about-bio">
-        Faux Spy is a Chrome extension that lets you right-click any image and instantly know if it's real or AI-generated. It works on Instagram, Tinder, LinkedIn, X, and anywhere images appear. No uploads, no accounts — just a quick verdict while you browse.
-      </p>
-      <p class="about-bio">
-        The goal is simple: give regular people the same detection tools that researchers use, at zero friction.
+        Faux Spy checks whether a still image is likely to have been made by AI, and shows a confidence score with every result. You can use it as a browser extension in Chrome, Edge and Firefox, or upload a photo or paste an image link at <a href="/check">fauxspy.com/check</a>. Checks are scored by detection models that analyze the image's pixels. We don't keep copies of the images you check. A score is one signal, not proof: it can't tell you who someone is, and it doesn't check video or audio yet. Below is how a check works, how we review results and how we handle mistakes.
       </p>
     </div>
 
+    <div class="about-card">
+      <h2>What Faux Spy is and who it's for</h2>
+      <p class="about-bio">
+        You can't trust what you see online anymore, so check before you trust. Faux Spy answers one narrow question: does this still image show signs of being generated by AI? You get a label and a score, so you can decide how much weight to give a photo before you reply, pay, hire or share.
+      </p>
+      <p class="about-bio">There are two ways to use it:</p>
+      <ul class="about-list">
+        <li><strong>Browser extension</strong> for Chrome, Edge and Firefox. Hover over an image and click Investigate, or right-click it and choose "Investigate this image". It works on dating apps, LinkedIn, Facebook, news sites and most other pages that show images.</li>
+        <li><strong>Web checker</strong> at <a href="/check">fauxspy.com/check</a>. Upload a photo or paste an image link. It works on phones, where browser extensions mostly can't be installed.</li>
+      </ul>
+      <p class="about-bio">
+        People use it to check a dating match's photos, a recruiter who messaged out of the blue, a job applicant's headshot, a seller's pictures, or a news photo before sharing it. Free gives you 3 checks a day with no account. <a href="/pro">Pro</a> gives you 200 checks a month (or 2,500 a year on the annual plan), separates AI photos from AI art, and checks faces in still photos for signs of a face swap.
+      </p>
+      <p class="about-bio">
+        Faux Spy is not an identity check, a link or malware scanner, or a lie detector. It doesn't read Google's SynthID watermark, and it doesn't check video, audio or live calls. Video checking is <a href="/ai-video-detector">coming soon</a>.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>How a check works</h2>
+      <p class="about-bio">This is what happens between your click and the result, based on how our code works as of December 2026.</p>
+      <ol class="about-list">
+        <li><strong>You choose an image.</strong> The extension sends the image's web address to our server. If you upload a file at /check, the file itself is sent, shrunk first if it's very large.</li>
+        <li><strong>The free extension may answer on its own.</strong> It keeps a smaller detection model inside your browser. When that model is very confident either way, you get its answer and nothing is sent to us. When it isn't, the check carries on as below. Pro checks always get the full check.</li>
+        <li><strong>Tiny images are turned away.</strong> When the extension reports an image smaller than 100 &times; 100 pixels, there isn't enough detail to judge, so you get "Image Too Small" instead of a guess.</li>
+        <li><strong>For links, we read the file's labels.</strong> When we have the image's web address, our server reads the start of the file for <a href="/what-is-c2pa-content-credentials">C2PA Content Credentials</a> and basic EXIF details: camera make, model and editing software. Most websites strip both, so usually there's nothing to read. If credentials are present, the result lists who signed them and the tool they name. Our check confirms that a credential is present and well formed; it doesn't yet verify the cryptographic signature. For anything important, open the file in the free <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener">Content Credentials Verify</a> tool, which shows the full record. Uploaded files skip this step.</li>
+        <li><strong>Two detection providers analyze the pixels.</strong> We send the image to Hive and Sightengine at the same time. Hive's model gives the main score: how strongly the image shows the patterns AI generators leave. Sightengine's says whether the image is a photo or an illustration, stands in if Hive is unavailable, and on Pro checks faces for signs of a swap. We pay both as customers.</li>
+        <li><strong>We turn the score into a label.</strong> You see the label and the score together, using the bands in the table further down.</li>
+      </ol>
+    </div>
+
+    <div class="about-card">
+      <h2>What we store, and what we don't</h2>
+      <div class="about-table-wrap">
+        <table class="about-table">
+          <thead>
+            <tr><th scope="col">What</th><th scope="col">Kept?</th><th scope="col">Details</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The image you check</td><td>No</td><td>We don't keep copies. The image's address, or the uploaded file, goes to Hive and Sightengine for the check.</td></tr>
+            <tr><td>The image's web address</td><td>Not as text</td><td>We keep a one-way hash of it: a fingerprint that can't be turned back into the address. It's used for the next two rows.</td></tr>
+            <tr><td>Saved result</td><td>30 days</td><td>Link checks only. If anyone checks the same image address again within 30 days, they get the saved result straight away.</td></tr>
+            <tr><td>"Checked by others" record</td><td>Yes, anonymized</td><td>Link checks only: the hash, the verdict and the website's domain (for example instagram.com), so later checkers can see how many people checked the same image. No anonymous ID, IP address or full page address.</td></tr>
+            <tr><td>Free-check counter</td><td>About 25 hours</td><td>A random ID the extension or website creates, plus your IP address, used only to count free checks against the daily limit. Not linked to what you checked.</td></tr>
+            <tr><td>Uploaded files</td><td>No</td><td>Not saved, not cached and not added to the "checked by others" record.</td></tr>
+            <tr><td>Your history and stats in the extension</td><td>In your browser</td><td>Never sent to us.</td></tr>
+            <tr><td>Email and license</td><td>Only with Pro</td><td>Used to deliver and check your plan. We never see your card details.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="about-bio">The full details are in our <a href="/privacy">privacy policy</a>.</p>
+    </div>
+
+    <div class="about-card">
+      <h2>What the score means, and what it doesn't</h2>
+      <div class="about-table-wrap">
+        <table class="about-table">
+          <thead>
+            <tr><th scope="col">AI score</th><th scope="col">Label</th><th scope="col">What it means</th><th scope="col">What to do next</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>85% or higher</td><td>Very Likely AI</td><td>Strong signs the image was generated.</td><td>Treat the photo as unverified and check where it came from before you trust it.</td></tr>
+            <tr><td>65% to 84%</td><td>Likely AI</td><td>Clear signs of generation, with more room for error.</td><td>The same, and check a second photo of the same person or scene if you can.</td></tr>
+            <tr><td>40% to 64%</td><td>Inconclusive</td><td>Mixed signals. Common with heavy filters, AI edits, and small or compressed copies.</td><td>Find a larger or earlier copy and check again. Reverse-search it.</td></tr>
+            <tr><td>Under 40%</td><td>No AI Detected</td><td>The models found no strong signs of generation.</td><td>Not proof the image is real or unedited. Stolen real photos land here.</td></tr>
+            <tr><td>Any, if under 100 &times; 100 px (extension)</td><td>Image Too Small</td><td>Not enough detail to judge.</td><td>Open the full-size image and check that.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="about-bio">
+        Two other labels can appear. Images that look like drawings, paintings or renders and score below 65% are labeled Human-Made Art. On Pro, AI results are split into AI Photo and AI Art, and a photo that otherwise looks real is labeled Possible Manipulation when the face-swap check scores above 50%.
+      </p>
+      <p class="about-bio">
+        The score is how strongly the models see AI patterns in this particular copy of the image. It is not the chance that a person is a scammer, and it is not an accuracy rate. A score close to the edge of a band deserves less weight than one far from it, and two copies of the same picture, such as an original and a screenshot, can score differently.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>How we test, and what we haven't published yet</h2>
+      <p class="about-bio">
+        We don't build the detection models ourselves. Our job is to choose providers, combine their results sensibly and tell you plainly where they go wrong. <strong>We haven't published a benchmark yet.</strong> So we don't quote an accuracy percentage, and we don't repeat providers' own accuracy claims as if they were ours.
+      </p>
+      <p class="about-bio">When we publish one, it will cover:</p>
+      <ul class="about-list">
+        <li><strong>Images of known origin.</strong> Photos taken on ordinary phones and cameras, and images made with current AI tools, so the right answer is known before anyone looks at the score.</li>
+        <li><strong>The same images after everyday changes.</strong> A screenshot, a crop, a resize and a trip through a messaging app, because that's how most images reach you.</li>
+        <li><strong>Scores, not just labels.</strong> A real photo at 38% and one at 3% both say No AI Detected, but they show different things about where the models struggle.</li>
+        <li><strong>The cases we get wrong,</strong> listed alongside the rest, with which cameras and AI tools made each image.</li>
+      </ul>
+      <p class="about-bio">
+        Until then, we read the reports of wrong results that come in through the contact page, and when several point the same way, we change our labels or our guides. Treat each result as one signal among several.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>Known limits</h2>
+      <ul class="about-list">
+        <li><strong>The newest generators are the hardest.</strong> Detection models learn from examples of past AI images. Output from a tool released last month may score lower than it should until the models catch up.</li>
+        <li><strong>Compression, resizing and cropping remove evidence.</strong> Social apps and messengers re-save images at lower quality. Thumbnails and tightly cropped faces give the models less to work with, which pushes scores toward the middle.</li>
+        <li><strong>Screenshots are new images.</strong> A screenshot isn't the original file. It loses Content Credentials and EXIF data, and it can weaken the pixel patterns detectors look for. Check the original whenever you can find it.</li>
+        <li><strong>Some fakes are degraded on purpose.</strong> Google's Threat Intelligence Group <a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" target="_blank" rel="noopener">reported in November 2026</a> that an influence-for-hire operation prompted its image tools to add grain and uneven lighting, and to leave out background text, "to avoid synthetic image markers."</li>
+        <li><strong>A low score isn't proof of real.</strong> Real photos stolen from someone else pass, correctly, as real. Composites and face swaps can pass too, and the free check doesn't look for swaps.</li>
+        <li><strong>A high score isn't proof of a scam.</strong> Real people use AI headshot apps, beauty filters and AI upscaling, and a heavily processed real photo can be flagged. See <a href="/why-real-photo-flagged-ai">why a real photo can be flagged as AI</a>.</li>
+        <li><strong>Still images only.</strong> No video, audio or live calls. Checking a paused frame or a thumbnail tests one frame, not the audio or lip-sync, and a clean frame doesn't prove a video is real. <a href="/ai-video-detector#notify">Get an email when video checking is ready</a>.</li>
+      </ul>
+    </div>
+
+    <div class="about-card">
+      <h2>How to report a wrong result</h2>
+      <p class="about-bio">If you think we got an image wrong, tell us through the <a href="/contact">contact page</a> and choose Bug Report. Include:</p>
+      <ul class="about-list">
+        <li>Where the image is: the page link or the image's web address.</li>
+        <li>The label and score you got, and whether you used the extension, an upload or a pasted link at /check.</li>
+        <li>Why you think it's wrong. If you took the photo yourself, say roughly when and on what device. If you made it with an AI tool, say which one.</li>
+      </ul>
+      <p class="about-bio">
+        Only send images you have the right to share. We can't change how a provider scores a single image, but we'll tell you what we find, and reports shape our labels and our guides.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>Editorial policy and corrections</h2>
+      <p class="about-bio">Our guides are written and checked by the Faux Spy team, and we publish as a team rather than under individual names.</p>
+      <ul class="about-list">
+        <li><strong>Primary sources first.</strong> We cite the original: FBI and FTC alerts, court and Justice Department filings, company threat-intelligence reports and peer-reviewed research. We link each source and list them at the end of the page.</li>
+        <li><strong>We open what we cite.</strong> Figures are checked against their source before they go on a page. If we can't verify a claim, we leave it out.</li>
+        <li><strong>Weaker evidence is labeled.</strong> Surveys run by companies are named as surveys, with who ran them and when. Forecasts are called forecasts.</li>
+        <li><strong>Dates.</strong> Each guide shows when it was last updated, and time-sensitive statements say "as of" a month and year.</li>
+        <li><strong>Honest product claims.</strong> We describe what Faux Spy does today, not what's planned. We don't publish accuracy percentages and we don't say it will stop scams. It helps you check; the decision is yours.</li>
+      </ul>
+      <p class="about-bio">
+        <strong>Corrections.</strong> If we get something wrong, we fix it and update the page's date. When a correction changes the meaning of a page, we add a short note at the end saying what changed and when. To point out an error, use the <a href="/contact">contact page</a>.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>Independence</h2>
+      <p class="about-bio">
+        We don't take payment for placement, reviews or rankings, and our guides carry no affiliate links. Faux Spy earns money from Pro plans and scan top-ups. We pay Hive and Sightengine as customers; they don't review what we publish. When a guide compares Faux Spy with other detectors, keep in mind that we make one of the tools being compared. We aren't affiliated with the government agencies, platforms or AI companies we cite.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>Common questions</h2>
+      <details class="faq-item">
+        <summary>How accurate is Faux Spy?</summary>
+        <p>We don't publish an accuracy percentage, because we haven't yet published a benchmark that would back one up. Results are strongest on clear, full-size images and weakest on new generators, heavy compression, screenshots and small crops. Read the score, not just the label, and treat any single result as one signal. We plan to publish our test method and results, including the cases we get wrong.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Faux Spy keep the photos I check?</summary>
+        <p>No. We don't keep copies of images. For link checks we store a one-way hash of the image's address with the result, so a repeat check returns the saved result and people can see how many others checked the same image. Uploaded files aren't cached or recorded. Free-check counters are deleted after about 25 hours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can Faux Spy check videos or voices?</summary>
+        <p>Not yet. Faux Spy checks still images today, and video checking is coming soon. You can check a paused frame or a video's thumbnail as an image, but that tests one frame only, not the audio or lip-sync, and a clean frame doesn't prove a video is real. Faux Spy doesn't check voices or live calls.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does "No AI Detected" mean?</summary>
+        <p>The detection models found no strong signs that the image was generated. It doesn't prove the photo is real, unedited or of the person it claims to show. Real photos stolen from someone else get this result, correctly. If it matters, also reverse-search the image and confirm who you're dealing with through a channel you find yourself.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I report a wrong result?</summary>
+        <p>Use the contact page and choose Bug Report. Tell us where the image is (a link to the page or the image's address), the label and score you got, whether you used the extension, an upload or a pasted link, and why you think the result is wrong. Only send images you have the right to share.</p>
+      </details>
+    </div>
+
+    <p class="about-meta">Written by the Faux Spy team &middot; Last updated <time datetime="2026-12-20">December 2026</time></p>
     <p style="text-align: center; color: var(--text-tertiary); font-size: 13px;">
       Questions or press inquiries? <a href="/contact" style="color: var(--gold);">Get in touch</a>
     </p>
