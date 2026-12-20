@@ -8,6 +8,9 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Removed 135 templated pages from the site
 - Added 5 new "check before you trust" security guides
 - Linked the new security guides in the site-wide footer
+- Removed 135 templated pages and added 5 new "check before you trust" security guides
+- Linked the new security guides from the website footer for easier access
+- Fixed datePublished metadata to not predate the site's launch
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
