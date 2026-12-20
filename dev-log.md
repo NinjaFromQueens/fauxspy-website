@@ -17,6 +17,11 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Removed 135 templated pages to streamline the site
 - Made security guides accessible from the site-wide footer
 - Fixed datePublished metadata to reflect accurate publication dates
+- Replaced 135 templated pages with 5 new practical guides on verifying content
+- Rewrote the /about page to focus on testing methodology
+- Added security guides to the site-wide footer for easier access
+- Stopped showing AI-generated images as "real" in results
+- Gave Pro users access to a second opinion feature for verification
 
 ## 2026-12-15
 - Rebuilt the admin panel with new sections for managing customers, tracking revenue, and viewing feedback
