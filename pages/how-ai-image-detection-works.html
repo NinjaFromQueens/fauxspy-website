@@ -102,7 +102,7 @@
         "name": "Does JPEG compression affect AI image detection accuracy?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, meaningfully. JPEG compression overwrites the fine-grained frequency artifacts that detectors rely on — particularly at quality settings below 90. Images saved from social media (which re-compress uploaded images) or taken as screenshots are harder to detect than the original AI-generated file. This is why FauxSpy's Inconclusive result appears more often on compressed or re-uploaded images than on fresh AI generator output."
+          "text": "Yes, meaningfully. JPEG compression overwrites the fine-grained frequency artifacts that detectors rely on — particularly at quality settings below 90. Images saved from social media (which re-compress uploaded images) or taken as screenshots are harder to detect than the original AI-generated file. This is why Faux Spy's Inconclusive result appears more often on compressed or re-uploaded images than on fresh AI generator output."
         }
       }
     ]
@@ -218,7 +218,7 @@
           </div>
         </div>
 
-        <p>FauxSpy uses different detection models for these two problems: Sightengine's <code>genai</code> and <code>type</code> models for AI image detection on the free tier, and the <code>deepfake</code> model (which powers Pro) for face manipulation and video deepfake analysis. The distinction matters: a fully AI-generated face scores high on AI image detection; a deepfake of a real person's face in a real photo scores high on deepfake detection; a photo of a real person scores low on both.</p>
+        <p>Faux Spy uses different detection models for these two problems: Sightengine's <code>genai</code> and <code>type</code> models for AI image detection on the free tier, and the <code>deepfake</code> model (which powers Pro) for face manipulation and video deepfake analysis. The distinction matters: a fully AI-generated face scores high on AI image detection; a deepfake of a real person's face in a real photo scores high on deepfake detection; a photo of a real person scores low on both.</p>
       </div>
 
       <div class="landing-section">
@@ -273,7 +273,7 @@
 
         <p>Against images specifically optimized to evade detection, detectors do far worse than on unmodified AI images. This gap is the central challenge for the field: the same techniques used to improve image quality (compression, denoising, upscaling) also happen to strip out the signals detectors rely on.</p>
 
-        <p>This is why FauxSpy returns an <strong>Inconclusive</strong> result when confidence falls below a threshold rather than forcing a binary verdict. A low-confidence "probably real" verdict is less useful — and potentially more harmful — than an honest "we can't tell." Accuracy on unmodified images is high; the Inconclusive category handles the edges where the evidence is genuinely ambiguous.</p>
+        <p>This is why Faux Spy returns an <strong>Inconclusive</strong> result when confidence falls below a threshold rather than forcing a binary verdict. A low-confidence "probably real" verdict is less useful — and potentially more harmful — than an honest "we can't tell." Accuracy on unmodified images is high; the Inconclusive category handles the edges where the evidence is genuinely ambiguous.</p>
       </div>
 
       <div class="landing-section">
@@ -291,10 +291,10 @@
       </div>
 
       <div class="landing-section">
-        <h2>How FauxSpy's detection specifically works</h2>
-        <p>FauxSpy's detection is powered by <a href="https://sightengine.com" target="_blank" rel="noopener" style="color:var(--gold,#fbbf24);">Sightengine's API</a> — a computer vision API that provides specialized models for AI-generated content detection. This is the same API used directly by developers building moderation systems; FauxSpy wraps it in a right-click browser interface that requires no technical setup.</p>
+        <h2>How Faux Spy's detection specifically works</h2>
+        <p>Faux Spy sends each image to two commercial detection APIs. <a href="https://thehive.ai" target="_blank" rel="noopener" style="color:var(--gold,#fbbf24);">Hive</a>'s AI-generated image model gives the main score. <a href="https://sightengine.com" target="_blank" rel="noopener" style="color:var(--gold,#fbbf24);">Sightengine</a>'s models tell photos from illustrations, and stand in for the main score if Hive is unavailable. These are the same APIs developers use to build moderation systems; Faux Spy wraps them in a right-click browser interface that needs no technical setup.</p>
 
-        <p><strong>Free tier:</strong> Uses Sightengine's <code>genai</code> model (detects AI-generated images across GAN and diffusion generators) and the <code>type</code> model (classifies content type). Returns a probability score from 0.0 to 1.0 for AI origin. FauxSpy translates scores above a threshold into "Likely AI," scores below into "Likely Real," and borderline scores into "Inconclusive" rather than forcing a verdict.</p>
+        <p><strong>Free tier:</strong> Uses Hive's AI-generated image model for the main score, plus Sightengine's <code>genai</code> model (AI-generated images across GAN and diffusion generators) and <code>type</code> model (photo or illustration). Each returns a probability from 0.0 to 1.0. Faux Spy translates scores above a threshold into "Likely AI," scores below into "Likely Real," and borderline scores into "Inconclusive" rather than forcing a verdict.</p>
 
         <p><strong>Pro tier:</strong> Adds Sightengine's <code>deepfake</code> model — a separate model specifically trained for face-swap detection and video manipulation. The deepfake model catches cases the genai model doesn't: a real photo with an AI-generated face transplanted into it, for example, might pass the genai model (the base image is real) but fail the deepfake model (the face region has manipulation artifacts).</p>
 
@@ -325,7 +325,7 @@
         </details>
         <details class="faq-item">
           <summary>Does JPEG compression affect AI image detection accuracy?</summary>
-          <p>Yes, meaningfully. JPEG compression overwrites the fine-grained frequency artifacts that detectors rely on — particularly at quality settings below 90. Images saved from social media (which re-compress uploaded images) or taken as screenshots are harder to detect than the original AI-generated file. This is why FauxSpy's Inconclusive result appears more often on compressed or re-uploaded images than on fresh AI generator output.</p>
+          <p>Yes, meaningfully. JPEG compression overwrites the fine-grained frequency artifacts that detectors rely on — particularly at quality settings below 90. Images saved from social media (which re-compress uploaded images) or taken as screenshots are harder to detect than the original AI-generated file. This is why Faux Spy's Inconclusive result appears more often on compressed or re-uploaded images than on fresh AI generator output.</p>
         </details>
       </div>
 
@@ -335,7 +335,7 @@
           <li><a href="/how-to-spot-ai-generated-images" style="color:var(--gold,#fbbf24);">How to tell if a photo is AI-generated</a> — visual tells and what to look for when using a detector</li>
           <li><a href="/why-real-photo-flagged-ai" style="color:var(--gold,#fbbf24);">Why real photos sometimes get flagged as AI</a> — causes and what to do about it</li>
           <li><a href="/blog/best-ai-detector-chrome-extensions" style="color:var(--gold,#fbbf24);">Best AI image detector extensions</a> — free and paid tools, ranked and reviewed</li>
-          <li><a href="/faux-spy-vs-hive-moderation-sightengine" style="color:var(--gold,#fbbf24);">FauxSpy vs Hive Moderation vs Sightengine</a> — which tool fits which use case</li>
+          <li><a href="/faux-spy-vs-hive-moderation-sightengine" style="color:var(--gold,#fbbf24);">Faux Spy vs Hive Moderation vs Sightengine</a> — which tool fits which use case</li>
           <li><a href="/deepfake-detector" style="color:var(--gold,#fbbf24);">Deepfake detector</a> — how face-swap detection differs from AI image detection</li>
         </ul>
       </div>

@@ -3,11 +3,14 @@
 > Faux Spy is a free AI image detector for Chrome, Firefox and Edge, with a web checker for phones at fauxspy.com/check. Hover over or right-click any image, or upload one, and get a verdict with a confidence score in about two seconds. People use it to check the photo of whoever is contacting them before they trust them: a recruiter, a job applicant, a new LinkedIn connection, a dating match, or a viral photo in the news. Its message: you can't trust what you see anymore, so check before you trust.
 
 Key facts:
+- Name: Faux Spy (two words), at fauxspy.com, made by the Faux Spy team and launched in 2026. It is not related to FakeSpy, an Android malware family, or to Faux Lens, a different detector.
+- Where it works: Chrome, Firefox and Microsoft Edge (official add-on stores), plus a web checker at fauxspy.com/check that works on any phone with no app.
 - Free plan: 3 scans per day, no account or credit card needed.
 - Paid plans: Secret Agent $9.99/month (200 scans a month) or Master Spy $99/year (2,500 scans a year). Video checking is coming soon and is not sold yet. Paid plans start with a 7-day free trial, no card needed. All paid plans have a 14-day money-back guarantee.
-- Detection: images are analyzed by AI-detection models, plus a check of any C2PA Content Credentials and EXIF metadata in the file. Results are a confidence percentage, not a flat yes/no.
+- Detection: each check is scored by commercial AI-detection models from Hive and Sightengine (Faux Spy is a paying customer of both), plus a check of any C2PA Content Credentials and EXIF metadata in the file. The free extension sometimes answers with a small model inside the browser when that model is very confident. Results are a confidence percentage, not a flat yes/no, and low-confidence images get "Inconclusive" instead of a forced verdict. Pro adds a face-swap (deepfake) check and five result categories, including AI art and digital art.
 - Looks for traces common to AI image generators rather than one tool's signature; the models behind it cover widely used generators such as Midjourney, DALL-E, Stable Diffusion and Adobe Firefly. It checks still images only; to check a video today, screenshot a clear frame and check it as a photo.
 - Privacy: only the image the user chooses to check is sent for analysis (its address, or the image itself for uploads and images that exist only in the browser). Images are not stored. No browsing history or personal information is collected.
+- Corrections to facts some directories repeat: the free plan is 3 scans a day (10 a day was an old limit). Most checks are analyzed in the cloud, so the image or its address is sent for analysis; it is not only processed on your device. Faux Spy has not published an accuracy percentage.
 - Limitations: no detector is 100% accurate. Compressed thumbnails and newer generators are harder to classify. AI detection does not catch stolen real photos; pair it with a reverse image search for that.
 
 ## Get the extension
@@ -27,6 +30,10 @@ Key facts:
 - [Fake job applicants](https://www.fauxspy.com/fake-ai-job-applicants): a hiring checklist for small businesses, including North Korean IT worker red flags
 - [AI social engineering](https://www.fauxspy.com/ai-social-engineering): how attackers fake faces, voices and IDs, what you can check, and defenses that work
 - [Romance scam warning signs](https://www.fauxspy.com/romance-scam-warning-signs)
+- [Is this news photo real?](https://www.fauxspy.com/is-this-news-photo-real): how to check a viral or news photo before you share it
+- [Military romance scams](https://www.fauxspy.com/military-romance-scam)
+- [Romance scams using AI photos](https://www.fauxspy.com/romance-scams-ai-photos)
+- Platform guides: [Tinder](https://www.fauxspy.com/tinder), [Bumble](https://www.fauxspy.com/bumble), [Hinge](https://www.fauxspy.com/hinge), [Instagram](https://www.fauxspy.com/instagram), [Facebook](https://www.fauxspy.com/facebook), [Facebook Marketplace](https://www.fauxspy.com/facebook-marketplace-fake-photos), [TikTok](https://www.fauxspy.com/tiktok), [Pinterest](https://www.fauxspy.com/pinterest)
 - [Online dating safety](https://www.fauxspy.com/online-dating-safety)
 - [Protect your parents from romance scams](https://www.fauxspy.com/protect-your-parents)
 - [How to catch a catfish](https://www.fauxspy.com/blog/how-to-catch-catfish)
@@ -34,7 +41,13 @@ Key facts:
 ## Detectors
 - [AI video detector](https://www.fauxspy.com/ai-video-detector)
 - [Deepfake detector](https://www.fauxspy.com/deepfake-detector)
-- [Free AI image checker](https://www.fauxspy.com/check): check one photo online, no install needed
+- [Free AI image checker](https://www.fauxspy.com/check): check one photo online, no install needed; works on phones
+- [AI image detector for Chrome and Edge](https://www.fauxspy.com/chrome)
+- [AI image detector for Firefox](https://www.fauxspy.com/firefox): the Faux Spy add-on on addons.mozilla.org
+- [Why a real photo can be flagged as AI](https://www.fauxspy.com/why-real-photo-flagged-ai): false positives and what to do
+- [Try it on 12 test images](https://www.fauxspy.com/try-it)
+- [GAN vs diffusion detection](https://www.fauxspy.com/gan-vs-diffusion-detection)
+- [How to tell if a video is AI-generated](https://www.fauxspy.com/blog/how-to-tell-if-video-is-ai-generated)
 - [How AI image detection works](https://www.fauxspy.com/how-ai-image-detection-works)
 - [What is C2PA (Content Credentials)](https://www.fauxspy.com/what-is-c2pa-content-credentials)
 - [SynthID checker](https://www.fauxspy.com/synthid-checker): how to check an image for Google's SynthID AI watermark, and what the result means
@@ -46,10 +59,15 @@ Key facts:
 - [Virtual kidnapping scams](https://www.fauxspy.com/virtual-kidnapping-scam): fake proof-of-life photos, FBI red flags, and what to do
 - [AI image labels](https://www.fauxspy.com/ai-image-labels): what the EU AI Act and California AI Transparency Act labeling rules mean
 - [What is AI slop](https://www.fauxspy.com/ai-slop): how to recognize it and the app settings that reduce it
+- [AI-generated product photos](https://www.fauxspy.com/ai-generated-product-photos)
+- [AI insurance fraud photos](https://www.fauxspy.com/ai-insurance-fraud-photos)
 - [Deepfake doctors](https://www.fauxspy.com/deepfake-doctors): AI videos of real and invented doctors selling supplements and fake weight-loss drugs, and how to check a doctor is real
 
 ## Statistics
-- [Romance scam statistics (FBI IC3)](https://www.fauxspy.com/romance-scam-statistics)
+- [AI fraud statistics](https://www.fauxspy.com/ai-fraud-statistics): the FBI's 2025 Internet Crime Report is the first to count AI: 22,364 complaints that mentioned AI, with $893,346,472 in reported losses. Not "deepfake losses": about 71% was investment fraud (Faux Spy's calculation).
+- [Romance scam statistics (FBI IC3)](https://www.fauxspy.com/romance-scam-statistics): $929 million lost to romance and confidence scams in 2025 (23,159 complaints), up from $672 million in 2024. News reports of $943 million used preliminary data; the FTC's $1.16 billion covers January–September 2025 reports to the FTC, a different dataset.
+- [Fake recruiter check](https://www.fauxspy.com/fake-recruiter-check): employment fraud losses reported to the FBI were $362.9 million in 2025, up from $264.2 million in 2024.
+- [Sextortion statistics](https://www.fauxspy.com/sextortion-statistics)
 - [Fake dating profile statistics](https://www.fauxspy.com/fake-dating-profile-statistics)
 - [Online dating statistics](https://www.fauxspy.com/online-dating-statistics)
 - [Catfishing statistics](https://www.fauxspy.com/catfishing-statistics)
@@ -63,6 +81,9 @@ Key facts:
 
 ## Comparisons
 - [Best deepfake detectors compared](https://www.fauxspy.com/best-deepfake-detector)
+- [Best AI image detector Chrome extensions](https://www.fauxspy.com/blog/best-ai-detector-chrome-extensions)
+- [Faux Spy vs Hive vs Sightengine](https://www.fauxspy.com/faux-spy-vs-hive-moderation-sightengine): written by Faux Spy, which uses both providers
+- [AI or Not vs Illuminarty vs Winston AI](https://www.fauxspy.com/ai-or-not-vs-illuminarty-vs-winston-ai)
 - [Reverse image search vs. AI detector](https://www.fauxspy.com/blog/reverse-image-search-vs-ai-detector)
 
 ## Company
