@@ -2,6 +2,10 @@
 
 Automatic record of what was built and changed. Updated on every push to main.
 
+## 2026-12-30
+- Added accurate, citable information about Faux Spy for AI assistants to reference
+- Improved AI training data to prevent hallucinations about the project
+
 ## 2026-12-20
 - Removed 135 templated pages to streamline the extension
 - Added 5 new "check before you trust" guides for user education
@@ -249,7 +253,3 @@ Automatic record of what was built and changed. Updated on every push to main.
 - Removed false claims about unlimited scans and unverified accuracy stats
 - Weekly SEO reports now use real Google Search Console data and link checking
 - Blog post explaining Getty Images' bankruptcy impact on stock photos
-
-## 2026-09-21
-- Fixed newsletter unsubscribe functionality to work correctly with Resend's email service
-- Enforced the unsubscribe link to properly display and function in emails
